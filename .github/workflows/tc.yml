@@ -4,6 +4,10 @@ on:
     - cron: '3-58/5 * * * *'
   workflow_dispatch:
     inputs:
+      test_build:
+        description: Test ARM64 build only. Never sign or publish, even if rebuild is selected
+        type: boolean
+        default: false
       rebuild:
         description: Build the current stable tag again with a higher TC version
         type: boolean
@@ -36,7 +40,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.rebuild }}
+          FORCE: ${{ inputs.rebuild || inputs.test_build }}
         run: python3 automation/sync.py plan
 
   build:
@@ -91,7 +95,21 @@ jobs:
           flutter precache --android
       - name: Generate, analyze, test and compile ARM64 from source
         run: bash automation/build.sh
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - name: Validate unsigned APK and corresponding source
+        env:
+          PREVIOUS: ${{ needs.plan.outputs.previous }}
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          unzip -tq "dist/TC-$TC_VERSION-Source.zip"
+          PYTHONPATH=automation python3 -B - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from release import verify
+          verify(Path("dist/unsigned.apk"), os.environ["TC_VERSION"], int(os.environ["PREVIOUS"]), signed=False)
+          PYTHON
+      - if: ${{ !inputs.test_build }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tc-unsigned
           path: |
@@ -102,6 +120,7 @@ jobs:
           compression-level: 0
 
   sign:
+    if: ${{ !inputs.test_build }}
     needs: [plan, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -150,6 +169,7 @@ jobs:
           compression-level: 0
 
   publish:
+    if: ${{ !inputs.test_build }}
     needs: [plan, sign]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
