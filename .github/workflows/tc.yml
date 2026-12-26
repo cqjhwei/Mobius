@@ -1,0 +1,177 @@
+name: TC Android
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Build the current stable tag again with a higher TC version
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: tc-android-production
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  plan:
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.TC_ENABLED == '1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      needed: ${{ steps.plan.outputs.needed }}
+      version: ${{ steps.plan.outputs.version }}
+      previous: ${{ steps.plan.outputs.previous }}
+      code: ${{ steps.plan.outputs.code }}
+      upstream: ${{ steps.plan.outputs.upstream }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.rebuild }}
+        run: python3 automation/sync.py plan
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.needed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      TC_VERSION: ${{ needs.plan.outputs.version }}
+      TC_CODE: ${{ needs.plan.outputs.code }}
+      UP_SHA: ${{ needs.plan.outputs.commit }}
+      UP_TAG: ${{ needs.plan.outputs.upstream }}
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: concord-net/FlClash
+          ref: ${{ needs.plan.outputs.commit }}
+          path: app
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - name: Merge TC customizations and validate fixed files
+        id: pins
+        run: python3 automation/sync.py apply
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: ${{ steps.pins.outputs.go }}
+          cache: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          channel: stable
+          flutter-version: ${{ steps.pins.outputs.flutter }}
+          cache: false
+      - name: Install the Android toolchain and verify CA bundle
+        env:
+          SDK: ${{ steps.pins.outputs.sdk }}
+          NDK: ${{ steps.pins.outputs.ndk }}
+          CA: ${{ steps.pins.outputs.ca }}
+          CA_SHA: ${{ steps.pins.outputs.digest }}
+        run: |
+          set -euo pipefail
+          sdkmanager "platforms;android-$SDK" "build-tools;36.0.0" "ndk;$NDK"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+          bundle=app/concord/assets/ca-certificates.crt
+          curl -fsSL --retry 3 -o "$bundle" "https://curl.se/ca/$CA"
+          echo "$CA_SHA  $bundle" | sha256sum -c -
+          flutter precache --android
+      - name: Generate, analyze, test and compile ARM64 from source
+        run: bash automation/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tc-unsigned
+          path: |
+            dist/unsigned.apk
+            dist/TC-*-Source.zip
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+
+  sign:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: tc-signing
+    env:
+      TC_VERSION: ${{ needs.plan.outputs.version }}
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+      UP_SHA: ${{ needs.plan.outputs.commit }}
+      UP_TAG: ${{ needs.plan.outputs.upstream }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: automation
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tc-unsigned
+          path: incoming
+      - name: Check artifacts before secrets are available
+        run: |
+          set -euo pipefail
+          sdkmanager 'build-tools;36.0.0'
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          test -s "incoming/TC-$TC_VERSION-Source.zip"
+          unzip -tq "incoming/TC-$TC_VERSION-Source.zip"
+      - name: Sign with TC original key and verify the result
+        env:
+          TC_P12_BASE64: ${{ secrets.TC_P12_BASE64 }}
+          TC_STORE_PASSWORD: ${{ secrets.TC_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 automation/release.py incoming/unsigned.apk signed "$TC_VERSION" "$PREVIOUS" "$UP_TAG" "$UP_SHA"
+      - name: Add exact source and checksums
+        run: |
+          set -euo pipefail
+          cp "incoming/TC-$TC_VERSION-Source.zip" signed/
+          cd signed
+          sha256sum "TC-$TC_VERSION-arm64.apk" "TC-$TC_VERSION-Source.zip" TC-Android.json > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tc-verified
+          path: signed/
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+
+  publish:
+    needs: [plan, sign]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tc-verified
+          path: signed
+      - name: Publish the verified APK and matching sources
+        working-directory: signed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          CODE: ${{ needs.plan.outputs.code }}
+          UP_TAG: ${{ needs.plan.outputs.upstream }}
+          UP_SHA: ${{ needs.plan.outputs.commit }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          gh release create "tc-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --latest --title "TC $VERSION · Android ARM64" \
+            --notes "TC $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA). 保留原应用，打开同签名 APK，选择更新。完整源码见 Source.zip。" \
+            "TC-$VERSION-arm64.apk" "TC-$VERSION-Source.zip" TC-Android.json SHA256SUMS.txt
