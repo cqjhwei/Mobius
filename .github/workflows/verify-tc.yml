@@ -1,0 +1,66 @@
+name: TC baseline verification
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  overlay:
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      UP_SHA: d488ab617865816df06690b39a98f5a14c9b7f46
+      TC_VERSION: 1.2.2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify release selection tests and build script
+        run: |
+          set -euo pipefail
+          python3 -B automation/test_gates.py
+          bash -n automation/build.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: concord-net/FlClash
+          ref: ${{ env.UP_SHA }}
+          path: app
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - name: Apply the TC patch to the pinned baseline and check protected files
+        run: python3 -B automation/sync.py apply
+
+  signer:
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: tc-signing
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: automation
+      - name: Check pinned TC 1.2.2 release and its original signature
+        run: |
+          set -euo pipefail
+          base=https://github.com/cqjhwei/TC/releases/download/tc-v1.2.2
+          curl -fsSL --retry 3 -o baseline.apk "$base/TC-1.2.2-arm64.apk"
+          echo '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786  baseline.apk' | sha256sum -c -
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          if [ ! -x "$tools/apksigner" ]; then sdkmanager 'build-tools;36.0.0'; fi
+          export PATH="$tools:$PATH"
+          echo "$tools" >> "$GITHUB_PATH"
+          PYTHONPATH=automation python3 -B -c 'from release import verify,Path; verify(Path("baseline.apk"),"1.2.2",2026124101)'
+      - name: Confirm signing on an ephemeral copy only
+        env:
+          TC_P12_BASE64: ${{ secrets.TC_P12_BASE64 }}
+          TC_STORE_PASSWORD: ${{ secrets.TC_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          echo '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786  baseline.apk' | sha256sum -c -
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          python3 -B automation/release.py baseline.apk "$work" 1.2.2 2026124101 v0.9.7 d488ab617865816df06690b39a98f5a14c9b7f46
+          echo 'Private signing check complete. Nothing uploaded or published.'
