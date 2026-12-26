@@ -51,6 +51,21 @@ def api(endpoint):
     return json.loads(run('gh', 'api', endpoint))
 
 
+def check_latest(latest, previous):
+    version = previous['version']
+    serial(version)
+    require(latest['tag_name'] == 'tc-v' + version, 'Tag and manifest disagree')
+    apk = f'TC-{version}-arm64.apk'
+    require(previous.get('apk') == apk and re.fullmatch('[a-f0-9]{64}', previous.get('sha256', '')),
+            'Invalid APK name or digest in update manifest')
+    require(re.fullmatch('[a-f0-9]{40}', previous.get('upstreamCommit', '')), 'Invalid previous source revision')
+    assets = {a['name']: a for a in latest['assets'] if a['state'] == 'uploaded' and a['size'] > 0}
+    require({apk, f'TC-{version}-Source.zip', 'TC-Android.json', 'SHA256SUMS.txt'} <= assets.keys(),
+            'Latest release is incomplete')
+    require(assets[apk]['size'] <= 256 * 1024 * 1024 and
+            assets[apk].get('digest') == 'sha256:' + previous['sha256'], 'Published APK and manifest disagree')
+
+
 def check():
     require(os.environ['GITHUB_REPOSITORY'] == REPO, 'Unexpected repository')
     upstream = api(f'repos/{UPSTREAM}/releases/latest')
@@ -61,15 +76,15 @@ def check():
     require(not any(r['draft'] and r['tag_name'].startswith('tc-v') for r in releases),
             'Resolve an incomplete TC draft before retrying')
     published = [r for r in releases if not r['draft'] and not r['prerelease']]
-    previous = None
-    if published:
-        latest = api(f'repos/{REPO}/releases/latest')
-        previous = json.loads(run('gh', 'release', 'download', latest['tag_name'],
-                                  '--repo', REPO, '--pattern', 'TC-Android.json', '--output', '-'))
-        require(latest['tag_name'] == 'tc-v' + previous['version'], 'Tag and manifest disagree')
-        require(all(re.fullmatch(r'tc-v1\.2\.\d+', r['tag_name']) and
-                    serial(r['tag_name'][4:]) <= serial(previous['version']) for r in published),
-                'Unexpected release or nonmonotonic tags')
+    require(published, 'No published TC baseline. Restore the last verified release first.')
+    latest = api(f'repos/{REPO}/releases/latest')
+    require(re.fullmatch(r'tc-v1\.2\.[1-9][0-9]{0,7}', latest['tag_name']), 'Unexpected latest tag')
+    previous = json.loads(run('gh', 'release', 'download', latest['tag_name'],
+                              '--repo', REPO, '--pattern', 'TC-Android.json', '--output', '-'))
+    check_latest(latest, previous)
+    require(all(re.fullmatch(r'tc-v1\.2\.\d+', r['tag_name']) and
+                serial(r['tag_name'][4:]) <= serial(previous['version']) for r in published),
+            'Unexpected release or nonmonotonic tags')
     result = plan(upstream, commit, previous, os.environ.get('FORCE') == 'true')
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
         for key, val in result.items():

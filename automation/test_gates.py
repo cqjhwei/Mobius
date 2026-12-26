@@ -1,7 +1,12 @@
 """Offline tests for release selection. No repository changes or credentials."""
+import hashlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase, main
-from sync import BASE_COMMIT, plan, stable
-from release import APP, CERT, serial
+from unittest.mock import patch
+import zipfile
+from sync import BASE_COMMIT, check, check_latest, plan, stable
+from release import APP, CERT, REPO, serial
 
 
 class Gates(TestCase):
@@ -37,6 +42,59 @@ class Gates(TestCase):
             plan(self.now,'0'*40,self.old)
         with self.assertRaises(ValueError):
             serial('1.2.99999999')
+
+    def test_manifest_and_published_assets(self):
+        item = dict(self.old, apk='TC-1.2.2-arm64.apk', sha256='a' * 64)
+        files = (item['apk'], 'TC-1.2.2-Source.zip', 'TC-Android.json', 'SHA256SUMS.txt')
+        assets = [dict(name=f, state='uploaded', size=5, digest='sha256:' + item['sha256']) for f in files]
+        latest = dict(tag_name='tc-v1.2.2', assets=assets)
+        check_latest(latest, item)
+        for fields in [dict(apk='bad.apk'), dict(sha256='b' * 64), dict(upstreamCommit='main')]:
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                check_latest(latest, dict(item, **fields))
+        for invalid in [assets[:-1], [dict(assets[0], size=0), *assets[1:]],
+                        [dict(assets[0], size=256 * 1024 * 1024 + 1), *assets[1:]],
+                        [dict(assets[0], state='starter'), *assets[1:]]]:
+            with self.subTest(assets=invalid), self.assertRaises(ValueError):
+                check_latest(dict(latest, assets=invalid), item)
+
+    def test_missing_baseline_and_incomplete_draft_stop_planning(self):
+        for releases in [[], [dict(tag_name='tc-v1.2.3', draft=True)]]:
+            with patch.dict('os.environ', GITHUB_REPOSITORY=REPO), \
+                 patch('sync.api', side_effect=[self.now, {'sha': BASE_COMMIT}, releases]), \
+                 self.assertRaises(ValueError):
+                check()
+
+    def test_signed_apk_identity_and_signature_requirements(self):
+        from release import verify
+        label = "package: name='%s' versionCode='2026124103' versionName='1.2.3' \n" % APP
+        info = label + "application-label:'TC'\nnative-code: 'arm64-v8a'\n"
+        report = ("Verified using v2 scheme (APK Signature Scheme v2): true\n"
+                  "Verified using v3 scheme (APK Signature Scheme v3): true\n"
+                  "Signer #1 certificate SHA-256 digest: " + CERT + "\n")
+        with TemporaryDirectory() as tmp, patch('release.ICON', hashlib.sha256(b'cat').hexdigest()):
+            apk = Path(tmp) / 'test.apk'
+            with zipfile.ZipFile(apk, 'w') as z:
+                z.writestr("assets/flutter_assets/assets/images/icon.png", b'cat')
+                for lib in ('app','flutter','concord','core_jni','concord_tsnet','native','sqlite3'):
+                    z.writestr(f"lib/arm64-v8a/lib{lib}.so", bytes(1025))
+            def run_check(badging=info, perms='', signer=report, prior=2026124102):
+                with patch('release.run', side_effect=[badging, perms, '', signer]), patch('builtins.print'):
+                    verify(apk, '1.2.3', prior)
+            run_check()
+            for changes in [
+                    dict(badging=info.replace(APP, 'com.follow.clash')),
+                    dict(badging=info.replace("'TC'", "'Other'")),
+                    dict(badging=info + "application-label-zh:'Other'\n"),
+                    dict(badging=info.replace('arm64-v8a','x86')),
+                    dict(prior=2026124103), dict(prior=2026124101),
+                    dict(perms="uses-permission: name='android.permission.CAMERA'"),
+                    dict(perms="uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'"),
+                    dict(signer=report.replace(CERT, 'd' * 64)),
+                    dict(signer=report.replace('v3 scheme', 'v4 scheme')),
+                    dict(signer=report.replace('v2 scheme', 'v4 scheme'))]:
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    run_check(**changes)
 
 
 if __name__ == '__main__':

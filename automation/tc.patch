@@ -4508,11 +4508,20 @@ index cda69cf8587536ba8d63ed23cdd410adbae97acd..85e418e284d3ac27f74da091dd4c2fdc
  android.newDsl=true
 +force-version-code-ignoring-abi=true
 diff --git a/arb/intl_en.arb b/arb/intl_en.arb
-index 8996180152e27dd1dd8aeadae70dbd6776426515..4d3b809b6b5adfbd6a7531c31458f9d9f6eb3b34 100644
+index 8996180152e27dd1dd8aeadae70dbd6776426515..413e8aa74ebd745569946deba3ac779925815b4e 100644
 --- a/arb/intl_en.arb
 +++ b/arb/intl_en.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "Check for TC updates",
++  "tcCheckFl": "Check for FlClash updates",
++  "tcFlChecking": "Checking…",
++  "tcFlBase": "FlClash version used by TC",
++  "tcFlCurrent": "No newer FlClash release",
++  "tcFlNew": "New FlClash release",
++  "tcFlNotes": "View release notes",
++  "tcFlHint": "This only checks FlClash. Use “Check for TC updates” to upgrade TC.",
++  "tcFlUnavailable": "Could not check FlClash. Try again later.",
 +  "tcAppearance": "Appearance",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4526,7 +4535,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..4d3b809b6b5adfbd6a7531c31458f9d9
    "rule": "Rule",
    "rules": "Rules",
    "global": "Global",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "Scan the code with your phone's camera and paste the link on the page that opens. Both devices need to be on the same network.",
    "sendFromPhoneNoNetwork": "This device is not connected to a local network",
    "sendFromPhonePermissionDenied": "Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app's settings.",
@@ -4535,7 +4544,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..4d3b809b6b5adfbd6a7531c31458f9d9
    "sendFromPhonePageHint": "Subscription link or proxy share link",
    "send": "Send",
    "sendFromPhonePageSent": "Sent. Confirm the import on the other device.",
-@@ -478,7 +488,7 @@
+@@ -478,7 +497,7 @@
    "actionDelayTest": "Test all delays",
    "actionUpdateProfiles": "Update profiles",
    "disclaimer": "Disclaimer",
@@ -4545,11 +4554,20 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..4d3b809b6b5adfbd6a7531c31458f9d9
    "disclaimerSoftwareContent": "The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.",
    "disclaimerNoServiceStatement": "The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.",
 diff --git a/arb/intl_es.arb b/arb/intl_es.arb
-index 77265b800dbb1471d5ff9f7c22bf761eb881594f..5e5123f02f250752309d2cf3cddbaadd613a0f3f 100644
+index 77265b800dbb1471d5ff9f7c22bf761eb881594f..120b075787f27dfdcc675b1f916c2a98775ebb28 100644
 --- a/arb/intl_es.arb
 +++ b/arb/intl_es.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "Buscar actualizaciones de TC",
++  "tcCheckFl": "Buscar actualizaciones de FlClash",
++  "tcFlChecking": "Buscando…",
++  "tcFlBase": "TC se basa en FlClash",
++  "tcFlCurrent": "FlClash está al día",
++  "tcFlNew": "Nueva versión de FlClash",
++  "tcFlNotes": "Ver novedades",
++  "tcFlHint": "Aquí solo se consulta FlClash. Para actualizar TC, usa «Buscar actualizaciones de TC».",
++  "tcFlUnavailable": "No se pudo consultar FlClash. Inténtalo más tarde.",
 +  "tcAppearance": "Apariencia",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4563,7 +4581,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..5e5123f02f250752309d2cf3cddbaadd
    "rule": "Regla",
    "rules": "Reglas",
    "global": "Global",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
    "sendFromPhoneNoNetwork": "Este dispositivo no está conectado a una red local",
    "sendFromPhonePermissionDenied": "Para recibir un enlace desde el teléfono, FlClash necesita el permiso Dispositivos cercanos, que le da acceso a la red local. Actívalo en los ajustes de la aplicación.",
@@ -4572,7 +4590,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..5e5123f02f250752309d2cf3cddbaadd
    "sendFromPhonePageHint": "Enlace de suscripción o enlace para compartir un proxy",
    "send": "Enviar",
    "sendFromPhonePageSent": "Enviado. Confirma la importación en el otro dispositivo.",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "Probar la latencia de todos",
    "actionUpdateProfiles": "Actualizar perfiles",
    "disclaimer": "Aviso legal",
@@ -4582,11 +4600,20 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..5e5123f02f250752309d2cf3cddbaadd
    "disclaimerSoftwareContent": "El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.",
    "disclaimerNoServiceStatement": "El Software en sí no proporciona ningún servidor proxy, nodo, suscripción ni servicio de acceso a la red, y no mantiene ninguna relación de asociación, representación ni garantía con ningún proveedor de dichos servicios.",
 diff --git a/arb/intl_fr.arb b/arb/intl_fr.arb
-index 9457035395a0021fbfc460e8c4e80b951d33a4b3..1b316208bcbf1b9447cf385f1478bb203b87efcf 100644
+index 9457035395a0021fbfc460e8c4e80b951d33a4b3..c8860b4bc4d7cf5ecd640f972bfc8379e097e4f1 100644
 --- a/arb/intl_fr.arb
 +++ b/arb/intl_fr.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "Mises à jour de TC",
++  "tcCheckFl": "Mises à jour de FlClash",
++  "tcFlChecking": "Vérification…",
++  "tcFlBase": "TC utilise FlClash",
++  "tcFlCurrent": "FlClash est à jour",
++  "tcFlNew": "Nouvelle version de FlClash",
++  "tcFlNotes": "Voir les nouveautés",
++  "tcFlHint": "Cette vérification concerne uniquement FlClash. Pour mettre à jour TC, utilise « Mises à jour de TC ».",
++  "tcFlUnavailable": "Impossible de vérifier FlClash. Réessaie plus tard.",
 +  "tcAppearance": "Apparence",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4600,7 +4627,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..1b316208bcbf1b9447cf385f1478bb20
    "rule": "Règle",
    "rules": "Règles",
    "global": "Global",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "Scannez le code avec l'appareil photo du téléphone, puis collez le lien dans la page qui s'ouvre. Les deux appareils doivent être sur le même réseau.",
    "sendFromPhoneNoNetwork": "Cet appareil n'est connecté à aucun réseau local",
    "sendFromPhonePermissionDenied": "Pour recevoir un lien depuis le téléphone, FlClash a besoin de l'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l'application.",
@@ -4609,7 +4636,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..1b316208bcbf1b9447cf385f1478bb20
    "sendFromPhonePageHint": "Lien d'abonnement ou lien de partage de proxy",
    "send": "Envoyer",
    "sendFromPhonePageSent": "Envoyé. Confirmez l'importation sur l'autre appareil.",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "Tester tous les délais",
    "actionUpdateProfiles": "Mettre à jour les profils",
    "disclaimer": "Avertissement",
@@ -4619,11 +4646,20 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..1b316208bcbf1b9447cf385f1478bb20
    "disclaimerSoftwareContent": "Le Logiciel est un client proxy réseau open source construit sur le cœur Concord. Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.",
    "disclaimerNoServiceStatement": "Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.",
 diff --git a/arb/intl_ja.arb b/arb/intl_ja.arb
-index 64c0b05acff37893442ce80ea6303c093bd67a7d..803c26ac04a833576c0cf21ce78b50b45664be8f 100644
+index 64c0b05acff37893442ce80ea6303c093bd67a7d..96170803dd34246605b82ca29c8b18031f26173b 100644
 --- a/arb/intl_ja.arb
 +++ b/arb/intl_ja.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "TC の更新を確認",
++  "tcCheckFl": "FlClash の更新を確認",
++  "tcFlChecking": "確認中…",
++  "tcFlBase": "TC のベースは FlClash",
++  "tcFlCurrent": "FlClash の更新はありません",
++  "tcFlNew": "FlClash の新しいバージョンがあります",
++  "tcFlNotes": "変更内容を見る",
++  "tcFlHint": "ここでは FlClash のバージョンのみ確認します。TC の更新には「TC の更新を確認」を使ってください。",
++  "tcFlUnavailable": "FlClash の更新を確認できません。後でもう一度お試しください。",
 +  "tcAppearance": "テーマの外観",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4637,7 +4673,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..803c26ac04a833576c0cf21ce78b50b4
    "rule": "ルール",
    "rules": "ルール",
    "global": "グローバル",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
    "sendFromPhoneNoNetwork": "このデバイスはローカルネットワークに接続されていません",
    "sendFromPhonePermissionDenied": "スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。",
@@ -4646,7 +4682,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..803c26ac04a833576c0cf21ce78b50b4
    "sendFromPhonePageHint": "サブスクリプションリンクまたはプロキシ共有リンク",
    "send": "送信",
    "sendFromPhonePageSent": "送信しました。もう一方のデバイスでインポートを確認してください。",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "すべての遅延をテスト",
    "actionUpdateProfiles": "プロファイルを更新",
    "disclaimer": "免責事項",
@@ -4656,11 +4692,20 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..803c26ac04a833576c0cf21ce78b50b4
    "disclaimerSoftwareContent": "本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。",
    "disclaimerNoServiceStatement": "本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。",
 diff --git a/arb/intl_ko.arb b/arb/intl_ko.arb
-index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..aad3243d324ece9b773e612ac6bb97f9784e772e 100644
+index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..6ddb9050bcb85dfcfb52aff38c32b1ab62976e9e 100644
 --- a/arb/intl_ko.arb
 +++ b/arb/intl_ko.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "TC 업데이트 확인",
++  "tcCheckFl": "FlClash 업데이트 확인",
++  "tcFlChecking": "확인 중…",
++  "tcFlBase": "TC의 기반 버전은 FlClash",
++  "tcFlCurrent": "FlClash가 최신 버전입니다",
++  "tcFlNew": "FlClash 새 버전이 있습니다",
++  "tcFlNotes": "변경 사항 보기",
++  "tcFlHint": "여기서는 FlClash 버전만 확인합니다. TC를 업데이트하려면 ‘TC 업데이트 확인’을 선택하세요.",
++  "tcFlUnavailable": "FlClash 업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요.",
 +  "tcAppearance": "테마 모양",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4674,7 +4719,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..aad3243d324ece9b773e612ac6bb97f9
    "rule": "규칙",
    "rules": "규칙",
    "global": "전역",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
    "sendFromPhoneNoNetwork": "이 기기는 로컬 네트워크에 연결되어 있지 않습니다",
    "sendFromPhonePermissionDenied": "휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 '근처 기기' 권한이 필요합니다. 앱 설정에서 켜 주세요.",
@@ -4683,7 +4728,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..aad3243d324ece9b773e612ac6bb97f9
    "sendFromPhonePageHint": "구독 링크 또는 프록시 공유 링크",
    "send": "보내기",
    "sendFromPhonePageSent": "보냈습니다. 다른 기기에서 가져오기를 확인하세요.",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "모든 지연 테스트",
    "actionUpdateProfiles": "프로필 업데이트",
    "disclaimer": "면책 조항",
@@ -4693,11 +4738,20 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..aad3243d324ece9b773e612ac6bb97f9
    "disclaimerSoftwareContent": "본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.",
    "disclaimerNoServiceStatement": "본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.",
 diff --git a/arb/intl_ru.arb b/arb/intl_ru.arb
-index a4e52165d8ebf5a0e276e99640e9ba21708be962..0b63b8c70f7e86d2b551ba26a3d13ad4af022dc6 100644
+index a4e52165d8ebf5a0e276e99640e9ba21708be962..54cce84369408a139ae9f7a33e9604298b8917b9 100644
 --- a/arb/intl_ru.arb
 +++ b/arb/intl_ru.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "Обновления TC",
++  "tcCheckFl": "Обновления FlClash",
++  "tcFlChecking": "Проверка…",
++  "tcFlBase": "TC на базе FlClash",
++  "tcFlCurrent": "Нет обновлений FlClash",
++  "tcFlNew": "Новая версия FlClash",
++  "tcFlNotes": "Что нового",
++  "tcFlHint": "Здесь можно проверить только версию FlClash. Для обновления TC выберите «Обновления TC».",
++  "tcFlUnavailable": "Не удалось проверить обновления FlClash. Повторите попытку позже.",
 +  "tcAppearance": "Оформление",
 +  "tcClassic": "TC Classic",
 +  "tcAll": "All",
@@ -4711,7 +4765,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..0b63b8c70f7e86d2b551ba26a3d13ad4
    "rule": "Правило",
    "rules": "Правила",
    "global": "Глобальный",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
    "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
    "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
@@ -4720,7 +4774,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..0b63b8c70f7e86d2b551ba26a3d13ad4
    "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
    "send": "Отправить",
    "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "Проверить все задержки",
    "actionUpdateProfiles": "Обновить профили",
    "disclaimer": "Отказ от ответственности",
@@ -4730,11 +4784,20 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..0b63b8c70f7e86d2b551ba26a3d13ad4
    "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
    "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
 diff --git a/arb/intl_zh.arb b/arb/intl_zh.arb
-index 478c2d571184c8f63ad6761dde6e29af6614f3f0..48307071a0eaee5c82c9c84bab1d9b8b01f8ee36 100644
+index 478c2d571184c8f63ad6761dde6e29af6614f3f0..2dfef9758c85dd98800ba297af9574a099e6a5ad 100644
 --- a/arb/intl_zh.arb
 +++ b/arb/intl_zh.arb
-@@ -1,4 +1,14 @@
+@@ -1,4 +1,23 @@
  {
++  "tcCheckTc": "检查 TC 更新",
++  "tcCheckFl": "检查 FlClash 更新",
++  "tcFlChecking": "正在检查…",
++  "tcFlBase": "TC 基于 FlClash",
++  "tcFlCurrent": "FlClash 暂无更新",
++  "tcFlNew": "发现 FlClash 新版本",
++  "tcFlNotes": "查看更新说明",
++  "tcFlHint": "这里只查看 FlClash 版本。请通过“检查 TC 更新”升级 TC。",
++  "tcFlUnavailable": "无法检查 FlClash 更新，请稍后重试。",
 +  "tcAppearance": "主题外观",
 +  "tcClassic": "TC 经典",
 +  "tcAll": "全部",
@@ -4748,7 +4811,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..48307071a0eaee5c82c9c84bab1d9b8b
    "rule": "规则",
    "rules": "规则",
    "global": "全局",
-@@ -132,7 +142,7 @@
+@@ -132,7 +151,7 @@
    "sendFromPhoneTip": "用手机相机扫描二维码，在打开的页面里粘贴链接。两台设备需要连在同一个网络。",
    "sendFromPhoneNoNetwork": "这台设备没有连接局域网",
    "sendFromPhonePermissionDenied": "从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。",
@@ -4757,7 +4820,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..48307071a0eaee5c82c9c84bab1d9b8b
    "sendFromPhonePageHint": "订阅链接或代理分享链接",
    "send": "发送",
    "sendFromPhonePageSent": "已发送，请在另一台设备上确认导入。",
-@@ -429,7 +439,7 @@
+@@ -429,7 +448,7 @@
    "actionDelayTest": "测试全部延迟",
    "actionUpdateProfiles": "更新全部配置",
    "disclaimer": "免责声明",
@@ -11546,10 +11609,10 @@ index 0000000000000000000000000000000000000000..c97e94f5551f1212ea5db2f0001f273b
 +}
 diff --git a/lib/common/tc_release.dart b/lib/common/tc_release.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..21529c13d08792a72c268a3dfebbc5a4bd116d79
+index 0000000000000000000000000000000000000000..f5a030ec3b4a6744bc549a00702c8a9dcc7920e6
 --- /dev/null
 +++ b/lib/common/tc_release.dart
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,112 @@
 +import 'dart:convert';
 +
 +import 'package:fl_clash/common/release_version.dart';
@@ -11607,6 +11670,7 @@ index 0000000000000000000000000000000000000000..21529c13d08792a72c268a3dfebbc5a4
 +      'version': final String next,
 +      'versionCode': final int code,
 +      'upstream': final String tag,
++      'upstreamCommit': final String commit,
 +      'sha256': final String digest,
 +      'apk': final String file,
 +    }) {
@@ -11616,6 +11680,7 @@ index 0000000000000000000000000000000000000000..21529c13d08792a72c268a3dfebbc5a4
 +          !number.hasMatch(next) ||
 +          !tag.startsWith('v') ||
 +          !number.hasMatch(tag.substring(1)) ||
++          !RegExp(r'^[0-9a-f]{40}$').hasMatch(commit) ||
 +          code < 2026124102 ||
 +          code > 2100000000 ||
 +          file != 'TC-$next-arm64.apk' ||
@@ -11628,6 +11693,12 @@ index 0000000000000000000000000000000000000000..21529c13d08792a72c268a3dfebbc5a4
 +        throw const FormatException('Invalid version');
 +      }
 +      if (code <= build || remote.compareTo(installed) <= 0) return null;
++      if (next != remote.toString().substring(1) ||
++          (remote.major == 1 &&
++              remote.minor == 2 &&
++              code != 2026124100 + remote.patch)) {
++        throw const FormatException('Inconsistent TC version and build');
++      }
 +      return TcRelease(
 +        next,
 +        code,
@@ -12022,14 +12093,10 @@ index f968db882ce0ef6deec66eb850f42008aa11050a..b589c6c7a8db5bfef3c202bf2768eafa
      if (download is! UpdateReady) return;
      if (apkInstaller case final android?) {
 diff --git a/lib/views/about.dart b/lib/views/about.dart
-index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b5609bda4dfe 100644
+index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123bddeec38 100644
 --- a/lib/views/about.dart
 +++ b/lib/views/about.dart
-@@ -1,12 +1,10 @@
- import 'dart:async';
- 
- import 'package:fl_clash/common/common.dart';
--import 'package:fl_clash/enum/enum.dart';
+@@ -5,8 +5,7 @@ import 'package:fl_clash/enum/enum.dart';
  import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/state.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
@@ -12039,7 +12106,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
-@@ -27,15 +25,6 @@ class AboutView extends ConsumerWidget {
+@@ -27,15 +26,6 @@ class AboutView extends ConsumerWidget {
      Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
    ];
  
@@ -12055,7 +12122,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
    Widget _buildLinkItem({
      required Widget leading,
      required String title,
-@@ -61,6 +50,7 @@ class AboutView extends ConsumerWidget {
+@@ -61,6 +51,7 @@ class AboutView extends ConsumerWidget {
      return generateSection(
        title: appLocalizations.more,
        items: [
@@ -12063,7 +12130,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
          _buildLinkItem(
            leading: buildLeading(AppGlyphs.code),
            title: appLocalizations.project,
-@@ -92,16 +82,7 @@ class AboutView extends ConsumerWidget {
+@@ -92,9 +83,6 @@ class AboutView extends ConsumerWidget {
    @override
    Widget build(BuildContext context, WidgetRef ref) {
      final appLocalizations = context.appLocalizations;
@@ -12071,16 +12138,9 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
 -      appUpdateStateProvider.select((state) => state is UpdateChecking),
 -    );
      final filledPrefixIcons = ListLeadingStyle.maybeOf(context)?.toneOf != null;
--    final badgeRowHeight = filledPrefixIcons
--        ? null
--        : MeasureScope.of(
--            context,
--          ).listTwoLineRowHeight(ListTextScope.of(context));
--
-     Widget buildLeading(Glyph glyph) {
-       if (filledPrefixIcons) return GlyphIcon(glyph);
-       return Builder(
-@@ -128,7 +109,6 @@ class AboutView extends ConsumerWidget {
+     final badgeRowHeight = filledPrefixIcons
+         ? null
+@@ -128,7 +116,6 @@ class AboutView extends ConsumerWidget {
      }
  
      return Scaffold(
@@ -12088,7 +12148,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
        title: appLocalizations.about,
        body: ListView(
          padding: context.listInsets.page().copyWith(
-@@ -137,9 +117,6 @@ class AboutView extends ConsumerWidget {
+@@ -137,9 +124,6 @@ class AboutView extends ConsumerWidget {
          ),
          children: [
            _AboutHero(
@@ -12098,43 +12158,16 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
              onEnterDeveloperMode: () {
                ref
                    .read(appSettingProvider.notifier)
-@@ -151,35 +128,6 @@ class AboutView extends ConsumerWidget {
-             },
+@@ -152,7 +136,7 @@ class AboutView extends ConsumerWidget {
            ),
            const SizedBox(height: 8),
--          generateSection(
--            title: appLocalizations.update,
--            items: [
--              ConfigToggleItem(
--                leading: buildLeading(AppGlyphs.autoCheckUpdate),
--                minHeight: badgeRowHeight,
--                title: (l) => l.autoCheckUpdate,
--                selector: appSettingProvider.select(
--                  (state) => state.autoCheckUpdate,
--                ),
--                onChanged: (ref, value) => ref
--                    .read(appSettingProvider.notifier)
--                    .update((state) => state.copyWith(autoCheckUpdate: value)),
--              ),
--              ConfigOptionsItem<UpdateChannel>(
--                leading: buildLeading(AppGlyphs.updateChannel),
--                minHeight: badgeRowHeight,
--                title: (l) => l.updateChannel,
--                options: UpdateChannel.values,
--                textBuilder: (channel) => channel.label,
--                selector: appSettingProvider.select(
--                  (state) => state.updateChannel,
--                ),
--                onChanged: (ref, value) => ref
--                    .read(appSettingProvider.notifier)
--                    .update((state) => state.copyWith(updateChannel: value)),
--              ),
--            ],
--          ),
-           _buildMoreSection(context, buildLeading),
            generateSection(
-             title: appLocalizations.otherContributors,
-@@ -213,16 +161,11 @@ class AboutView extends ConsumerWidget {
+-            title: appLocalizations.update,
++            title: 'FlClash · ${appLocalizations.update}',
+             items: [
+               ConfigToggleItem(
+                 leading: buildLeading(AppGlyphs.autoCheckUpdate),
+@@ -213,16 +197,11 @@ class AboutView extends ConsumerWidget {
  }
  
  class _AboutHero extends StatelessWidget {
@@ -12152,7 +12185,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
  
    @override
    Widget build(BuildContext context) {
-@@ -234,26 +177,22 @@ class _AboutHero extends StatelessWidget {
+@@ -234,26 +213,22 @@ class _AboutHero extends StatelessWidget {
          children: [
            _DeveloperModeDetector(
              onEnterDeveloperMode: onEnterDeveloperMode,
@@ -12189,7 +12222,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
            const SizedBox(height: 10),
            Wrap(
              spacing: 8,
-@@ -284,12 +223,6 @@ class _AboutHero extends StatelessWidget {
+@@ -284,12 +259,7 @@ class _AboutHero extends StatelessWidget {
              ),
            ),
            const SizedBox(height: 20),
@@ -12199,6 +12232,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..a70fa5fbe284e2340ff64dba9e15b560
 -            label: appLocalizations.checkUpdate,
 -            onPressed: onCheckUpdate,
 -          ),
++          const FlClashCheckButton(),
          ],
        ),
      );
@@ -12850,19 +12884,22 @@ index 0000000000000000000000000000000000000000..9f999d91e6447a9b12fbedbd53d70a97
 +];
 diff --git a/lib/views/tc_update.dart b/lib/views/tc_update.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b357adfbb64
+index 0000000000000000000000000000000000000000..f0f81ad8733e4d54dbfc11d8950dfd4d408702a3
 --- /dev/null
 +++ b/lib/views/tc_update.dart
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,195 @@
 +import 'dart:io';
 +
 +import 'package:dio/dio.dart' show CancelToken;
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_release.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
++import 'package:fl_clash/providers/config.dart';
 +import 'package:fl_clash/state.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
 +import 'package:path/path.dart' as path;
 +
 +class TcUpdateItem extends StatefulWidget {
@@ -12874,6 +12911,7 @@ index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b35
 +
 +class _TcUpdateItemState extends State<TcUpdateItem> {
 +  bool _busy = false;
++  bool _stoppedByUser = false;
 +  int? _percent;
 +  CancelToken? _download;
 +
@@ -12885,6 +12923,7 @@ index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b35
 +
 +  Future<void> _check() async {
 +    if (_busy) return;
++    _stoppedByUser = false;
 +    final l = context.appLocalizations;
 +    setState(() => _busy = true);
 +    try {
@@ -12915,7 +12954,7 @@ index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b35
 +    } on ReleaseNotVerifiedException {
 +      if (mounted) dialogs.showBanner(l.updateNotVerified);
 +    } catch (_) {
-+      if (mounted && !(_download?.isCancelled ?? false)) {
++      if (mounted && !_stoppedByUser) {
 +        dialogs.showBanner(
 +          _download == null ? l.tcUpdateUnavailable : l.updateDownloadFailed,
 +        );
@@ -12969,7 +13008,7 @@ index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b35
 +    final percent = _percent;
 +    return ListItem(
 +      leading: widget.leading,
-+      title: Text(l.checkUpdate),
++      title: Text(l.tcCheckTc),
 +      subtitle: Text(
 +        percent == null
 +            ? 'github.com/$tcBuildRepo'
@@ -12979,12 +13018,68 @@ index 0000000000000000000000000000000000000000..20854538fd9119100ce1fcb2e11d8b35
 +      trailing: percent != null
 +          ? IconButton(
 +              tooltip: l.stopDownload,
-+              onPressed: () => _download?.cancel(),
++              onPressed: () {
++                _stoppedByUser = true;
++                _download?.cancel();
++              },
 +              icon: const GlyphIcon(AppGlyphs.close),
 +            )
 +          : _busy
 +          ? const ActivityIndicator(size: 22)
 +          : const GlyphIcon(AppGlyphs.chevronForward),
++    );
++  }
++}
++
++class FlClashCheckButton extends ConsumerStatefulWidget {
++  const FlClashCheckButton({super.key});
++
++  @override
++  ConsumerState<FlClashCheckButton> createState() => _FlClashCheckButtonState();
++}
++
++class _FlClashCheckButtonState extends ConsumerState<FlClashCheckButton> {
++  bool _busy = false;
++
++  Future<void> _check() async {
++    if (_busy) return;
++    final l = context.appLocalizations;
++    final channel = ref.read(appSettingProvider).updateChannel;
++    setState(() => _busy = true);
++    try {
++      final result = await FlClashRelease.check(channel);
++      if (!mounted || channel != ref.read(appSettingProvider).updateChannel) {
++        return;
++      }
++      final view = await dialogs.showMessage(
++        context: context,
++        title: result.isNewer ? l.tcFlNew : l.tcFlCurrent,
++        message: TextSpan(
++          text:
++              '${l.tcFlBase}  $tcUpstreamTag\n'
++              'FlClash · ${channel.label}  ${result.tag}\n\n'
++              '${l.tcFlHint}',
++        ),
++        confirmText: l.tcFlNotes,
++      );
++      if (mounted && view == true) {
++        await dialogs.openUrl(result.notes.toString());
++      }
++    } catch (_) {
++      if (mounted) dialogs.showBanner(l.tcFlUnavailable);
++    } finally {
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    return TonalButton(
++      size: TonalButtonSize.bar,
++      glyph: AppGlyphs.sync,
++      label: _busy ? l.tcFlChecking : l.tcCheckFl,
++      onPressed: _busy ? null : _check,
 +    );
 +  }
 +}
@@ -13719,10 +13814,10 @@ index 0000000000000000000000000000000000000000..6fe277a05aa085c4e3a3e7cc43ec5e98
 +}
 diff --git a/test/tc/tc_download_test.dart b/test/tc/tc_download_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..97f9677ab64c1b871bbddc71c14e2c7954efbe7d
+index 0000000000000000000000000000000000000000..6d42b29c2aef297c5ff5cd6b87f994bb218a955a
 --- /dev/null
 +++ b/test/tc/tc_download_test.dart
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,99 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:io';
@@ -13732,6 +13827,8 @@ index 0000000000000000000000000000000000000000..97f9677ab64c1b871bbddc71c14e2c79
 +import 'package:dio/dio.dart';
 +import 'package:fl_clash/common/exception.dart';
 +import 'package:fl_clash/common/request.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
++import 'package:fl_clash/enum/enum.dart';
 +import 'package:flutter_test/flutter_test.dart';
 +
 +class _PathAdapter implements HttpClientAdapter {
@@ -13755,6 +13852,30 @@ index 0000000000000000000000000000000000000000..97f9677ab64c1b871bbddc71c14e2c79
 +
 +void main() {
 +  TestWidgetsFlutterBinding.ensureInitialized();
++  test('FlClash checks share an in-flight request and never fetch APKs', () async {
++    final adapter = request.dio.httpClientAdapter;
++    addTearDown(() => request.dio.httpClientAdapter = adapter);
++    var calls = 0;
++    request.dio.httpClientAdapter = _PathAdapter({
++      '/repos/concord-net/FlClash/releases/latest': () {
++        calls++;
++        return ResponseBody.fromString(
++          jsonEncode({'tag_name': tcUpstreamTag, 'draft': false}),
++          200,
++          headers: {
++            'content-type': ['application/json'],
++          },
++        );
++      },
++    });
++    final a = FlClashRelease.check(UpdateChannel.stable);
++    final b = FlClashRelease.check(UpdateChannel.stable);
++    expect(identical(a, b), isTrue);
++    expect((await a).isNewer, isFalse);
++    expect(calls, 1);
++    expect((await FlClashRelease.check(UpdateChannel.stable)).tag, tcUpstreamTag);
++    expect(calls, 2);
++  });
 +  test(
 +    'the TC channel fetches the pinned manifest and rejects a corrupt APK',
 +    () async {
@@ -13798,14 +13919,44 @@ index 0000000000000000000000000000000000000000..97f9677ab64c1b871bbddc71c14e2c79
 +}
 diff --git a/test/tc/tc_release_test.dart b/test/tc/tc_release_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..b90a492e433dfe57ba993fabcaf1f37f21cec349
+index 0000000000000000000000000000000000000000..e127f0c7407681d5dff270297f7061ba6adbea07
 --- /dev/null
 +++ b/test/tc/tc_release_test.dart
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,102 @@
 +import 'package:fl_clash/common/tc_release.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
++import 'package:fl_clash/enum/enum.dart';
 +import 'package:flutter_test/flutter_test.dart';
 +
 +void main() {
++  test('compare FlClash to the bundled base, never the TC version', () {
++    FlClashRelease compare(String tag) => FlClashRelease.compare(
++      'v0.9.7',
++      {'tag_name': tag},
++      UpdateChannel.stable,
++    );
++    expect(compare('v0.9.6').isNewer, isFalse);
++    expect(compare('v0.9.7').isNewer, isFalse);
++    expect(compare('v0.9.10').isNewer, isTrue);
++    expect(compare('v0.10.0').isNewer, isTrue);
++    expect(
++      compare('v0.10.0').notes.toString(),
++      'https://github.com/concord-net/FlClash/releases/tag/v0.10.0',
++    );
++    for (final tag in ['v0.9.8-pre.1', 'main', 'v0.9.8/path', 'v01.2.3']) {
++      expect(() => compare(tag), throwsFormatException);
++    }
++  });
++  test('preview is opt-in and a draft is never offered', () {
++    final release = {'tag_name': 'v0.9.8-pre.1', 'prerelease': true};
++    FlClashRelease preview(bool draft) => FlClashRelease.compare(
++      'v0.9.7',
++      {...release, 'draft': draft},
++      UpdateChannel.pre,
++    );
++    expect(preview(false).isNewer, isTrue);
++    expect(() => preview(true), throwsFormatException);
++  });
 +  final valid = <String, Object>{
 +    'package': tcPackage,
 +    'certificateSha256': tcCertificate,
@@ -13814,6 +13965,7 @@ index 0000000000000000000000000000000000000000..b90a492e433dfe57ba993fabcaf1f37f
 +    'versionCode': 2026124103,
 +    'apk': 'TC-1.2.3-arm64.apk',
 +    'upstream': 'v0.9.7',
++    'upstreamCommit': 'cd' * 20,
 +    'sha256': 'ab' * 32,
 +  };
 +  TcRelease? parse([Map<String, Object> change = const {}]) => TcRelease.parse(
@@ -13846,6 +13998,15 @@ index 0000000000000000000000000000000000000000..b90a492e433dfe57ba993fabcaf1f37f
 +    expect(parse({'versionCode': 2026124102}), isNull);
 +    expect(parse({'version': '1.2.1', 'apk': 'TC-1.2.1-arm64.apk'}), isNull);
 +  });
++  test('the next release must match its build and source revision', () {
++    expect(parse()!.build, 2026124103);
++    expect(() => parse({'versionCode': 2026124104}), throwsFormatException);
++    expect(() => parse({'upstreamCommit': 'main'}), throwsFormatException);
++    expect(
++      () => parse({'version': '1.2.03', 'apk': 'TC-1.2.03-arm64.apk'}),
++      throwsFormatException,
++    );
++  });
 +  test(
 +    'mismatched identity, APK name, digest and architecture stop the update',
 +    () {
@@ -13866,10 +14027,10 @@ index 0000000000000000000000000000000000000000..b90a492e433dfe57ba993fabcaf1f37f
 +}
 diff --git a/test/tc/tc_test.dart b/test/tc/tc_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..bb88fa8513454525c1d33cab05cda7db5a1aff9e
+index 0000000000000000000000000000000000000000..870720555f14f2077877ca0862c9f7114e6dd8e1
 --- /dev/null
 +++ b/test/tc/tc_test.dart
-@@ -0,0 +1,198 @@
+@@ -0,0 +1,208 @@
 +import 'dart:convert';
 +import 'dart:io';
 +
@@ -14055,17 +14216,27 @@ index 0000000000000000000000000000000000000000..bb88fa8513454525c1d33cab05cda7db
 +    expect(c.read(themeSettingProvider).primaryColor, isNull);
 +    expect(c.read(themeSettingProvider).themeMode, ThemeMode.system);
 +  });
-+  testWidgets('about keeps the full logo and exposes only manual TC updates', (
++  testWidgets('about keeps the TC logo and separates FlClash from TC', (
 +    tester,
 +  ) async {
-+    await mount(tester, const AboutView());
++    final container = await mount(tester, const AboutView());
 +    final icon = find.byKey(const ValueKey('tc-about-icon'));
 +    expect(tester.getSize(icon), const Size.square(96));
 +    expect(tester.widget<Image>(icon).fit, BoxFit.cover);
 +    expect(find.text('TC'), findsOneWidget);
-+    expect(find.text('检查更新'), findsOneWidget);
-+    expect(find.text('自动检查更新'), findsNothing);
-+    expect(find.text('更新渠道'), findsNothing);
++    expect(find.text('检查 FlClash 更新'), findsOneWidget);
++    expect(find.text('自动检查更新'), findsOneWidget);
++    expect(find.text('更新渠道'), findsOneWidget);
++    expect(container.read(appSettingProvider).autoCheckUpdate, isFalse);
++    expect(container.read(appSettingProvider).updateChannel, UpdateChannel.stable);
++    await tester.ensureVisible(find.text('自动检查更新'));
++    await tester.pumpAndSettle();
++    await tester.tap(find.text('自动检查更新'));
++    await tester.pumpAndSettle();
++    expect(container.read(appSettingProvider).autoCheckUpdate, isTrue);
++    await tester.ensureVisible(find.text('检查 TC 更新'));
++    expect(find.text('检查 TC 更新'), findsOneWidget);
++    expect(tester.takeException(), isNull);
 +  });
 +}
 diff --git a/test/views/dashboard/proxy_groups_card_test.dart b/test/views/dashboard/proxy_groups_card_test.dart
@@ -14287,3 +14458,163 @@ index ee05cf343db515940ae68b3446582d4946b97ed7..2c4cee3c032c32bb0ec6592eb2101af5
      tested.add(proxy.name);
    }
  }
+diff --git a/lib/common/tc_upstream.dart b/lib/common/tc_upstream.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..186bbe79bb4cca4af33505a6ecbb610fd001ebb7
+--- /dev/null
++++ b/lib/common/tc_upstream.dart
+@@ -0,0 +1,58 @@
++import 'package:fl_clash/common/constant.dart';
++import 'package:fl_clash/common/release_version.dart';
++import 'package:fl_clash/common/request.dart';
++import 'package:fl_clash/enum/enum.dart';
++
++const tcUpstreamTag = String.fromEnvironment(
++  'TC_UPSTREAM',
++  defaultValue: 'v0.9.7',
++);
++
++final class FlClashRelease {
++  const FlClashRelease._(this.tag, this.isNewer);
++
++  final String tag;
++  final bool isNewer;
++
++  Uri get notes => Uri.https('github.com', '/$repository/releases/tag/$tag');
++
++  static FlClashRelease compare(
++    String base,
++    Map<String, dynamic> release,
++    UpdateChannel channel,
++  ) {
++    final tag = release['tag_name'];
++    if (release['draft'] == true ||
++        tag is! String ||
++        tag.length > 64 ||
++        !tag.startsWith('v')) {
++      throw const FormatException('Invalid FlClash release');
++    }
++    final installed = ReleaseVersion.tryParse(base);
++    final latest = ReleaseVersion.tryParse(tag);
++    if (installed == null ||
++        installed.isPrerelease ||
++        latest == null ||
++        !latest.isPublished ||
++        latest.toString() != tag ||
++        (channel == UpdateChannel.stable &&
++            (latest.isPrerelease || release['prerelease'] == true))) {
++      throw const FormatException('Invalid FlClash channel or tag');
++    }
++    return FlClashRelease._(tag, latest > installed);
++  }
++
++  static final _checks = <UpdateChannel, Future<FlClashRelease>>{};
++
++  static Future<FlClashRelease> check(UpdateChannel channel) =>
++      _checks.putIfAbsent(
++        channel,
++        () => request
++            .newestRelease(channel)
++            .timeout(const Duration(seconds: 20))
++            .then((data) => compare(tcUpstreamTag, data, channel))
++            .whenComplete(() {
++              _checks.remove(channel);
++            }),
++      );
++}
+diff --git a/lib/manager/app_manager.dart b/lib/manager/app_manager.dart
+index 22253558b3aa10432dae341e7e6cdfe8de4ae906..3d4625629fdebf6fdd6e6b4706d9c2767b1ae6fc 100644
+--- a/lib/manager/app_manager.dart
++++ b/lib/manager/app_manager.dart
+@@ -2,6 +2,7 @@ import 'dart:async';
+ 
+ import 'package:fl_clash/common/common.dart';
+ import 'package:fl_clash/common/system_dns.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/mitm.dart';
+@@ -35,6 +36,17 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+         _updateVisible(WidgetsBinding.instance.lifecycleState);
+       }
+     });
++    if (system.isAndroid) {
++      ref.listenManual(initProvider, (_, _) => _scheduleFlCheck());
++      ref.listenManual(
++        appSettingProvider.select((s) => (s.autoCheckUpdate, s.updateChannel)),
++        (_, _) {
++          _lastFlCheck = null;
++          _scheduleFlCheck();
++        },
++      );
++      scheduleMicrotask(_scheduleFlCheck);
++    }
+     ref.listenManual(configProvider, (prev, next) {
+       if (prev != next) {
+         ref.read(storeActionProvider.notifier).savePreferencesDebounce();
+@@ -72,8 +84,57 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+     }
+   }
+ 
++  Timer? _flTimer;
++  DateTime? _lastFlCheck;
++  String? _announced;
++  int _flEpoch = 0;
++
++  void _scheduleFlCheck() {
++    _flTimer?.cancel();
++    final epoch = ++_flEpoch;
++    if (!mounted ||
++        !system.isAndroid ||
++        !ref.read(initProvider) ||
++        !ref.read(appSettingProvider).autoCheckUpdate ||
++        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
++      return;
++    }
++    const interval = Duration(minutes: 30);
++    final now = DateTime.now();
++    final last = _lastFlCheck;
++    if (last != null && !last.isAfter(now) && now.difference(last) < interval) {
++      _flTimer = Timer(interval - now.difference(last), _scheduleFlCheck);
++      return;
++    }
++    _lastFlCheck = now;
++    _flTimer = Timer(interval, _scheduleFlCheck);
++    unawaited(_notifyFlUpdate(epoch, ref.read(appSettingProvider).updateChannel));
++  }
++
++  Future<void> _notifyFlUpdate(int epoch, UpdateChannel channel) async {
++    final FlClashRelease result;
++    try {
++      result = await FlClashRelease.check(channel);
++    } catch (_) {
++      if (mounted && epoch == _flEpoch) _lastFlCheck = null;
++      return;
++    }
++    if (!mounted ||
++        _flEpoch != epoch ||
++        !result.isNewer ||
++        _announced == result.tag) {
++      return;
++    }
++    _announced = result.tag;
++    dialogs.showBanner(
++      '${currentAppLocalizations.discoverNewVersion} · FlClash ${result.tag}',
++      onTap: () => unawaited(dialogs.openUrl(result.notes.toString())),
++    );
++  }
++
+   @override
+   void dispose() {
++    _flTimer?.cancel();
+     WidgetsBinding.instance.removeObserver(this);
+     super.dispose();
+   }
+@@ -107,6 +168,7 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+   @override
+   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+     _updateVisible(state);
++    _scheduleFlCheck();
+     if (state == AppLifecycleState.resumed) {
+       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
+       // A certificate removed meanwhile stops decryption before the next start.

@@ -6,7 +6,7 @@ import re
 import subprocess
 import zipfile
 
-from release import require, serial
+from release import require, serial, verify_source
 
 FORBID = {'.git','.gradle','.dart_tool','.claude','.codex','.run','.gemini','.zed',
           '.idea','.vscode','.codegraph','__pycache__','ephemeral','.plugin_symlinks',
@@ -80,6 +80,8 @@ def package(root, kit, dest, version, tag, commit, native):
             require(z.getinfo(prefix+rel).file_size>0,'Missing '+rel)
         require(f'version: {version}+{serial(version)}' in z.read(prefix+'app/pubspec.yaml').decode(),'Wrong source version')
         print(f'{dest}: {len(z.namelist())} files, verified')
+    if native == 'source':
+        verify_source(dest, version, tag, commit)
 
 
 if __name__ == '__main__':

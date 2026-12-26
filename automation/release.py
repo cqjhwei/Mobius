@@ -43,10 +43,12 @@ def serial(version):
 
 def verify(path, version, prior_code, signed=True):
     code = serial(version)
-    require(code > prior_code >= BASE, "Refusing a non-increasing build")
+    require(code == prior_code + 1 and prior_code >= BASE, "Unexpected version sequence")
+    require(0 < path.stat().st_size <= 256 * 1024 * 1024, "APK exceeds the TC download limit")
     info = run("aapt2", "dump", "badging", path)
     require(info.startswith(f"package: name='{APP}' versionCode='{code}' versionName='{version}' "), "APK identity")
-    require("application-label:'TC'" in info and "native-code: 'arm64-v8a'" in info, "APK name/ABI")
+    labels = re.findall(r"^application-label(?:-[^:]*)?:'([^']*)'\s*$", info, re.M)
+    require(labels and set(labels) == {"TC"} and "native-code: 'arm64-v8a'" in info, "APK name/ABI")
     require("application-debuggable" not in info and "testOnly" not in info, "Debug or test build")
     restricted = ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION",
                   "REQUEST_INSTALL_PACKAGES", "CAMERA")
@@ -55,6 +57,8 @@ def verify(path, version, prior_code, signed=True):
     run("zipalign", "-c", "-P", "16", "4", path)
     with zipfile.ZipFile(path) as z:
         require(len(set(z.namelist())) == len(z.namelist()) and z.testzip() is None, "Invalid APK archive")
+        require(all(f.startswith("lib/arm64-v8a/") for f in z.namelist() if f.startswith("lib/")),
+                "Unexpected architecture in APK")
         require(hashlib.sha256(z.read("assets/flutter_assets/assets/images/icon.png")).hexdigest() == ICON,
                 "TC cat icon changed")
         for lib in ("app", "flutter", "concord", "core_jni", "concord_tsnet", "native", "sqlite3"):
@@ -66,6 +70,49 @@ def verify(path, version, prior_code, signed=True):
         for v in ("v2", "v3"):
             require(re.search(rf"Verified using {v} scheme .*: true", report), f"No {v} signature")
     print(f"{APP} {version} ({code}) {'verified' if signed else 'preflight OK'}")
+
+
+def verify_source(archive, version, upstream, commit):
+    prefix = f"TC-{version}/"
+    with zipfile.ZipFile(archive) as z:
+        names = z.namelist()
+        require(len(names) == len(set(names)) and
+                all(n.startswith(prefix) and ".." not in Path(n).parts and "\\" not in n for n in names),
+                "Unexpected source archive layout")
+        meta = json.loads(z.read(prefix + "BUILD.json"))
+        require((meta["version"], meta["versionCode"], meta["upstream"], meta["upstreamCommit"]) ==
+                (version, serial(version), upstream, commit), "Source and release identity disagree")
+        root = prefix + "app/"
+        for rel, digest in json.loads(Path(__file__).with_name("locks.json").read_text()).items():
+            require(hashlib.sha256(z.read(root + rel)).hexdigest() == digest, "Source changed: " + rel)
+        pubspec = z.read(root + "pubspec.yaml").decode()
+        require(f"version: {version}+{serial(version)}" in pubspec.splitlines() and
+                pubspec.count("build_assets: true") == 2, "Wrong source version or disabled native build")
+        about = z.read(root + "lib/views/about.dart")
+        require(b"TcAppearanceItem(" in z.read(root + "lib/views/theme.dart") and
+                b"TcUpdateItem(" in about and b"FlClashCheckButton(" in about, "Missing TC settings entry")
+        require(z.read(root + "lib/views/tc_palette.dart").count(b"  TcPalette(") == 92, "TC palettes")
+    print(f"Source matched {version}, {upstream}, {commit}, TC icons, 92 themes and update entry")
+
+
+def verify_published(next_version):
+    previous = "1.2." + str(serial(next_version) - BASE - 1)
+    with tempfile.TemporaryDirectory() as tmp:
+        def download(path, name, limit):
+            out = Path(tmp) / name
+            subprocess.run(["curl", "--proto", "=https", "--proto-redir", "=https", "-fsSL",
+                            "--max-time", "150", "--retry", "2", "--max-filesize", str(limit),
+                            "-o", str(out), f"https://github.com/{REPO}/releases/{path}/{name}"], check=True)
+            return out
+        info = json.loads(download("latest/download", "TC-Android.json", 16384).read_bytes())
+        name = f"TC-{previous}-arm64.apk"
+        require((info["version"], info["versionCode"], info["package"], info["certificateSha256"],
+                 info["abi"], info["apk"]) == (previous, serial(previous), APP, CERT, "arm64-v8a", name),
+                "TC release changed during build or has the wrong identity")
+        apk = download("download/tc-v" + previous, name, 256 * 1024 * 1024)
+        require(sha(apk) == info["sha256"], "Previously published APK digest mismatch")
+        verify(apk, previous, serial(previous) - 1)
+        print("Verified the phone update URL, APK digest, original signer and v2/v3 signatures")
 
 
 def sign(src, out, keystore, password):
@@ -102,6 +149,9 @@ def main():
     key64 = os.environ.pop("TC_P12_BASE64", "")
     passwd = os.environ.pop("TC_STORE_PASSWORD", "")
     require(not args.src.is_symlink() and args.src.is_file(), "Invalid input")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        verify_source(args.src.with_name(f"TC-{args.version}-Source.zip"),
+                      args.version, args.upstream, args.commit)
     verify(args.src, args.version, args.previous, signed=False)
     args.dest.mkdir(parents=True, exist_ok=True)
     final = args.dest / f"TC-{args.version}-arm64.apk"
