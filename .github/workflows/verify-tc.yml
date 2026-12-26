@@ -12,7 +12,7 @@ jobs:
       UP_SHA: d488ab617865816df06690b39a98f5a14c9b7f46
       TC_VERSION: 1.2.2
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Verify release selection tests and build script
@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           python3 -B automation/test_gates.py
           bash -n automation/build.sh
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: concord-net/FlClash
           ref: ${{ env.UP_SHA }}
@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 12
     environment: tc-signing
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           sparse-checkout: automation

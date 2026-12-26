@@ -30,7 +30,7 @@ jobs:
       upstream: ${{ steps.plan.outputs.upstream }}
       commit: ${{ steps.plan.outputs.commit }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - id: plan
@@ -51,10 +51,10 @@ jobs:
       UP_TAG: ${{ needs.plan.outputs.upstream }}
       CARGO_INCREMENTAL: '0'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: concord-net/FlClash
           ref: ${{ needs.plan.outputs.commit }}
@@ -65,7 +65,7 @@ jobs:
       - name: Merge TC customizations and validate fixed files
         id: pins
         run: python3 automation/sync.py apply
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: ${{ steps.pins.outputs.go }}
           cache: false
@@ -91,7 +91,7 @@ jobs:
           flutter precache --android
       - name: Generate, analyze, test and compile ARM64 from source
         run: bash automation/build.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tc-unsigned
           path: |
@@ -112,11 +112,11 @@ jobs:
       UP_SHA: ${{ needs.plan.outputs.commit }}
       UP_TAG: ${{ needs.plan.outputs.upstream }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           sparse-checkout: automation
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: tc-unsigned
           path: incoming
@@ -141,7 +141,7 @@ jobs:
           cp "incoming/TC-$TC_VERSION-Source.zip" signed/
           cd signed
           sha256sum "TC-$TC_VERSION-arm64.apk" "TC-$TC_VERSION-Source.zip" TC-Android.json > SHA256SUMS.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tc-verified
           path: signed/
@@ -156,7 +156,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: tc-verified
           path: signed
