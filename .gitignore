@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tc.yml
+!/automation/
+!/automation/*.py
+!/automation/*.sh
+!/automation/*.json
+!/automation/*.sha256
+!/automation/tc.patch
