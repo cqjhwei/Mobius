@@ -21,8 +21,9 @@ restore_pubspec
 trap - EXIT
 test "$(grep -c 'build_assets: true' pubspec.yaml)" -eq 2
 flutter pub get --enforce-lockfile
-flutter build apk --release --no-pub --split-per-abi --target-platform android-arm64 \
+flutter build apk --release --split-per-abi --target-platform android-arm64 \
   --build-name "$TC_VERSION" --build-number "$TC_CODE" --dart-define=APP_ENV=stable
+git diff --exit-code -- pubspec.lock
 zipalign -P 16 -f 4 build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../dist/unsigned.apk
 cd ..
 python3 automation/source.py
