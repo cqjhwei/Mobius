@@ -86,6 +86,7 @@ jobs:
           CA_SHA: ${{ steps.pins.outputs.digest }}
         run: |
           set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sdkmanager "platforms;android-$SDK" "build-tools;36.0.0" "ndk;$NDK"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
@@ -142,6 +143,7 @@ jobs:
       - name: Check artifacts before secrets are available
         run: |
           set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sdkmanager 'build-tools;36.0.0'
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
           test -s "incoming/TC-$TC_VERSION-Source.zip"
