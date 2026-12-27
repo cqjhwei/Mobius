@@ -195,7 +195,17 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS.txt
-          gh release create "tc-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "::error::main changed during this build. Rebuild the latest main before publishing."
+            exit 1
+          fi
+          notes="TC $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA)"
+          if [ "$VERSION" = "1.2.3" ]; then
+            notes+=$'\n\n修复「核心优选」手动测速，优先刷新各地区卡片并继续测完全部节点。保留当前地区选择和后台测速策略。\n在「关于」中可单独检查 FlClash 新版本，TC 仍通过自己的更新渠道升级。'
+          fi
+          notes+=$'\n\n直接打开同签名 APK 并选择更新，请保留原应用。完整源码见 Source.zip。'
+          gh release create "tc-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$current" \
             --latest --title "TC $VERSION · Android ARM64" \
-            --notes "TC $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA). 保留原应用，打开同签名 APK，选择更新。完整源码见 Source.zip。" \
+            --notes "$notes" \
             "TC-$VERSION-arm64.apk" "TC-$VERSION-Source.zip" TC-Android.json SHA256SUMS.txt

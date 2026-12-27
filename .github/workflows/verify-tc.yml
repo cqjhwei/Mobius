@@ -27,7 +27,7 @@ jobs:
             sdkmanager 'build-tools;36.0.0'
           fi
           PYTHONPATH=automation python3 -B - <<'PY'
-          import json, re, subprocess, tempfile, zipfile
+          import hashlib, json, re, subprocess, tempfile, zipfile
           from pathlib import Path
           from release import APP, BASE, CERT, REPO, require, run, serial, sha, verify, verify_source
           from sync import stable
@@ -76,11 +76,40 @@ jobs:
               print('Permissions:', len(old), 'to', len(new), 'added:', sorted(new-old), 'removed:', sorted(old-new))
               require(old == new, 'Android permissions changed, please review')
               def artwork(path):
+                  table, files = {}, {}
+                  for line in run('aapt2', 'dump', 'resources', path).splitlines():
+                      item = re.match(r'\s*resource (0x\w+) (\S+)', line)
+                      if item:
+                          key = item[2]
+                          table[item[1]] = key
+                      entry = re.match(r'\s+\(([^)]*)\) \(file\) (\S+)', line)
+                      if entry:
+                          files[key, entry[1]] = entry[2]
+                  manifest = run('aapt2', 'dump', 'xmltree', '--file', 'AndroidManifest.xml', path)
+                  launcher = re.search(r'android:icon\(\w+\)=@(0x\w+)', manifest)
+                  require(launcher and table.get(launcher[1]) == 'mipmap/ic_launcher', 'Unexpected launcher')
+                  expected = {'mipmap/ic_launcher', 'drawable/ic_launcher_art', 'drawable/ic_launcher_plate',
+                              'drawable/$ic_launcher_plate__0', 'drawable/ic_launcher_monochrome',
+                              'drawable/ic_launcher_foreground', 'drawable/ic_splash'}
+                  result = {}
                   with zipfile.ZipFile(path) as z:
-                      return {n: z.read(n) for n in z.namelist()
-                              if 'ic_launcher' in n or 'ic_splash' in n or n.endswith('images/icon.png')}
+                      for (key, config), file in files.items():
+                          if key not in expected:
+                              continue
+                          if file.endswith('.xml'):
+                              xml = run('aapt2', 'dump', 'xmltree', '--file', file, path)
+                              xml = re.sub(r' \(line=\d+\)', '', xml)
+                              content = re.sub(r'@(0x7f\w{6})', lambda m: '@' + table[m[1]], xml)
+                          else:
+                              content = hashlib.sha256(z.read(file)).hexdigest()
+                          result[key, config] = content
+                      require({k for k, c in result} == expected and
+                              sum(k == 'mipmap/ic_launcher' for k, c in result) >= 12, 'Incomplete artwork')
+                      icon = z.read('assets/flutter_assets/assets/images/icon.png')
+                      result['inapp', ''] = hashlib.sha256(icon).hexdigest()
+                  return result
               prior_icons, icons = artwork(before), artwork(apk)
-              require(len(icons) >= 33 and icons == prior_icons, 'Launcher, splash or in-app artwork changed')
+              require(len(icons) >= 19 and icons == prior_icons, 'Launcher, splash or in-app artwork changed')
               print('Identical launcher, splash and in-app icons:', len(icons))
               verify_source(source, version, data['upstream'], data['upstreamCommit'])
               root = f'TC-{version}/'
