@@ -72,6 +72,46 @@ def verify(path, version, prior_code, signed=True):
     print(f"{APP} {version} ({code}) {'verified' if signed else 'preflight OK'}")
 
 
+# TC-owned files are locked byte for byte. Shared upstream files must keep
+# these connections even after a successful three-way merge.
+TC_HOOKS = {
+    'lib/views/tools.dart': ['widget: const TcResults()', 'widget: const TcNetwork()',
+                             'widget: const TcBackups()', 'widget: const TcCenter()'],
+    'lib/views/proxies/proxies.dart': ['tooltip: context.appLocalizations.tcResults',
+                                       'onPressed: _results', 'builder: (_) => const TcResults()'],
+    'lib/views/about.dart': ['widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
+    'lib/views/theme.dart': ['TcAppearanceItem('],
+    'lib/views/backup_and_restore.dart': ['widget: const TcBackups()', '_localSnapshots(),'],
+    'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check('],
+    'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
+    'lib/providers/actions/proxies.dart': [
+        'tcMetrics.record(', 'tcMetrics.finish()', 'tcProbeBatches(', '_manualTest(groups, page: page)',
+        'unawaited(tcRetryFailed())', 'await _runDelayTests(batches, full: true)'],
+    'lib/providers/actions/profiles.dart': ['protect(TcReason.profile)', 'validate: _guarded(profile)'],
+    'lib/providers/actions/scripts.dart': ['protect(TcReason.script)'],
+    'lib/providers/actions/backup.dart': ['TcSnapshots(', 'safetyCopy: true', 'await capture(TcReason.restore)'],
+}
+TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
+TC_LABELS = ('tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
+             'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree')
+
+
+def require_tc_features(read):
+    for rel, hooks in TC_HOOKS.items():
+        text = read(rel)
+        for hook in hooks:
+            minimum = 2 if hook in ('validate: _guarded(profile)', 'tcMetrics.record(') else 1
+            require(text.count(hook) >= minimum, f'TC feature missing from {rel}: {hook}')
+        if rel == 'lib/views/tools.dart':
+            require(max(text.index(hook) for hook in hooks) < text.index('if (navigation.isNotEmpty)'),
+                    'Keep TC shortcuts first on the Tools page')
+    for locale in TC_LOCALES:
+        labels = json.loads(read(f'arb/intl_{locale}.arb'))
+        for key in TC_LABELS:
+            require(isinstance(labels.get(key), str) and labels[key].strip(),
+                    f'Missing TC {locale} label: {key}')
+
+
 def verify_source(archive, version, upstream, commit):
     prefix = f"TC-{version}/"
     with zipfile.ZipFile(archive) as z:
@@ -83,6 +123,7 @@ def verify_source(archive, version, upstream, commit):
         require((meta["version"], meta["versionCode"], meta["upstream"], meta["upstreamCommit"]) ==
                 (version, serial(version), upstream, commit), "Source and release identity disagree")
         root = prefix + "app/"
+        require_tc_features(lambda rel: z.read(root + rel).decode("utf-8"))
         for rel, digest in json.loads(Path(__file__).with_name("locks.json").read_text()).items():
             require(hashlib.sha256(z.read(root + rel)).hexdigest() == digest, "Source changed: " + rel)
         pubspec = z.read(root + "pubspec.yaml").decode()
@@ -92,7 +133,7 @@ def verify_source(archive, version, upstream, commit):
         require(b"TcAppearanceItem(" in z.read(root + "lib/views/theme.dart") and
                 b"TcUpdateItem(" in about and b"FlClashCheckButton(" in about, "Missing TC settings entry")
         require(z.read(root + "lib/views/tc_palette.dart").count(b"  TcPalette(") == 92, "TC palettes")
-    print(f"Source matched {version}, {upstream}, {commit}, TC icons, 92 themes and update entry")
+    print(f"Source matched {version}, {upstream}, {commit}, TC icons, 92 themes, first-screen shortcuts, retry, diagnostics, backups and updates")
 
 
 def verify_published(next_version):

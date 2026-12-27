@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from release import APP, CERT, REPO, require, run, serial, sha
+from release import APP, CERT, REPO, require, require_tc_features, run, serial, sha
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = 'concord-net/FlClash'
@@ -98,6 +98,7 @@ def configure(root, version, repo=REPO):
     subprocess.run(['git', 'apply', '--3way', '--index', str(HERE / 'tc.patch')], cwd=root, check=True)
     for rel, expected in json.loads((HERE / 'locks.json').read_text()).items():
         require(sha(root / rel) == expected, 'Changed protected file: ' + rel)
+    require_tc_features(lambda rel: (root / rel).read_text(encoding='utf-8'))
     gradle = (root / 'android/app/build.gradle.kts').read_text()
     require(f'applicationId = "{APP}"' in gradle and 'signingConfigs.getByName("debug")' not in gradle,
             'Gradle signing or package changed')

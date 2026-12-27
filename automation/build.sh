@@ -19,7 +19,8 @@ dart run build_runner build
 flutter analyze --no-pub --no-fatal-infos
 flutter test --no-pub --dart-define="TC_UPSTREAM=$UP_TAG" --concurrency=2 --reporter=expanded \
   test/tc test/l10n test/lint test/common/request_test.dart test/common/release_version_test.dart \
-  test/providers/proxies_action_test.dart test/core/api/proxy_worker_test.dart \
+  test/providers/proxies_action_test.dart test/providers/backup_action_test.dart \
+  test/providers/backup_restore_test.dart test/providers/profiles_action_test.dart test/core/api/proxy_worker_test.dart \
   test/database/migration_test.dart test/database/migration_v1_to_v2_test.dart \
   test/views/theme_test.dart test/widgets/proxies_list_test.dart test/widgets/proxies_pull_test.dart
 restore_pubspec

@@ -4508,11 +4508,66 @@ index cda69cf8587536ba8d63ed23cdd410adbae97acd..85e418e284d3ac27f74da091dd4c2fdc
  android.newDsl=true
 +force-version-code-ignoring-abi=true
 diff --git a/arb/intl_en.arb b/arb/intl_en.arb
-index 8996180152e27dd1dd8aeadae70dbd6776426515..413e8aa74ebd745569946deba3ac779925815b4e 100644
+index 8996180152e27dd1dd8aeadae70dbd6776426515..6d115f8a8dd23d60bd4ca4d31d23f08a4c28f9b2 100644
 --- a/arb/intl_en.arb
 +++ b/arb/intl_en.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "Test results",
++  "tcSession": "Current session",
++  "tcSessionHint": "Counted by node and test URL. Tap for the last 20 results.",
++  "tcRetry": "Retry failed tests only",
++  "tcTested": "Tested",
++  "tcBad": "Failed",
++  "tcOk": "Passed",
++  "tcBackups": "Local backups",
++  "tcAutomatic": "Automatic backups",
++  "tcBackupNow": "Back up now",
++  "tcKeepThree": "Before replacing profiles, saving scripts or handing off an in-app update. Keep the last 3.",
++  "tcBeforeProfile": "Before profile update",
++  "tcBeforeScript": "Before script edit",
++  "tcBeforeUpgrade": "Before app update",
++  "tcBeforeRestore": "Before restore",
++  "tcManual": "Manual backup",
++  "tcRecords": "Backup history",
++  "tcLocalOnly": "On this device only",
++  "tcLocalHint": "Includes subscriptions and scripts. Uninstalling or clearing app data deletes the backups.",
++  "tcRestoreHint": "Restore profiles, scripts and settings. A safety backup must succeed first.",
++  "tcStorageError": "Check available storage and the backup file.",
++  "tcSnapshotFailed": "Automatic backup failed. No new copy was saved.",
++  "tcWait": "Wait for pending updates and try again.",
++  "tcCenter": "Update center",
++  "tcBuild": "Build and tests",
++  "tcSign": "Signature checks",
++  "tcPublish": "Publish",
++  "tcPlan": "Version check",
++  "tcSkip": "Skipped",
++  "tcPipeline": "Latest workflow run",
++  "tcJobHint": "Version checks may skip later steps.",
++  "tcNoStatus": "Unavailable. Try again later.",
++  "tcStable": "Upstream stable release",
++  "tcReady": "Included in the available TC update",
++  "tcPending": "Awaiting a matching TC release",
++  "tcAligned": "Up to date",
++  "tcChecked": "Last checked",
++  "tcInstall": "Download TC update",
++  "tcNetwork": "Network diagnostics",
++  "tcConnect": "Start the proxy and wait for it to connect.",
++  "tcSelected": "Current selection",
++  "tcRun": "Run diagnostics",
++  "tcTargets": "Check exit IP and download a public 35 KB file from GitHub.",
++  "tcChanged": "Network or node changed. Run again.",
++  "tcExit": "Exit comparison",
++  "tcSame": "Exit region matches",
++  "tcDifferent": "Exit region differs",
++  "tcDirect": "Request went direct",
++  "tcUnknown": "Unable to compare regions",
++  "tcDns": "System DNS",
++  "tcFile": "Test file integrity",
++  "tcPath": "Exit probe route",
++  "tcScope": "Other apps may use different rules.",
++  "tcDownloadHint": "Could not verify the test file. Check GitHub routing or retry a local alternative.",
++  "tcRouteHint": "Check the route and node. IP geolocation may be inaccurate.",
 +  "tcCheckTc": "Check for TC updates",
 +  "tcCheckFl": "Check for FlClash updates",
 +  "tcFlChecking": "Checking…",
@@ -4535,7 +4590,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..413e8aa74ebd745569946deba3ac7799
    "rule": "Rule",
    "rules": "Rules",
    "global": "Global",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "Scan the code with your phone's camera and paste the link on the page that opens. Both devices need to be on the same network.",
    "sendFromPhoneNoNetwork": "This device is not connected to a local network",
    "sendFromPhonePermissionDenied": "Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app's settings.",
@@ -4544,7 +4599,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..413e8aa74ebd745569946deba3ac7799
    "sendFromPhonePageHint": "Subscription link or proxy share link",
    "send": "Send",
    "sendFromPhonePageSent": "Sent. Confirm the import on the other device.",
-@@ -478,7 +497,7 @@
+@@ -478,7 +552,7 @@
    "actionDelayTest": "Test all delays",
    "actionUpdateProfiles": "Update profiles",
    "disclaimer": "Disclaimer",
@@ -4554,11 +4609,66 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..413e8aa74ebd745569946deba3ac7799
    "disclaimerSoftwareContent": "The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.",
    "disclaimerNoServiceStatement": "The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.",
 diff --git a/arb/intl_es.arb b/arb/intl_es.arb
-index 77265b800dbb1471d5ff9f7c22bf761eb881594f..120b075787f27dfdcc675b1f916c2a98775ebb28 100644
+index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9824e4ae6fccda93a8323646d9c4ff77f5f3c646 100644
 --- a/arb/intl_es.arb
 +++ b/arb/intl_es.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "Resultados",
++  "tcSession": "Sesión actual",
++  "tcSessionHint": "Por nodo y URL. Toca para ver las últimas 20 pruebas.",
++  "tcRetry": "Reintentar solo los fallidos",
++  "tcTested": "Total",
++  "tcBad": "Fallos",
++  "tcOk": "Éxito",
++  "tcBackups": "Copias locales",
++  "tcAutomatic": "Copias automáticas",
++  "tcBackupNow": "Crear copia",
++  "tcKeepThree": "Antes de cambiar perfiles, scripts o actualizar desde TC. Se guardan 3 copias.",
++  "tcBeforeProfile": "Antes de actualizar el perfil",
++  "tcBeforeScript": "Antes de editar el script",
++  "tcBeforeUpgrade": "Antes de actualizar TC",
++  "tcBeforeRestore": "Antes de restaurar",
++  "tcManual": "Copia manual",
++  "tcRecords": "Historial",
++  "tcLocalOnly": "Solo en este dispositivo",
++  "tcLocalHint": "Incluyen suscripciones y scripts. Al desinstalar o borrar los datos se eliminan.",
++  "tcRestoreHint": "Restaurar perfiles, scripts y ajustes tras guardar una copia actual.",
++  "tcStorageError": "Comprueba el espacio y la copia.",
++  "tcSnapshotFailed": "Error en la copia automática.",
++  "tcWait": "Espera a que terminen las actualizaciones.",
++  "tcCenter": "Actualizaciones",
++  "tcBuild": "Compilación y pruebas",
++  "tcSign": "Verificación de firma",
++  "tcPublish": "Publicación",
++  "tcPlan": "Comprobar versión",
++  "tcSkip": "Omitido",
++  "tcPipeline": "Última ejecución",
++  "tcJobHint": "La comprobación puede omitir pasos posteriores.",
++  "tcNoStatus": "No disponible. Inténtalo de nuevo.",
++  "tcStable": "Versión estable de origen",
++  "tcReady": "Incluida en la actualización de TC",
++  "tcPending": "Pendiente de una versión de TC",
++  "tcAligned": "Al día",
++  "tcChecked": "Última consulta",
++  "tcInstall": "Descargar actualización de TC",
++  "tcNetwork": "Diagnóstico de red",
++  "tcConnect": "Activa el proxy y espera la conexión.",
++  "tcSelected": "Selección actual",
++  "tcRun": "Iniciar diagnóstico",
++  "tcTargets": "Consulta la IP de salida y descarga 35 kB de GitHub.",
++  "tcChanged": "Ruta modificada. Vuelve a comprobar.",
++  "tcExit": "Comparar salida",
++  "tcSame": "Región coincidente",
++  "tcDifferent": "Región distinta",
++  "tcDirect": "Conexión directa",
++  "tcUnknown": "Región indeterminada",
++  "tcDns": "DNS del sistema",
++  "tcFile": "Verificación del archivo",
++  "tcPath": "Ruta de la consulta",
++  "tcScope": "Otras apps pueden usar reglas distintas.",
++  "tcDownloadHint": "Fallo de archivo. Comprueba las reglas de GitHub o prueba otro nodo de la región.",
++  "tcRouteHint": "Comprueba la ruta y el nodo. La ubicación IP puede ser imprecisa.",
 +  "tcCheckTc": "Buscar actualizaciones de TC",
 +  "tcCheckFl": "Buscar actualizaciones de FlClash",
 +  "tcFlChecking": "Buscando…",
@@ -4581,7 +4691,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..120b075787f27dfdcc675b1f916c2a98
    "rule": "Regla",
    "rules": "Reglas",
    "global": "Global",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
    "sendFromPhoneNoNetwork": "Este dispositivo no está conectado a una red local",
    "sendFromPhonePermissionDenied": "Para recibir un enlace desde el teléfono, FlClash necesita el permiso Dispositivos cercanos, que le da acceso a la red local. Actívalo en los ajustes de la aplicación.",
@@ -4590,7 +4700,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..120b075787f27dfdcc675b1f916c2a98
    "sendFromPhonePageHint": "Enlace de suscripción o enlace para compartir un proxy",
    "send": "Enviar",
    "sendFromPhonePageSent": "Enviado. Confirma la importación en el otro dispositivo.",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "Probar la latencia de todos",
    "actionUpdateProfiles": "Actualizar perfiles",
    "disclaimer": "Aviso legal",
@@ -4600,11 +4710,66 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..120b075787f27dfdcc675b1f916c2a98
    "disclaimerSoftwareContent": "El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.",
    "disclaimerNoServiceStatement": "El Software en sí no proporciona ningún servidor proxy, nodo, suscripción ni servicio de acceso a la red, y no mantiene ninguna relación de asociación, representación ni garantía con ningún proveedor de dichos servicios.",
 diff --git a/arb/intl_fr.arb b/arb/intl_fr.arb
-index 9457035395a0021fbfc460e8c4e80b951d33a4b3..c8860b4bc4d7cf5ecd640f972bfc8379e097e4f1 100644
+index 9457035395a0021fbfc460e8c4e80b951d33a4b3..94065ade196e481725a4ee3a428e1211eed948a7 100644
 --- a/arb/intl_fr.arb
 +++ b/arb/intl_fr.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "Résultats",
++  "tcSession": "Session actuelle",
++  "tcSessionHint": "Par nœud et URL. Touchez pour voir les 20 derniers tests.",
++  "tcRetry": "Retester les échecs",
++  "tcTested": "Total",
++  "tcBad": "Échec",
++  "tcOk": "Réussi",
++  "tcBackups": "Sauvegardes locales",
++  "tcAutomatic": "Sauvegarde automatique",
++  "tcBackupNow": "Sauvegarder",
++  "tcKeepThree": "Avant de modifier un profil, un script ou de mettre à jour via TC. Garde 3 copies.",
++  "tcBeforeProfile": "Avant mise à jour du profil",
++  "tcBeforeScript": "Avant modification du script",
++  "tcBeforeUpgrade": "Avant mise à jour de TC",
++  "tcBeforeRestore": "Avant restauration",
++  "tcManual": "Sauvegarde manuelle",
++  "tcRecords": "Historique",
++  "tcLocalOnly": "Sur cet appareil uniquement",
++  "tcLocalHint": "Abonnements et scripts inclus. Désinstaller ou effacer les données les supprime.",
++  "tcRestoreHint": "Restaure profils, scripts et réglages après sauvegarde de l’état actuel.",
++  "tcStorageError": "Vérifiez l’espace libre et la sauvegarde.",
++  "tcSnapshotFailed": "Échec de la sauvegarde automatique.",
++  "tcWait": "Attendez la fin des mises à jour.",
++  "tcCenter": "Mises à jour",
++  "tcBuild": "Compilation et tests",
++  "tcSign": "Vérification de signature",
++  "tcPublish": "Publication",
++  "tcPlan": "Vérification de version",
++  "tcSkip": "Ignoré",
++  "tcPipeline": "Dernière exécution",
++  "tcJobHint": "Les étapes suivantes peuvent être ignorées.",
++  "tcNoStatus": "Indisponible. Réessayez.",
++  "tcStable": "Version stable en amont",
++  "tcReady": "Incluse dans la mise à jour de TC",
++  "tcPending": "En attente de la version TC",
++  "tcAligned": "À jour",
++  "tcChecked": "Dernière vérification",
++  "tcInstall": "Télécharger la mise à jour TC",
++  "tcNetwork": "Diagnostic réseau",
++  "tcConnect": "Démarrez le proxy et attendez la connexion.",
++  "tcSelected": "Sélection actuelle",
++  "tcRun": "Lancer le diagnostic",
++  "tcTargets": "Vérifie l’IP de sortie et télécharge 35 ko depuis GitHub.",
++  "tcChanged": "Le trajet a changé. Relancez le test.",
++  "tcExit": "Comparer la sortie",
++  "tcSame": "Région identique",
++  "tcDifferent": "Région différente",
++  "tcDirect": "Connexion directe",
++  "tcUnknown": "Région indéterminée",
++  "tcDns": "DNS système",
++  "tcFile": "Contrôle du fichier",
++  "tcPath": "Trajet de la requête",
++  "tcScope": "Les règles peuvent varier selon l’application.",
++  "tcDownloadHint": "Échec du contrôle. Vérifiez les règles GitHub ou essayez un autre nœud de la région.",
++  "tcRouteHint": "Vérifiez le trajet et le nœud. La localisation IP peut être inexacte.",
 +  "tcCheckTc": "Mises à jour de TC",
 +  "tcCheckFl": "Mises à jour de FlClash",
 +  "tcFlChecking": "Vérification…",
@@ -4627,7 +4792,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..c8860b4bc4d7cf5ecd640f972bfc8379
    "rule": "Règle",
    "rules": "Règles",
    "global": "Global",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "Scannez le code avec l'appareil photo du téléphone, puis collez le lien dans la page qui s'ouvre. Les deux appareils doivent être sur le même réseau.",
    "sendFromPhoneNoNetwork": "Cet appareil n'est connecté à aucun réseau local",
    "sendFromPhonePermissionDenied": "Pour recevoir un lien depuis le téléphone, FlClash a besoin de l'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l'application.",
@@ -4636,7 +4801,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..c8860b4bc4d7cf5ecd640f972bfc8379
    "sendFromPhonePageHint": "Lien d'abonnement ou lien de partage de proxy",
    "send": "Envoyer",
    "sendFromPhonePageSent": "Envoyé. Confirmez l'importation sur l'autre appareil.",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "Tester tous les délais",
    "actionUpdateProfiles": "Mettre à jour les profils",
    "disclaimer": "Avertissement",
@@ -4646,11 +4811,66 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..c8860b4bc4d7cf5ecd640f972bfc8379
    "disclaimerSoftwareContent": "Le Logiciel est un client proxy réseau open source construit sur le cœur Concord. Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.",
    "disclaimerNoServiceStatement": "Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.",
 diff --git a/arb/intl_ja.arb b/arb/intl_ja.arb
-index 64c0b05acff37893442ce80ea6303c093bd67a7d..96170803dd34246605b82ca29c8b18031f26173b 100644
+index 64c0b05acff37893442ce80ea6303c093bd67a7d..d7c678c183052f38b37522f6dc97255e43311e98 100644
 --- a/arb/intl_ja.arb
 +++ b/arb/intl_ja.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "テスト結果",
++  "tcSession": "今回の接続",
++  "tcSessionHint": "ノードとテスト先ごとに集計。タップで直近20回を表示。",
++  "tcRetry": "失敗のみ再テスト",
++  "tcTested": "測定済み",
++  "tcBad": "失敗",
++  "tcOk": "成功",
++  "tcBackups": "設定のバックアップ",
++  "tcAutomatic": "自動バックアップ",
++  "tcBackupNow": "今すぐ保存",
++  "tcKeepThree": "設定・スクリプトの更新前とアプリ内更新時に直近3件を保存。",
++  "tcBeforeProfile": "設定更新前",
++  "tcBeforeScript": "スクリプト編集前",
++  "tcBeforeUpgrade": "アプリ更新前",
++  "tcBeforeRestore": "復元前",
++  "tcManual": "手動保存",
++  "tcRecords": "保存履歴",
++  "tcLocalOnly": "この端末のみ",
++  "tcLocalHint": "購読とスクリプトを含みます。アプリやデータの削除で消去されます。",
++  "tcRestoreHint": "設定とスクリプトを復元します。現在の状態を保存できない場合は中止します。",
++  "tcStorageError": "空き容量とバックアップを確認してください。",
++  "tcSnapshotFailed": "自動保存できませんでした。",
++  "tcWait": "他の更新の完了後にお試しください。",
++  "tcCenter": "更新センター",
++  "tcBuild": "ビルドとテスト",
++  "tcSign": "署名検証",
++  "tcPublish": "公開",
++  "tcPlan": "バージョン確認",
++  "tcSkip": "スキップ",
++  "tcPipeline": "最新のワークフロー",
++  "tcJobHint": "確認のみの場合は以降の手順を省略します。",
++  "tcNoStatus": "取得できません。再試行してください。",
++  "tcStable": "上流の安定版",
++  "tcReady": "TC の更新で利用可能",
++  "tcPending": "対応する TC の公開待ち",
++  "tcAligned": "同期済み",
++  "tcChecked": "最終確認",
++  "tcInstall": "TC の更新をダウンロード",
++  "tcNetwork": "ネットワーク診断",
++  "tcConnect": "プロキシを起動し、接続をお待ちください。",
++  "tcSelected": "現在の選択",
++  "tcRun": "診断を開始",
++  "tcTargets": "出口IPを調べ、GitHubから約35KBの公開ファイルを取得します。",
++  "tcChanged": "経路が変わりました。再診断してください。",
++  "tcExit": "出口の確認",
++  "tcSame": "出口地域が一致",
++  "tcDifferent": "出口地域が不一致",
++  "tcDirect": "直接接続",
++  "tcUnknown": "出口地域が不明",
++  "tcDns": "システムDNS",
++  "tcFile": "ファイル検証",
++  "tcPath": "出口確認の経路",
++  "tcScope": "他のアプリは別のルールを使う場合があります。",
++  "tcDownloadHint": "取得に失敗。GitHubのルールを確認するか同じ地域の別ノードをお試しください。",
++  "tcRouteHint": "経路とノードを確認してください。IPの地域情報に誤りがある場合もあります。",
 +  "tcCheckTc": "TC の更新を確認",
 +  "tcCheckFl": "FlClash の更新を確認",
 +  "tcFlChecking": "確認中…",
@@ -4673,7 +4893,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..96170803dd34246605b82ca29c8b1803
    "rule": "ルール",
    "rules": "ルール",
    "global": "グローバル",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
    "sendFromPhoneNoNetwork": "このデバイスはローカルネットワークに接続されていません",
    "sendFromPhonePermissionDenied": "スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。",
@@ -4682,7 +4902,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..96170803dd34246605b82ca29c8b1803
    "sendFromPhonePageHint": "サブスクリプションリンクまたはプロキシ共有リンク",
    "send": "送信",
    "sendFromPhonePageSent": "送信しました。もう一方のデバイスでインポートを確認してください。",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "すべての遅延をテスト",
    "actionUpdateProfiles": "プロファイルを更新",
    "disclaimer": "免責事項",
@@ -4692,11 +4912,66 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..96170803dd34246605b82ca29c8b1803
    "disclaimerSoftwareContent": "本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。",
    "disclaimerNoServiceStatement": "本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。",
 diff --git a/arb/intl_ko.arb b/arb/intl_ko.arb
-index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..6ddb9050bcb85dfcfb52aff38c32b1ab62976e9e 100644
+index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..946c158acdc39f2b93a9afc1f29ca41c7304a240 100644
 --- a/arb/intl_ko.arb
 +++ b/arb/intl_ko.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "테스트 결과",
++  "tcSession": "현재 세션",
++  "tcSessionHint": "노드와 URL별로 집계합니다. 탭하면 최근 20회가 표시됩니다.",
++  "tcRetry": "실패 항목만 재시도",
++  "tcTested": "측정",
++  "tcBad": "실패",
++  "tcOk": "성공",
++  "tcBackups": "설정 백업",
++  "tcAutomatic": "자동 백업",
++  "tcBackupNow": "지금 백업",
++  "tcKeepThree": "설정 및 스크립트 변경 전과 앱에서 업데이트할 때 최근 3개를 보관합니다.",
++  "tcBeforeProfile": "설정 업데이트 전",
++  "tcBeforeScript": "스크립트 편집 전",
++  "tcBeforeUpgrade": "앱 업데이트 전",
++  "tcBeforeRestore": "복원 전",
++  "tcManual": "수동 백업",
++  "tcRecords": "백업 기록",
++  "tcLocalOnly": "이 기기에만 저장",
++  "tcLocalHint": "구독과 스크립트를 포함합니다. 앱이나 데이터를 지우면 삭제됩니다.",
++  "tcRestoreHint": "프로필과 설정 및 스크립트를 복원합니다. 먼저 현재 상태를 백업해야 합니다.",
++  "tcStorageError": "저장 공간과 백업 파일을 확인하세요.",
++  "tcSnapshotFailed": "자동 백업에 실패했습니다.",
++  "tcWait": "다른 업데이트가 끝난 후 다시 시도하세요.",
++  "tcCenter": "업데이트 센터",
++  "tcBuild": "빌드 및 테스트",
++  "tcSign": "서명 확인",
++  "tcPublish": "출시",
++  "tcPlan": "버전 확인",
++  "tcSkip": "건너뜀",
++  "tcPipeline": "최근 작업",
++  "tcJobHint": "버전 확인 시 후속 단계는 생략될 수 있습니다.",
++  "tcNoStatus": "정보가 없습니다. 다시 시도하세요.",
++  "tcStable": "공식 안정 버전",
++  "tcReady": "TC 업데이트로 사용 가능",
++  "tcPending": "TC 버전 출시 대기 중",
++  "tcAligned": "동기화됨",
++  "tcChecked": "마지막 확인",
++  "tcInstall": "TC 업데이트 다운로드",
++  "tcNetwork": "네트워크 진단",
++  "tcConnect": "프록시를 시작하고 연결을 기다리세요.",
++  "tcSelected": "현재 선택",
++  "tcRun": "진단 시작",
++  "tcTargets": "출구 IP를 확인하고 GitHub에서 약 35KB의 공개 파일을 받습니다.",
++  "tcChanged": "경로가 바뀌었습니다. 다시 검사하세요.",
++  "tcExit": "출구 확인",
++  "tcSame": "출구 지역 일치",
++  "tcDifferent": "출구 지역 불일치",
++  "tcDirect": "직접 연결",
++  "tcUnknown": "지역 확인 불가",
++  "tcDns": "시스템 DNS",
++  "tcFile": "파일 검증",
++  "tcPath": "출구 조회 경로",
++  "tcScope": "앱에 따라 다른 규칙을 사용할 수 있습니다.",
++  "tcDownloadHint": "파일 검사 실패. GitHub 규칙 또는 같은 지역의 다른 노드를 확인하세요.",
++  "tcRouteHint": "경로와 노드를 확인하세요. IP 위치가 부정확할 수 있습니다.",
 +  "tcCheckTc": "TC 업데이트 확인",
 +  "tcCheckFl": "FlClash 업데이트 확인",
 +  "tcFlChecking": "확인 중…",
@@ -4719,7 +4994,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..6ddb9050bcb85dfcfb52aff38c32b1ab
    "rule": "규칙",
    "rules": "규칙",
    "global": "전역",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
    "sendFromPhoneNoNetwork": "이 기기는 로컬 네트워크에 연결되어 있지 않습니다",
    "sendFromPhonePermissionDenied": "휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 '근처 기기' 권한이 필요합니다. 앱 설정에서 켜 주세요.",
@@ -4728,7 +5003,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..6ddb9050bcb85dfcfb52aff38c32b1ab
    "sendFromPhonePageHint": "구독 링크 또는 프록시 공유 링크",
    "send": "보내기",
    "sendFromPhonePageSent": "보냈습니다. 다른 기기에서 가져오기를 확인하세요.",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "모든 지연 테스트",
    "actionUpdateProfiles": "프로필 업데이트",
    "disclaimer": "면책 조항",
@@ -4738,11 +5013,66 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..6ddb9050bcb85dfcfb52aff38c32b1ab
    "disclaimerSoftwareContent": "본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.",
    "disclaimerNoServiceStatement": "본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.",
 diff --git a/arb/intl_ru.arb b/arb/intl_ru.arb
-index a4e52165d8ebf5a0e276e99640e9ba21708be962..54cce84369408a139ae9f7a33e9604298b8917b9 100644
+index a4e52165d8ebf5a0e276e99640e9ba21708be962..e9512e311a02c7f4978c91e22408956f9472ef30 100644
 --- a/arb/intl_ru.arb
 +++ b/arb/intl_ru.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "Результаты",
++  "tcSession": "Текущий сеанс",
++  "tcSessionHint": "По узлу и URL. Нажмите для просмотра 20 последних проверок.",
++  "tcRetry": "Повторить только сбои",
++  "tcTested": "Всего",
++  "tcBad": "Сбои",
++  "tcOk": "Успешно",
++  "tcBackups": "Локальные копии",
++  "tcAutomatic": "Автокопирование",
++  "tcBackupNow": "Создать копию",
++  "tcKeepThree": "До смены профиля, скрипта или обновления через TC. Хранится 3 копии.",
++  "tcBeforeProfile": "До обновления профиля",
++  "tcBeforeScript": "До правки скрипта",
++  "tcBeforeUpgrade": "До обновления TC",
++  "tcBeforeRestore": "До восстановления",
++  "tcManual": "Ручная копия",
++  "tcRecords": "История",
++  "tcLocalOnly": "Только на устройстве",
++  "tcLocalHint": "Содержат подписки и скрипты. Удаление приложения или очистка данных удалит копии.",
++  "tcRestoreHint": "Восстановить профили, скрипты и настройки после сохранения текущего состояния.",
++  "tcStorageError": "Проверьте свободное место и файл копии.",
++  "tcSnapshotFailed": "Не удалось создать автокопию.",
++  "tcWait": "Дождитесь завершения обновлений.",
++  "tcCenter": "Центр обновлений",
++  "tcBuild": "Сборка и тесты",
++  "tcSign": "Проверка подписи",
++  "tcPublish": "Публикация",
++  "tcPlan": "Проверка версии",
++  "tcSkip": "Пропущено",
++  "tcPipeline": "Последний запуск",
++  "tcJobHint": "При проверке версии часть шагов пропускается.",
++  "tcNoStatus": "Недоступно. Попробуйте ещё раз.",
++  "tcStable": "Стабильный выпуск проекта",
++  "tcReady": "Доступно с обновлением TC",
++  "tcPending": "Ожидание выпуска TC",
++  "tcAligned": "Синхронизировано",
++  "tcChecked": "Последняя проверка",
++  "tcInstall": "Скачать обновление TC",
++  "tcNetwork": "Диагностика сети",
++  "tcConnect": "Запустите прокси и дождитесь подключения.",
++  "tcSelected": "Текущий выбор",
++  "tcRun": "Запустить проверку",
++  "tcTargets": "Проверка выходного IP и скачивание 35 КБ с GitHub.",
++  "tcChanged": "Маршрут изменился. Повторите проверку.",
++  "tcExit": "Проверка выхода",
++  "tcSame": "Регион совпадает",
++  "tcDifferent": "Регионы различаются",
++  "tcDirect": "Прямое подключение",
++  "tcUnknown": "Регион неизвестен",
++  "tcDns": "Системный DNS",
++  "tcFile": "Проверка файла",
++  "tcPath": "Маршрут проверки",
++  "tcScope": "Другие приложения могут использовать другие правила.",
++  "tcDownloadHint": "Проверьте правила GitHub или выберите другой узел в том же регионе.",
++  "tcRouteHint": "Проверьте маршрут и узел. Геолокация IP может быть неточной.",
 +  "tcCheckTc": "Обновления TC",
 +  "tcCheckFl": "Обновления FlClash",
 +  "tcFlChecking": "Проверка…",
@@ -4765,7 +5095,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..54cce84369408a139ae9f7a33e960429
    "rule": "Правило",
    "rules": "Правила",
    "global": "Глобальный",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
    "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
    "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
@@ -4774,7 +5104,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..54cce84369408a139ae9f7a33e960429
    "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
    "send": "Отправить",
    "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "Проверить все задержки",
    "actionUpdateProfiles": "Обновить профили",
    "disclaimer": "Отказ от ответственности",
@@ -4784,11 +5114,66 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..54cce84369408a139ae9f7a33e960429
    "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
    "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
 diff --git a/arb/intl_zh.arb b/arb/intl_zh.arb
-index 478c2d571184c8f63ad6761dde6e29af6614f3f0..2dfef9758c85dd98800ba297af9574a099e6a5ad 100644
+index 478c2d571184c8f63ad6761dde6e29af6614f3f0..fc41e7d10f83531f647f407d9856943d19565ca6 100644
 --- a/arb/intl_zh.arb
 +++ b/arb/intl_zh.arb
-@@ -1,4 +1,23 @@
+@@ -1,4 +1,78 @@
  {
++  "tcResults": "测速结果",
++  "tcSession": "本次连接",
++  "tcSessionHint": "按节点和测试地址统计。点开查看最近 20 次记录。",
++  "tcRetry": "仅重测失败节点",
++  "tcTested": "已测",
++  "tcBad": "失败",
++  "tcOk": "正常",
++  "tcBackups": "配置备份",
++  "tcAutomatic": "自动备份",
++  "tcBackupNow": "立即备份",
++  "tcKeepThree": "更新订阅、保存脚本或在 TC 内下载升级包时备份。保留最近 3 份。",
++  "tcBeforeProfile": "更新配置前",
++  "tcBeforeScript": "修改脚本前",
++  "tcBeforeUpgrade": "升级应用前",
++  "tcBeforeRestore": "回退配置前",
++  "tcManual": "手动备份",
++  "tcRecords": "备份记录",
++  "tcLocalOnly": "仅保存在本机",
++  "tcLocalHint": "备份包含订阅和脚本。卸载或清除数据会删除备份。",
++  "tcRestoreHint": "将恢复此时的配置、脚本与设置。先自动保存当前状态，失败则取消恢复。",
++  "tcStorageError": "操作失败，请检查存储空间或备份文件。",
++  "tcSnapshotFailed": "自动备份失败，未生成新的恢复点。",
++  "tcWait": "其他更新尚未结束，请稍后再试。",
++  "tcCenter": "更新中心",
++  "tcBuild": "编译与测试",
++  "tcSign": "签名校验",
++  "tcPublish": "发布",
++  "tcPlan": "版本检查",
++  "tcSkip": "已跳过",
++  "tcPipeline": "最近一次自动化任务",
++  "tcJobHint": "仅检查版本时，后续步骤会跳过。",
++  "tcNoStatus": "暂时无法获取，请稍后重试。",
++  "tcStable": "上游正式版",
++  "tcReady": "已适配，可通过 TC 更新",
++  "tcPending": "TC 尚未发布对应的新版",
++  "tcAligned": "已同步",
++  "tcChecked": "上次检查",
++  "tcInstall": "下载 TC 更新",
++  "tcNetwork": "网络自检",
++  "tcConnect": "请先启动代理并等待连接就绪。",
++  "tcSelected": "当前选择",
++  "tcRun": "开始自检",
++  "tcTargets": "查询出口 IP，并从 GitHub 下载约 35 KB 的公开文件。",
++  "tcChanged": "网络或节点已变动，请重新检测。",
++  "tcExit": "出口核对",
++  "tcSame": "出口地区一致",
++  "tcDifferent": "出口地区不一致",
++  "tcDirect": "本次请求走直连",
++  "tcUnknown": "无法判断出口地区是否一致",
++  "tcDns": "系统 DNS",
++  "tcFile": "小文件下载校验",
++  "tcPath": "出口查询的分流路径",
++  "tcScope": "仅代表本次查询，其他应用可能命中不同规则。",
++  "tcDownloadHint": "测试文件未完整获取。请检查 GitHub 分流规则，或重试同区节点。",
++  "tcRouteHint": "检查本次请求走的节点及规则。IP 归属地也可能有误。",
 +  "tcCheckTc": "检查 TC 更新",
 +  "tcCheckFl": "检查 FlClash 更新",
 +  "tcFlChecking": "正在检查…",
@@ -4811,7 +5196,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..2dfef9758c85dd98800ba297af9574a0
    "rule": "规则",
    "rules": "规则",
    "global": "全局",
-@@ -132,7 +151,7 @@
+@@ -132,7 +206,7 @@
    "sendFromPhoneTip": "用手机相机扫描二维码，在打开的页面里粘贴链接。两台设备需要连在同一个网络。",
    "sendFromPhoneNoNetwork": "这台设备没有连接局域网",
    "sendFromPhonePermissionDenied": "从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。",
@@ -4820,7 +5205,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..2dfef9758c85dd98800ba297af9574a0
    "sendFromPhonePageHint": "订阅链接或代理分享链接",
    "send": "发送",
    "sendFromPhonePageSent": "已发送，请在另一台设备上确认导入。",
-@@ -429,7 +448,7 @@
+@@ -429,7 +503,7 @@
    "actionDelayTest": "测试全部延迟",
    "actionUpdateProfiles": "更新全部配置",
    "disclaimer": "免责声明",
@@ -11584,6 +11969,319 @@ index d36d3c401dab665bba8b7c1474ce25a93a20490a..1c113dae54e3d1f2d2e3b23066891dd3
    /// Null when this build is current; throws when GitHub cannot be asked.
    Future<Map<String, dynamic>?> checkForUpdate(
      UpdateChannel channel, {
+diff --git a/lib/common/tc_center.dart b/lib/common/tc_center.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a26a22359ec9d7d287ad409d9aab55c38f2c8ddc
+--- /dev/null
++++ b/lib/common/tc_center.dart
+@@ -0,0 +1,105 @@
++import 'dart:convert';
++
++import 'package:dio/dio.dart';
++import 'package:fl_clash/common/request.dart';
++import 'package:fl_clash/common/tc_release.dart';
++
++enum TcJobPhase { active, passed, failed, skipped, unknown }
++
++typedef TcJob = ({String name, TcJobPhase phase});
++typedef TcRun = ({int id, int number, List<TcJob> jobs});
++
++TcJobPhase tcPhase(Object? state, Object? conclusion) {
++  if (const {
++    'queued',
++    'in_progress',
++    'waiting',
++    'requested',
++    'pending',
++  }.contains(state)) {
++    return TcJobPhase.active;
++  }
++  if (state != 'completed') return TcJobPhase.unknown;
++  return switch (conclusion) {
++    'success' => TcJobPhase.passed,
++    'skipped' || 'neutral' => TcJobPhase.skipped,
++    'failure' ||
++    'cancelled' ||
++    'timed_out' ||
++    'action_required' ||
++    'startup_failure' ||
++    'stale' => TcJobPhase.failed,
++    _ => TcJobPhase.unknown,
++  };
++}
++
++Future<Map<String, dynamic>> _api(String path) async {
++  final cancel = CancelToken();
++  const cap = 512 * 1024;
++  try {
++    final data = await request.dio
++        .get<String>(
++          'https://api.github.com/repos/$path',
++          options: Options(
++            responseType: ResponseType.plain,
++            followRedirects: false,
++            headers: {'Cache-Control': 'no-cache'},
++          ),
++          cancelToken: cancel,
++          onReceiveProgress: (size, total) {
++            if (size > cap || total > cap) cancel.cancel();
++          },
++        )
++        .timeout(const Duration(seconds: 10));
++    if (data.statusCode != 200 ||
++        data.data == null ||
++        data.data!.length > cap) {
++      throw const FormatException();
++    }
++    return jsonDecode(data.data!) as Map<String, dynamic>;
++  } finally {
++    cancel.cancel();
++  }
++}
++
++Future<TcRun> tcLastRun() async {
++  final runs = await _api(
++    '$tcBuildRepo/actions/workflows/tc.yml/runs?branch=main&per_page=1',
++  );
++  final run = (runs['workflow_runs'] as List).first as Map;
++  final id = run['id'] as int;
++  final number = run['run_number'] as int;
++  if (id <= 0 || run['head_branch'] != 'main') throw const FormatException();
++  final data = await _api('$tcBuildRepo/actions/runs/$id/jobs?per_page=10');
++  final jobs = <TcJob>[];
++  for (final job in data['jobs'] as List) {
++    if (job is Map &&
++        job['run_id'] == id &&
++        const {'plan', 'build', 'sign', 'publish'}.contains(job['name'])) {
++      jobs.add((
++        name: job['name'] as String,
++        phase: tcPhase(job['status'], job['conclusion']),
++      ));
++    }
++  }
++  if (jobs.isEmpty) {
++    jobs.add((name: 'plan', phase: tcPhase(run['status'], run['conclusion'])));
++  }
++  return (id: id, number: number, jobs: jobs);
++}
++
++Future<String> tcNotes(String repo, String tag) async {
++  if (!{tcBuildRepo, 'concord-net/FlClash'}.contains(repo) ||
++      !RegExp(r'^(tc-)?v[0-9]+\.[0-9]+\.[0-9]+$').hasMatch(tag)) {
++    throw const FormatException();
++  }
++  final data = await _api('$repo/releases/tags/$tag');
++  if (data['tag_name'] != tag ||
++      data['draft'] != false ||
++      data['prerelease'] != false) {
++    throw const FormatException();
++  }
++  final body = (data['body'] as String).trim();
++  if (body.isEmpty) throw const FormatException();
++  return body;
++}
+diff --git a/lib/common/tc_metrics.dart b/lib/common/tc_metrics.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c05bf6783b870dbdb3a680657018adb0a4f9955
+--- /dev/null
++++ b/lib/common/tc_metrics.dart
+@@ -0,0 +1,53 @@
++import 'package:flutter/foundation.dart';
++
++class TcMeasurement {
++  TcMeasurement(this.proxyName, this.testUrl);
++  final String proxyName;
++  final String testUrl;
++  DateTime? at;
++  final _values = <int>[];
++  List<int> get samples => List.unmodifiable(_values);
++  int? get value => _values.lastOrNull;
++  bool get failed => value != null && value! <= 0;
++  int get good => _values.where((v) => v > 0).length;
++  int get rate => _values.isEmpty ? 0 : (100 * good / _values.length).round();
++
++  void add(int ms, DateTime date) {
++    at = date;
++    if (_values.length == 20) _values.removeAt(0);
++    _values.add(ms);
++  }
++}
++
++class TcMetrics extends ChangeNotifier {
++  final _data = <String, TcMeasurement>{};
++  bool busy = false;
++  Iterable<TcMeasurement> get measured =>
++      _data.values.where((m) => m.at != null);
++  Iterable<TcMeasurement> get failed => measured.where((m) => m.failed);
++
++  void begin(Iterable<String> keys, {required bool full}) {
++    if (full) {
++      final active = keys.toSet();
++      _data.removeWhere((key, _) => !active.contains(key));
++    }
++    if (!busy) {
++      busy = true;
++      notifyListeners();
++    }
++  }
++
++  void record(String key, String name, String url, int value, DateTime at) {
++    (_data[key] ??= TcMeasurement(name, url)).add(value, at);
++  }
++
++  void finish() {
++    busy = false;
++    notifyListeners();
++  }
++
++  void clear() {
++    _data.clear();
++    finish();
++  }
++}
+diff --git a/lib/common/tc_network.dart b/lib/common/tc_network.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572ecab7eab
+--- /dev/null
++++ b/lib/common/tc_network.dart
+@@ -0,0 +1,137 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:crypto/crypto.dart';
++import 'package:fl_clash/common/compute.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++
++final _countries = <String, String>{
++  'TW': r'台灣|台湾|台北|臺灣|臺北|高雄|taiwan|taipei|kaohsiung|tpe|tw',
++  'HK': r'香港|九龍|九龙|hong[ _-]?kong|kowloon|hkg|hk',
++  'JP': r'日本|东京|東京|大阪|japan|tokyo|osaka|nagoya|jp',
++  'US': r'美国|美國|洛杉矶|united states|usa|los angeles|seattle|new york|us',
++  'SG': r'新加坡|狮城|singapore|sgp|sg',
++  'KR': r'韩国|韓國|首尔|seoul|korea|kr',
++  'DE': r'德国|德國|法兰克福|germany|frankfurt|berlin|de',
++  'GB': r'英国|英國|伦敦|united kingdom|london|uk|gb',
++  'AU': r'澳大利亚|澳大利亞|澳洲|悉尼|australia|sydney|melbourne|au',
++};
++
++String? tcCountry(String label) {
++  final flags = RegExp(r'[\u{1F1E6}-\u{1F1FF}]{2}', unicode: true)
++      .allMatches(label)
++      .map(
++        (m) => String.fromCharCodes(m[0]!.runes.map((r) => r - 0x1F1E6 + 65)),
++      )
++      .toSet();
++  if (flags.isNotEmpty) return flags.length == 1 ? flags.first : null;
++  final hits = [
++    for (final e in _countries.entries)
++      if (RegExp(
++        '(?:^|[^a-z])(?:${e.value})(?![a-z])',
++        caseSensitive: false,
++      ).hasMatch(label))
++        e.key,
++  ];
++  return hits.length == 1 ? hits.first : null;
++}
++
++typedef TcChoice = ({String group, String pick, String node, String? country});
++TcChoice tcChoice(
++  List<Group> groups,
++  Map<String, String> picks,
++  Mode mode,
++  String? page,
++) {
++  const empty = (group: '', pick: '', node: '', country: null);
++  if (mode == Mode.direct) {
++    return (group: '', pick: 'DIRECT', node: 'DIRECT', country: null);
++  }
++  final root = mode == Mode.global
++      ? groups.getGroup('GLOBAL')
++      : groups.where((g) => g.name.contains('核心优选')).firstOrNull ??
++            groups.getGroup(page ?? '') ??
++            groups
++                .where((g) => g.hidden != true && g.name != 'GLOBAL')
++                .firstOrNull;
++  if (root == null) return empty;
++  final pick = root.getCurrentSelectedName(picks[root.name] ?? '');
++  final name = computeRealSelectedProxyState(
++    root.name,
++    groups: groups,
++    selectedMap: picks,
++  ).proxyName;
++  final leaf = groups.getGroup(name) == null ? name : '';
++  return (
++    group: root.name,
++    pick: pick,
++    node: leaf,
++    country: tcCountry(pick) ?? tcCountry(leaf),
++  );
++}
++
++enum TcExit { same, different, direct, unknown }
++
++TcExit tcCompareExit(TcChoice selection, String? country, List<String> chains) {
++  if (chains.firstOrNull == 'DIRECT') return TcExit.direct;
++  if (selection.country == null ||
++      country == null ||
++      !RegExp(r'^[A-Z]{2}$').hasMatch(country) ||
++      {'XX', 'ZZ', 'UN'}.contains(country)) {
++    return TcExit.unknown;
++  }
++  return selection.country == country ? TcExit.same : TcExit.different;
++}
++
++const tcCheckAsset =
++    'https://raw.githubusercontent.com/cqjhwei/TC/63857dcf97db657ed92068bf613a6c3785a20896/LICENSE';
++const _sampleDigest =
++    '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986';
++bool tcSampleValid(List<int> bytes) =>
++    bytes.length == 35149 && sha256.convert(bytes).toString() == _sampleDigest;
++
++typedef TcLinkProbe = ({int? httpsMs, int? bytes});
++
++Future<int?> tcSystemDns() async {
++  final watch = Stopwatch()..start();
++  try {
++    final results = await InternetAddress.lookup(
++      Uri.parse(tcCheckAsset).host,
++    ).timeout(const Duration(seconds: 5));
++    return results.isEmpty ? null : watch.elapsedMilliseconds;
++  } catch (_) {
++    return null;
++  }
++}
++
++Future<TcLinkProbe> tcLinkProbe(HttpClient client) async {
++  final time = Stopwatch()..start();
++  int? https;
++  Future<int?> probe() async {
++    final request = await client.getUrl(Uri.parse(tcCheckAsset));
++    request.followRedirects = false;
++    final response = await request.close();
++    https = time.elapsedMilliseconds;
++    if (response.statusCode != HttpStatus.ok ||
++        response.contentLength > 65536) {
++      return null;
++    }
++    final bytes = <int>[];
++    await for (final part in response) {
++      if (bytes.length + part.length > 65536) return null;
++      bytes.addAll(part);
++    }
++    return tcSampleValid(bytes) ? bytes.length : null;
++  }
++
++  try {
++    client.badCertificateCallback = (_, _, _) => false;
++    final count = await probe().timeout(const Duration(seconds: 12));
++    return (httpsMs: https, bytes: count);
++  } catch (_) {
++    return (httpsMs: https, bytes: null);
++  } finally {
++    client.close(force: true);
++  }
++}
 diff --git a/lib/common/tc_probes.dart b/lib/common/tc_probes.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..234ac4554ed4675347f2d3f2ae8fe0415b5c8169
@@ -11770,6 +12468,159 @@ index 0000000000000000000000000000000000000000..f5a030ec3b4a6744bc549a00702c8a9d
 +    return parse(jsonDecode(data), repo: name, version: version, build: build);
 +  }
 +}
+diff --git a/lib/common/tc_snapshots.dart b/lib/common/tc_snapshots.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c3b5276e35bd71e68d621560b8b7fb2581588bc
+--- /dev/null
++++ b/lib/common/tc_snapshots.dart
+@@ -0,0 +1,83 @@
++import 'dart:io';
++import 'package:fl_clash/common/function.dart';
++import 'package:path/path.dart' as p;
++
++enum TcReason { profile, script, upgrade, manual, restore }
++
++typedef TcSnapshot = ({File file, DateTime time, TcReason reason});
++
++class TcSnapshots {
++  TcSnapshots(this.root);
++  final Future<Directory> Function() root;
++  final _serial = SerialTaskScheduler();
++
++  Future<bool> enabled() async =>
++      !await File(p.join((await root()).path, 'disabled')).exists();
++
++  Future<void> enable(bool yes) => _serial.run(() async {
++    final marker = File(p.join((await root()).path, 'disabled'));
++    if (!yes) {
++      await marker.create(recursive: true);
++    } else if (await marker.exists()) {
++      await marker.delete();
++    }
++  });
++
++  Future<List<TcSnapshot>> entries() async {
++    final dir = await root();
++    final list = <TcSnapshot>[];
++    if (!await dir.exists()) return list;
++    await for (final item in dir.list(followLinks: false)) {
++      if (item is! File) continue;
++      final match = RegExp(
++        r'^(\d{16})-([a-z]+)\.zip$',
++      ).firstMatch(p.basename(item.path));
++      if (match == null) continue;
++      final reason = TcReason.values
++          .where((r) => r.name == match[2])
++          .firstOrNull;
++      if (reason == null) continue;
++      list.add((
++        file: item,
++        reason: reason,
++        time: DateTime.fromMicrosecondsSinceEpoch(int.parse(match[1]!)),
++      ));
++    }
++    list.sort((a, b) => b.time.compareTo(a.time));
++    return list;
++  }
++
++  Future<void> capture(
++    TcReason reason,
++    Future<void> Function(File file) create,
++  ) => _serial.run(() async {
++    if (reason != TcReason.manual &&
++        reason != TcReason.restore &&
++        !await enabled()) {
++      return;
++    }
++    final dir = await (await root()).create(recursive: true);
++    final past = await entries();
++    final last = past.firstOrNull?.time.microsecondsSinceEpoch ?? 0;
++    final now = DateTime.now().microsecondsSinceEpoch;
++    final name = '${now <= last ? last + 1 : now}-${reason.name}.zip';
++    final staging = File(p.join(dir.path, '.pending'));
++    if (await staging.exists()) await staging.delete();
++    try {
++      await create(staging);
++      if (await staging.length() == 0) throw const FormatException();
++      await staging.rename(p.join(dir.path, name));
++    } finally {
++      if (await staging.exists()) await staging.delete();
++    }
++    for (final old in past.skip(2)) {
++      if (await old.file.exists()) await old.file.delete();
++    }
++  });
++
++  Future<void> forget(TcSnapshot row) => _serial.run(() async {
++    if ((await entries()).any((e) => e.file.path == row.file.path)) {
++      await row.file.delete();
++    }
++  });
++}
+diff --git a/lib/common/tc_upstream.dart b/lib/common/tc_upstream.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..186bbe79bb4cca4af33505a6ecbb610fd001ebb7
+--- /dev/null
++++ b/lib/common/tc_upstream.dart
+@@ -0,0 +1,58 @@
++import 'package:fl_clash/common/constant.dart';
++import 'package:fl_clash/common/release_version.dart';
++import 'package:fl_clash/common/request.dart';
++import 'package:fl_clash/enum/enum.dart';
++
++const tcUpstreamTag = String.fromEnvironment(
++  'TC_UPSTREAM',
++  defaultValue: 'v0.9.7',
++);
++
++final class FlClashRelease {
++  const FlClashRelease._(this.tag, this.isNewer);
++
++  final String tag;
++  final bool isNewer;
++
++  Uri get notes => Uri.https('github.com', '/$repository/releases/tag/$tag');
++
++  static FlClashRelease compare(
++    String base,
++    Map<String, dynamic> release,
++    UpdateChannel channel,
++  ) {
++    final tag = release['tag_name'];
++    if (release['draft'] == true ||
++        tag is! String ||
++        tag.length > 64 ||
++        !tag.startsWith('v')) {
++      throw const FormatException('Invalid FlClash release');
++    }
++    final installed = ReleaseVersion.tryParse(base);
++    final latest = ReleaseVersion.tryParse(tag);
++    if (installed == null ||
++        installed.isPrerelease ||
++        latest == null ||
++        !latest.isPublished ||
++        latest.toString() != tag ||
++        (channel == UpdateChannel.stable &&
++            (latest.isPrerelease || release['prerelease'] == true))) {
++      throw const FormatException('Invalid FlClash channel or tag');
++    }
++    return FlClashRelease._(tag, latest > installed);
++  }
++
++  static final _checks = <UpdateChannel, Future<FlClashRelease>>{};
++
++  static Future<FlClashRelease> check(UpdateChannel channel) =>
++      _checks.putIfAbsent(
++        channel,
++        () => request
++            .newestRelease(channel)
++            .timeout(const Duration(seconds: 20))
++            .then((data) => compare(tcUpstreamTag, data, channel))
++            .whenComplete(() {
++              _checks.remove(channel);
++            }),
++      );
++}
 diff --git a/lib/core/api/proxy_book.dart b/lib/core/api/proxy_book.dart
 index ad95892c849334f05df9b3c3fe065b90f008e4ee..47ffc6ca056a70ededf035cf64547855b359a005 100644
 --- a/lib/core/api/proxy_book.dart
@@ -11900,6 +12751,102 @@ index dd0864e938b80be3aa27d71accc8bbf578b10e12..5cb192b038812b76c3e0f6679eb2d013
    void _reconcileUnsorted(
      List<String> order,
      Set<String> rebuiltMembers,
+diff --git a/lib/manager/app_manager.dart b/lib/manager/app_manager.dart
+index 22253558b3aa10432dae341e7e6cdfe8de4ae906..3d4625629fdebf6fdd6e6b4706d9c2767b1ae6fc 100644
+--- a/lib/manager/app_manager.dart
++++ b/lib/manager/app_manager.dart
+@@ -2,6 +2,7 @@ import 'dart:async';
+ 
+ import 'package:fl_clash/common/common.dart';
+ import 'package:fl_clash/common/system_dns.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/mitm.dart';
+@@ -35,6 +36,17 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+         _updateVisible(WidgetsBinding.instance.lifecycleState);
+       }
+     });
++    if (system.isAndroid) {
++      ref.listenManual(initProvider, (_, _) => _scheduleFlCheck());
++      ref.listenManual(
++        appSettingProvider.select((s) => (s.autoCheckUpdate, s.updateChannel)),
++        (_, _) {
++          _lastFlCheck = null;
++          _scheduleFlCheck();
++        },
++      );
++      scheduleMicrotask(_scheduleFlCheck);
++    }
+     ref.listenManual(configProvider, (prev, next) {
+       if (prev != next) {
+         ref.read(storeActionProvider.notifier).savePreferencesDebounce();
+@@ -72,8 +84,57 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+     }
+   }
+ 
++  Timer? _flTimer;
++  DateTime? _lastFlCheck;
++  String? _announced;
++  int _flEpoch = 0;
++
++  void _scheduleFlCheck() {
++    _flTimer?.cancel();
++    final epoch = ++_flEpoch;
++    if (!mounted ||
++        !system.isAndroid ||
++        !ref.read(initProvider) ||
++        !ref.read(appSettingProvider).autoCheckUpdate ||
++        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
++      return;
++    }
++    const interval = Duration(minutes: 30);
++    final now = DateTime.now();
++    final last = _lastFlCheck;
++    if (last != null && !last.isAfter(now) && now.difference(last) < interval) {
++      _flTimer = Timer(interval - now.difference(last), _scheduleFlCheck);
++      return;
++    }
++    _lastFlCheck = now;
++    _flTimer = Timer(interval, _scheduleFlCheck);
++    unawaited(_notifyFlUpdate(epoch, ref.read(appSettingProvider).updateChannel));
++  }
++
++  Future<void> _notifyFlUpdate(int epoch, UpdateChannel channel) async {
++    final FlClashRelease result;
++    try {
++      result = await FlClashRelease.check(channel);
++    } catch (_) {
++      if (mounted && epoch == _flEpoch) _lastFlCheck = null;
++      return;
++    }
++    if (!mounted ||
++        _flEpoch != epoch ||
++        !result.isNewer ||
++        _announced == result.tag) {
++      return;
++    }
++    _announced = result.tag;
++    dialogs.showBanner(
++      '${currentAppLocalizations.discoverNewVersion} · FlClash ${result.tag}',
++      onTap: () => unawaited(dialogs.openUrl(result.notes.toString())),
++    );
++  }
++
+   @override
+   void dispose() {
++    _flTimer?.cancel();
+     WidgetsBinding.instance.removeObserver(this);
+     super.dispose();
+   }
+@@ -107,6 +168,7 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
+   @override
+   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+     _updateVisible(state);
++    _scheduleFlCheck();
+     if (state == AppLifecycleState.resumed) {
+       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
+       // A certificate removed meanwhile stops decryption before the next start.
 diff --git a/lib/models/clash_config.dart b/lib/models/clash_config.dart
 index 883a3802e96b74a5a52e67a1d4a4d36475a1d10a..cf3be5bf0f56bdfdcafe26fd9231e0180e23fc6c 100644
 --- a/lib/models/clash_config.dart
@@ -11974,19 +12921,146 @@ index e7a276ef1289dd04b1a745d4b83fc582dc1cf7ee..571249e6c5902ad8626b1c120f202d62
        darkTheme: _theme(Brightness.dark),
        localizationsDelegates: const [
 diff --git a/lib/providers/action.dart b/lib/providers/action.dart
-index 1123c271e8f14f5a266822f6195742fbdd4053f3..34b8437b1526f16ec49ec42654c0e5f6d890d9fb 100644
+index 1123c271e8f14f5a266822f6195742fbdd4053f3..bc5bc3b741079f5e9e112e6692fd289754da1e0c 100644
 --- a/lib/providers/action.dart
 +++ b/lib/providers/action.dart
-@@ -11,6 +11,7 @@ import 'package:fl_clash/models/custom_profile_import.dart';
+@@ -11,6 +11,9 @@ import 'package:fl_clash/models/custom_profile_import.dart';
  import 'package:fl_clash/models/custom_proxy_names.dart';
  import 'package:fl_clash/providers/app_data.dart';
  import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_probes.dart';
++import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/common/tc_snapshots.dart';
  import 'package:fl_clash/common/macos_update.dart';
  import 'package:fl_clash/common/mitm_module_file.dart';
  import 'package:fl_clash/common/release_asset.dart';
+diff --git a/lib/providers/actions/backup.dart b/lib/providers/actions/backup.dart
+index 56687589501b4c0a0a9a77fc348f2fcf1d392301..517112818dbfdfabd2721983aa41d22406d57f4c 100644
+--- a/lib/providers/actions/backup.dart
++++ b/lib/providers/actions/backup.dart
+@@ -11,13 +11,66 @@ class BackupAction extends _$BackupAction {
+   @override
+   void build() {}
+ 
++  final snapshots = TcSnapshots(() async {
++    final home = Directory(await appPath.homeDirPath);
++    final base = system.isAndroid && basename(home.path) == 'files'
++        ? join(home.parent.path, 'no_backup')
++        : home.path;
++    return Directory(join(base, 'tc-snapshots'));
++  });
++  Future<void>? _refreshBackup;
++
++  Future<void> capture(TcReason reason) =>
++      snapshots.capture(reason, (file) async {
++        await backup((archive) async {
++          await File(archive).copy(file.path);
++          return true;
++        });
++      });
++
++  Future<void> protect(TcReason reason) async {
++    if (!system.isAndroid || !ref.mounted) return;
++    try {
++      if (reason == TcReason.profile) {
++        await (_refreshBackup ??= capture(
++          reason,
++        ).whenComplete(() => _refreshBackup = null));
++      } else {
++        await capture(reason);
++      }
++    } catch (_) {
++      if (ref.mounted) {
++        dialogs.showBanner(currentAppLocalizations.tcSnapshotFailed);
++      }
++    }
++  }
++
++  Future<void> rollback(TcSnapshot snapshot) async {
++    if (ref.read(updatingKeysProvider).isNotEmpty) {
++      throw MessageException(currentAppLocalizations.tcWait);
++    }
++    await restore(RestoreOption.all, (staging) async {
++      await snapshot.file.copy(staging);
++      return staging;
++    }, safetyCopy: true);
++    if (ref.mounted && ref.read(initProvider)) {
++      ref
++          .read(setupActionProvider.notifier)
++          .applyProfileDebounce(silence: true);
++    }
++  }
++
+   Future<bool> backup(BackupDelivery deliver) {
+     return _withWorkDir((workDir) async {
+       return deliver(await _createArchive(workDir));
+     });
+   }
+ 
+-  Future<bool> restore(RestoreOption option, BackupFetch fetch) {
++  Future<bool> restore(
++    RestoreOption option,
++    BackupFetch fetch, {
++    bool safetyCopy = false,
++  }) {
+     return _withWorkDir((workDir) async {
+       final archivePath = await fetch(join(workDir, 'download.zip'));
+       if (archivePath == null) {
+@@ -34,6 +87,12 @@ class BackupAction extends _$BackupAction {
+       } on BackupException catch (e) {
+         throw _backupError(e);
+       }
++      if (safetyCopy) {
++        await capture(TcReason.restore);
++        if (!ref.mounted || ref.read(updatingKeysProvider).isNotEmpty) {
++          throw MessageException(currentAppLocalizations.tcWait);
++        }
++      }
+       await applyRestore(data, option, stagingDirPath: stagingDirPath);
+       return true;
+     });
+diff --git a/lib/providers/actions/profiles.dart b/lib/providers/actions/profiles.dart
+index ccfd091039758549b093301c0e998625e584daa6..97eca6dd92ded655ea28bd96b233676d178da89e 100644
+--- a/lib/providers/actions/profiles.dart
++++ b/lib/providers/actions/profiles.dart
+@@ -7,6 +7,17 @@ class ProfilesAction extends _$ProfilesAction {
+   Future<String?> _validateProfile(String path, String key) =>
+       _core.validateProfile(path, key);
+ 
++  ValidateConfig _guarded(Profile profile) => (path, key) async {
++    final issue = await _validateProfile(path, key);
++    if (issue == null &&
++        system.isAndroid &&
++        await (await profile.file).exists() &&
++        ref.mounted) {
++      await ref.read(backupActionProvider.notifier).protect(TcReason.profile);
++    }
++    return issue;
++  };
++
+   @override
+   void build() {}
+ 
+@@ -161,7 +172,7 @@ class ProfilesAction extends _$ProfilesAction {
+     final keys = ref.read(updatingKeysProvider.notifier);
+     final saved = await profile.saveFile(
+       bytes,
+-      validate: _validateProfile,
++      validate: _guarded(profile),
+       onWrite: () => keys.stopKeys([profile.updatingKey]),
+     );
+     putProfile(saved);
+@@ -184,7 +195,7 @@ class ProfilesAction extends _$ProfilesAction {
+       if (ifMissing && await (await profile.file).exists()) return null;
+       if (!isCurrent()) return null;
+       final updated = await profile.refresh(
+-        validate: _validateProfile,
++        validate: _guarded(profile),
+         accept: isCurrent,
+       );
+       final latest = ref.read(profilesProvider).getProfile(profile.id);
 diff --git a/lib/providers/actions/proxies.dart b/lib/providers/actions/proxies.dart
-index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a16461259d 100644
+index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771059530a0 100644
 --- a/lib/providers/actions/proxies.dart
 +++ b/lib/providers/actions/proxies.dart
 @@ -12,8 +12,6 @@ class _DelayTestTarget {
@@ -11998,15 +13072,32 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
  /// The tests queued or running, shared by every request until all have settled.
  class _DelayWindow {
    final TaskPool pool = TaskPool(maxConcurrentDelayTests);
-@@ -50,6 +48,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -26,6 +24,7 @@ class ProxiesAction extends _$ProxiesAction {
+   CoreController get _core => ref.read(coreHandlerProvider);
+ 
+   _DelayWindow? _delayWindow;
++  final tcMetrics = TcMetrics();
+ 
+   final Map<String, String> _pendingSelectedRollback = {};
+ 
+@@ -40,6 +39,7 @@ class ProxiesAction extends _$ProxiesAction {
+ 
+   @override
+   void build() {
++    ref.onDispose(tcMetrics.dispose);
+     ref.onDispose(() => _delayWindow?.cancelled.complete());
+     ref.onDispose(closeGroupsFeed);
+     ref.listen(coreStatusProvider, (_, next) {
+@@ -50,6 +50,8 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    void cancelDelayTests() {
 +    _manualBatch = null;
++    tcMetrics.clear();
      final window = _delayWindow;
      _delayWindow = null;
      window?.cancelled.complete();
-@@ -247,6 +246,9 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -247,6 +249,9 @@ class ProxiesAction extends _$ProxiesAction {
      final rollbackName =
          _pendingSelectedRollback.remove(groupName) ??
          _currentSelectedName(groupName);
@@ -12016,7 +13107,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
      profilesAction.updateCurrentSelectedMap(groupName, proxyName);
      final sync = ref.read(coreStateSyncProvider);
      final bool changed;
-@@ -372,8 +374,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -372,8 +377,7 @@ class ProxiesAction extends _$ProxiesAction {
      dialogs.showBanner(appLocalizations.addedToLocalProxies(name));
    }
  
@@ -12026,7 +13117,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
      return _runDelayTests([
        (proxies: [proxy], testUrl: testUrl),
      ], queued: false);
-@@ -384,41 +385,65 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -384,41 +388,75 @@ class ProxiesAction extends _$ProxiesAction {
      ref.read(sortNumProvider.notifier).add();
    }
  
@@ -12085,7 +13176,24 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
 +      }
        return;
      }
-+    await _runDelayTests(batches);
+-    try {
+-      final query = SearchQuery(
+-        matchSearch ? ref.read(queryProvider(QueryTag.proxies)) : '',
+-      );
+-      await delayTest(
+-        group.all.whereMatches(query, (proxy) => proxy.searchFields).toList(),
+-        group.testUrl,
++    await _runDelayTests(batches, full: true);
++    if (ref.mounted && tcMetrics.failed.isNotEmpty) {
++      final l = currentAppLocalizations;
++      final failed = tcMetrics.failed.length;
++      dialogs.showBanner(
++        '${l.tcTested} ${tcMetrics.measured.length} · ${l.tcRetry} ($failed)',
++        onTap: () {
++          if (ref.mounted) unawaited(tcRetryFailed());
++        },
+       );
++    }
 +    if (ref.mounted) ref.read(sortNumProvider.notifier).add();
 +  }
 +
@@ -12095,14 +13203,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
 +    if (page == null) return;
 +    final testing = ref.read(delayTestingGroupsProvider.notifier);
 +    if (!testing.start(groupName)) return;
-     try {
--      final query = SearchQuery(
--        matchSearch ? ref.read(queryProvider(QueryTag.proxies)) : '',
--      );
--      await delayTest(
--        group.all.whereMatches(query, (proxy) => proxy.searchFields).toList(),
--        group.testUrl,
--      );
++    try {
 +      await _manualTest(groups, page: page);
      } finally {
 -      testing.stop(groupName);
@@ -12117,7 +13218,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
      final groups = ref.read(groupsProvider);
      final selectedMap = ref.read(
        currentProfileProvider.select((state) => state?.selectedMap ?? {}),
-@@ -428,12 +453,13 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -428,12 +466,13 @@ class ProxiesAction extends _$ProxiesAction {
      for (final batch in batches) {
        final fallbackTestUrl = ref.read(realTestUrlProvider(batch.testUrl));
        for (final proxy in batch.proxies) {
@@ -12133,15 +13234,115 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a1
            continue;
          }
          final currentTestUrl = state.testUrl.takeFirstValid([fallbackTestUrl]);
-@@ -454,7 +480,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -454,13 +493,54 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    Future<void> _runDelayTests(
 -    List<_DelayTestBatch> batches, {
 +    List<TcProbeBatch> batches, {
++    bool queued = true,
++    bool full = false,
++  }) => _runTargets(
++    _resolveDelayTestTargets(batches),
++    queued: queued,
++    full: full,
++  );
++
++  Future<void> tcRetryFailed() async {
++    if (tcMetrics.busy || _manualBatch != null) return;
++    final groups = ref.read(groupsProvider);
++    final current = {
++      for (final batch in tcProbeBatches(
++        groups,
++        ungrouped: ref.read(proxyWorkerProvider).ungrouped,
++      ))
++        for (final proxy in batch.proxies) proxy.name,
++    };
++    final failed = [
++      for (final m in tcMetrics.failed)
++        if (current.contains(m.proxyName))
++          _DelayTestTarget(
++            proxyName: m.proxyName,
++            testUrl: m.testUrl,
++            key: delayTestKey(m.testUrl, m.proxyName),
++          ),
++    ];
++    if (failed.isEmpty) return;
++    final work = _runTargets(failed);
++    _manualBatch = work;
++    try {
++      await work;
++      if (ref.mounted) ref.read(sortNumProvider.notifier).add();
++    } finally {
++      if (identical(_manualBatch, work)) _manualBatch = null;
++    }
++  }
++
++  Future<void> _runTargets(
++    List<_DelayTestTarget> targets, {
      bool queued = true,
++    bool full = false,
    }) async {
-     final targets = _resolveDelayTestTargets(batches);
+-    final targets = _resolveDelayTestTargets(batches);
+     if (targets.isEmpty) {
+       return;
+     }
++    tcMetrics.begin(targets.map((t) => t.key), full: full);
+     final window = _delayWindow ??= _DelayWindow();
+     final pending = ref.read(pendingDelayTestsProvider.notifier);
+     final timeout = ref.read(appSettingProvider).delayTestTimeout;
+@@ -480,6 +560,7 @@ class ProxiesAction extends _$ProxiesAction {
+         pending.finish(target.key);
+         if (window.probes.isEmpty) {
+           _delayWindow = null;
++          tcMetrics.finish();
+         }
+       });
+     }
+@@ -505,6 +586,13 @@ class ProxiesAction extends _$ProxiesAction {
+         abort: window.cancelled.future,
+       );
+       if (!window.cancelled.isCompleted) {
++        tcMetrics.record(
++          target.key,
++          target.proxyName,
++          target.testUrl,
++          result.value,
++          clock.now(),
++        );
+         ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(result));
+       }
+     } catch (error) {
+@@ -517,6 +605,14 @@ class ProxiesAction extends _$ProxiesAction {
+       );
+       if (error is CoreMethodException && error.isCoreUnavailable) {
+         cancelDelayTests();
++      } else {
++        tcMetrics.record(
++          target.key,
++          target.proxyName,
++          target.testUrl,
++          -2,
++          clock.now(),
++        );
+       }
+     }
+   }
+diff --git a/lib/providers/actions/scripts.dart b/lib/providers/actions/scripts.dart
+index 3e4b673a760ab115b97abf0192805bae910c0416..2657343f8632ac6541d2ea6989fa2ba2166905d2 100644
+--- a/lib/providers/actions/scripts.dart
++++ b/lib/providers/actions/scripts.dart
+@@ -78,6 +78,10 @@ class ScriptsAction extends _$ScriptsAction {
+     bool create = false,
+   }) async {
+     final file = File(await script.path);
++    if (!create && system.isAndroid && await file.exists() && ref.mounted) {
++      await ref.read(backupActionProvider.notifier).protect(TcReason.script);
++      if (!ref.mounted) return false;
++    }
+     final saved = await database.transaction(() async {
+       if (create) {
+         await database.into(database.scripts).insert(script.toCompanion());
 diff --git a/lib/providers/actions/update.dart b/lib/providers/actions/update.dart
 index f968db882ce0ef6deec66eb850f42008aa11050a..b589c6c7a8db5bfef3c202bf2768eafa6c036a02 100644
 --- a/lib/providers/actions/update.dart
@@ -12162,11 +13363,47 @@ index f968db882ce0ef6deec66eb850f42008aa11050a..b589c6c7a8db5bfef3c202bf2768eafa
      final download = _state;
      if (download is! UpdateReady) return;
      if (apkInstaller case final android?) {
+diff --git a/lib/providers/state/proxies.dart b/lib/providers/state/proxies.dart
+index 0db8bcc81e4e672244da410fa0cc0b236c40a197..a3ab2e45091f2f9cf525ff42b8ee7c90234d53cc 100644
+--- a/lib/providers/state/proxies.dart
++++ b/lib/providers/state/proxies.dart
+@@ -199,10 +199,16 @@ String realTestUrl(Ref ref, [String? testUrl]) {
+   return testUrl.takeFirstValid([currentTestUrl]);
+ }
+ 
++SelectedProxyState _delayTarget(Ref ref, String name) => computeDelayTarget(
++  name,
++  groups: ref.watch(groupsProvider),
++  selectedMap: ref.watch(selectedMapProvider),
++);
++
+ @riverpod
+ int? delay(Ref ref, {required String proxyName, String? testUrl}) {
+   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
+-  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
++  final proxyState = _delayTarget(ref, proxyName);
+   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
+   final effectiveProxyName = proxyState.proxyName;
+   return ref.watch(
+@@ -219,7 +225,7 @@ DelayTestPhase? delayTestPhase(
+   String? testUrl,
+ }) {
+   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
+-  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
++  final proxyState = _delayTarget(ref, proxyName);
+   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
+   final key = delayTestKey(effectiveTestUrl, proxyState.proxyName);
+   return ref.watch(pendingDelayTestsProvider.select((state) => state[key]));
 diff --git a/lib/views/about.dart b/lib/views/about.dart
-index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123bddeec38 100644
+index 8606bd892564b110a8815778aa0cbb697602f8fe..cfef342ea17db1c63a91f5a8f19ff0c29f2f88f6 100644
 --- a/lib/views/about.dart
 +++ b/lib/views/about.dart
-@@ -5,8 +5,7 @@ import 'package:fl_clash/enum/enum.dart';
+@@ -1,12 +1,12 @@
+ import 'dart:async';
+ 
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/views/tc_center.dart';
+ import 'package:fl_clash/enum/enum.dart';
  import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/state.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
@@ -12176,7 +13413,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
-@@ -27,15 +26,6 @@ class AboutView extends ConsumerWidget {
+@@ -27,15 +27,6 @@ class AboutView extends ConsumerWidget {
      Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
    ];
  
@@ -12192,15 +13429,20 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
    Widget _buildLinkItem({
      required Widget leading,
      required String title,
-@@ -61,6 +51,7 @@ class AboutView extends ConsumerWidget {
+@@ -61,6 +52,12 @@ class AboutView extends ConsumerWidget {
      return generateSection(
        title: appLocalizations.more,
        items: [
++        ListItem.open(
++          leading: buildLeading(AppGlyphs.updateChannel),
++          title: Text(appLocalizations.tcCenter),
++          widget: const TcCenter(),
++        ),
 +        TcUpdateItem(leading: buildLeading(AppGlyphs.sync)),
          _buildLinkItem(
            leading: buildLeading(AppGlyphs.code),
            title: appLocalizations.project,
-@@ -92,9 +83,6 @@ class AboutView extends ConsumerWidget {
+@@ -92,9 +89,6 @@ class AboutView extends ConsumerWidget {
    @override
    Widget build(BuildContext context, WidgetRef ref) {
      final appLocalizations = context.appLocalizations;
@@ -12210,7 +13452,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
      final filledPrefixIcons = ListLeadingStyle.maybeOf(context)?.toneOf != null;
      final badgeRowHeight = filledPrefixIcons
          ? null
-@@ -128,7 +116,6 @@ class AboutView extends ConsumerWidget {
+@@ -128,7 +122,6 @@ class AboutView extends ConsumerWidget {
      }
  
      return Scaffold(
@@ -12218,7 +13460,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
        title: appLocalizations.about,
        body: ListView(
          padding: context.listInsets.page().copyWith(
-@@ -137,9 +124,6 @@ class AboutView extends ConsumerWidget {
+@@ -137,9 +130,6 @@ class AboutView extends ConsumerWidget {
          ),
          children: [
            _AboutHero(
@@ -12228,7 +13470,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
              onEnterDeveloperMode: () {
                ref
                    .read(appSettingProvider.notifier)
-@@ -152,7 +136,7 @@ class AboutView extends ConsumerWidget {
+@@ -152,7 +142,7 @@ class AboutView extends ConsumerWidget {
            ),
            const SizedBox(height: 8),
            generateSection(
@@ -12237,7 +13479,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
              items: [
                ConfigToggleItem(
                  leading: buildLeading(AppGlyphs.autoCheckUpdate),
-@@ -213,16 +197,11 @@ class AboutView extends ConsumerWidget {
+@@ -213,16 +203,11 @@ class AboutView extends ConsumerWidget {
  }
  
  class _AboutHero extends StatelessWidget {
@@ -12255,7 +13497,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
  
    @override
    Widget build(BuildContext context) {
-@@ -234,26 +213,22 @@ class _AboutHero extends StatelessWidget {
+@@ -234,26 +219,22 @@ class _AboutHero extends StatelessWidget {
          children: [
            _DeveloperModeDetector(
              onEnterDeveloperMode: onEnterDeveloperMode,
@@ -12292,7 +13534,7 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
            const SizedBox(height: 10),
            Wrap(
              spacing: 8,
-@@ -284,12 +259,7 @@ class _AboutHero extends StatelessWidget {
+@@ -284,12 +265,7 @@ class _AboutHero extends StatelessWidget {
              ),
            ),
            const SizedBox(height: 20),
@@ -12306,6 +13548,44 @@ index 8606bd892564b110a8815778aa0cbb697602f8fe..2b5e319649351f4658129bbbd1f16123
          ],
        ),
      );
+diff --git a/lib/views/backup_and_restore.dart b/lib/views/backup_and_restore.dart
+index efa9445b902c0a8957441af95948a57b3509d037..41bfafacad16613f9112a04be35860af138c64f3 100644
+--- a/lib/views/backup_and_restore.dart
++++ b/lib/views/backup_and_restore.dart
+@@ -1,6 +1,7 @@
+ import 'dart:async';
+ 
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/views/tc_backups.dart';
+ import 'package:fl_clash/common/dav_client.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/features/form/form.dart';
+@@ -145,6 +146,17 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
+         .update((state) => state?.copyWith(fileName: value));
+   }
+ 
++  Widget _localSnapshots() => generateSection(
++    title: 'TC',
++    items: [
++      ListItem.open(
++        leading: const GlyphIcon(AppGlyphs.backupRestore),
++        title: Text(context.appLocalizations.tcBackups),
++        widget: const TcBackups(),
++      ),
++    ],
++  );
++
+   @override
+   Widget build(BuildContext context) {
+     final appLocalizations = context.appLocalizations;
+@@ -155,6 +167,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
+       title: appLocalizations.backupAndRestore,
+       body: SectionsView(
+         children: [
++          _localSnapshots(),
+           generateSection(
+             title: appLocalizations.remote,
+             items: [
 diff --git a/lib/views/config/general.dart b/lib/views/config/general.dart
 index 8e04c97ea88cf50bc2ee636ec6741377f076c5a3..5fa2c32aa031d02fd44ed13b980a35116c22ca76 100644
 --- a/lib/views/config/general.dart
@@ -12415,10 +13695,46 @@ index dfbcd42246a9ec36d07fb16490c90b0ea6378b7f..18d30e2e19774f39417d0f23cd0eeda3
                    icon: isDelayTesting
                        ? const ActivityIndicator(size: 24)
 diff --git a/lib/views/proxies/proxies.dart b/lib/views/proxies/proxies.dart
-index 74c2c0f44540455418af92f318e4f536aec8f591..7d49b2553f48bb7da30df66dcb49673050e26dbb 100644
+index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc2cffbe1b 100644
 --- a/lib/views/proxies/proxies.dart
 +++ b/lib/views/proxies/proxies.dart
-@@ -120,7 +120,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -8,6 +8,7 @@ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../tc_results.dart';
+ import 'tab.dart';
+ 
+ class ProxiesView extends ConsumerStatefulWidget {
+@@ -41,6 +42,12 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+   ) {
+     final appLocalizations = context.appLocalizations;
+     return [
++      if (!ViewScope.isMobileOf(context))
++        PopupMenuItem(
++          glyph: AppGlyphs.speed,
++          label: appLocalizations.tcResults,
++          onPressed: _results,
++        ),
+       _optionsMenuItem(
+         glyph: AppGlyphs.appsList,
+         label: appLocalizations.style,
+@@ -113,6 +120,14 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+     ];
+   }
+ 
++  void _results() {
++    showNestedSheet<void>(
++      context,
++      detents: const [0.92],
++      builder: (_) => const TcResults(),
++    );
++  }
++
+   IconButtonData _delayAction() {
+     final isDelayTesting = ref.watch(currentGroupDelayTestingProvider);
+     return IconButtonData(
+@@ -120,7 +135,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
        onPressed: () {
          _proxiesTabKey.currentState?.delayTestCurrentGroup();
        },
@@ -12427,6 +13743,31 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..7d49b2553f48bb7da30df66dcb496730
        isLoading: isDelayTesting,
      );
    }
+@@ -169,7 +184,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+       isLoading: isLoading || !isInit,
+       resizeToAvoidBottomInset: false,
+       searchActions: [if (_isTab) delay ?? locate],
+-      iconActions: [?delay, if (_isTab && !picker) locate],
++      iconActions: [?delay, if (_isTab && !picker && !mobile) locate],
++      actions: mobile && !picker
++          ? [
++              TonalButtonGroup(
++                children: [
++                  if (_isTab) AppBarActionButton(data: locate),
++                  AppBarActionButton(
++                    data: IconButtonData(
++                      glyph: AppGlyphs.speed,
++                      tooltip: context.appLocalizations.tcResults,
++                      onPressed: _results,
++                    ),
++                  ),
++                ],
++              ),
++            ]
++          : null,
+       menuItems: picker ? const [] : _buildMenuItems(context, style),
+       title: context.appLocalizations.proxies,
+       searchState: AppBarSearchState(onSearch: _onSearch),
 diff --git a/lib/views/proxies/tab.dart b/lib/views/proxies/tab.dart
 index 88e250d398aa990be2b2cb1d9a674f7e01ca4807..5a17431255bd8a8ae7e9b3fb8a14a85ebb7434d7 100644
 --- a/lib/views/proxies/tab.dart
@@ -12826,6 +14167,647 @@ index 0000000000000000000000000000000000000000..1c170ad115aab1eb457baee005affc4a
 +    );
 +  }
 +}
+diff --git a/lib/views/tc_backups.dart b/lib/views/tc_backups.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..612dd1b5b3c7c77b3dc1b00418e28af3907d8b07
+--- /dev/null
++++ b/lib/views/tc_backups.dart
+@@ -0,0 +1,160 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_snapshots.dart';
++import 'package:fl_clash/l10n/l10n.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:intl/intl.dart';
++
++class TcBackups extends ConsumerStatefulWidget {
++  const TcBackups({super.key});
++  @override
++  ConsumerState<TcBackups> createState() => _TcBackupsState();
++}
++
++class _TcBackupsState extends ConsumerState<TcBackups> {
++  bool _enabled = false;
++  bool _busy = false;
++  bool _loaded = false;
++  List<TcSnapshot> _rows = [];
++  BackupAction get _action => ref.read(backupActionProvider.notifier);
++
++  @override
++  void initState() {
++    super.initState();
++    _run(() async {});
++  }
++
++  Future<void> _run(Future<void> Function() task, [String? success]) async {
++    if (_busy) return;
++    setState(() => _busy = true);
++    try {
++      final store = _action.snapshots;
++      await task();
++      final rows = await store.entries();
++      final enabled = await store.enabled();
++      if (!mounted) return;
++      _rows = rows;
++      _enabled = enabled;
++      _loaded = true;
++      if (success != null) dialogs.showBanner(success);
++    } catch (error) {
++      if (mounted) {
++        dialogs.showBanner(
++          error is MessageException
++              ? error.toString()
++              : context.appLocalizations.tcStorageError,
++        );
++      }
++    } finally {
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  String _label(AppLocalizations l, TcReason reason) => switch (reason) {
++    TcReason.profile => l.tcBeforeProfile,
++    TcReason.script => l.tcBeforeScript,
++    TcReason.upgrade => l.tcBeforeUpgrade,
++    TcReason.manual => l.tcManual,
++    TcReason.restore => l.tcBeforeRestore,
++  };
++
++  String _date(TcSnapshot row) =>
++      DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(row.time);
++
++  Future<void> _confirm(TcSnapshot row, {bool delete = false}) async {
++    final l = context.appLocalizations;
++    final text = delete ? l.delete : l.restore;
++    final confirmed = await dialogs.showMessage(
++      context: context,
++      title: text,
++      message: TextSpan(
++        text:
++            '${_label(l, row.reason)}  ${_date(row)}${delete ? '' : '\n\n${l.tcRestoreHint}'}',
++      ),
++      confirmText: text,
++    );
++    if (!mounted || confirmed != true) return;
++    if (delete) {
++      await _run(() => _action.snapshots.forget(row));
++    } else {
++      await _run(() => _action.rollback(row), l.restoreSuccess);
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    return Scaffold(
++      title: l.tcBackups,
++      isLoading: _busy,
++      body: SectionsView(
++        children: [
++          generateSection(
++            items: [
++              ListItem.toggle(
++                leading: const GlyphIcon(AppGlyphs.backupRestore),
++                title: Text(l.tcAutomatic),
++                subtitle: Text(l.tcKeepThree),
++                value: _enabled,
++                onChanged: _busy || !_loaded
++                    ? null
++                    : (yes) => _run(() => _action.snapshots.enable(yes)),
++              ),
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.profiles),
++                title: Text(l.tcBackupNow),
++                onTap: _busy
++                    ? null
++                    : () => _run(
++                        () => _action.capture(TcReason.manual),
++                        l.backupSuccess,
++                      ),
++              ),
++            ],
++          ),
++          generateSection(
++            title: l.tcRecords,
++            items: [
++              if (_rows.isEmpty) ListItem(title: Text(l.noData)),
++              for (final row in _rows)
++                ListItem(
++                  title: Text(_label(l, row.reason)),
++                  subtitle: Text(_date(row)),
++                  onTap: _busy ? null : () => _confirm(row),
++                  trailing: Row(
++                    mainAxisSize: MainAxisSize.min,
++                    children: [
++                      TonalButton(
++                        size: TonalButtonSize.bar,
++                        label: l.restore,
++                        onPressed: _busy ? null : () => _confirm(row),
++                      ),
++                      IconButton(
++                        tooltip: l.delete,
++                        onPressed: _busy
++                            ? null
++                            : () => _confirm(row, delete: true),
++                        icon: const GlyphIcon(AppGlyphs.delete),
++                      ),
++                    ],
++                  ),
++                ),
++            ],
++          ),
++          generateSection(
++            items: [
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.lock),
++                title: Text(l.tcLocalOnly),
++                subtitle: Text(l.tcLocalHint),
++              ),
++            ],
++          ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/views/tc_center.dart b/lib/views/tc_center.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..feeb3f06f2b452f0fb975e2d1dbe1515c3f77c43
+--- /dev/null
++++ b/lib/views/tc_center.dart
+@@ -0,0 +1,252 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_center.dart';
++import 'package:fl_clash/common/tc_release.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/l10n/l10n.dart';
++import 'package:fl_clash/state.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/views/tc_update.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:intl/intl.dart';
++
++class TcCenter extends StatefulWidget {
++  const TcCenter({super.key});
++  @override
++  State<TcCenter> createState() => _TcCenterState();
++}
++
++class _TcCenterState extends State<TcCenter> {
++  bool _checking = false;
++  bool _ok = false;
++  TcRun? _run;
++  TcRelease? _update;
++  FlClashRelease? _fl;
++  DateTime? _last;
++  final _info = globalState.packageInfo;
++
++  @override
++  void initState() {
++    super.initState();
++    _refresh();
++  }
++
++  Future<void> _refresh() async {
++    if (_checking) return;
++    setState(() {
++      _checking = true;
++      _run = null;
++      _ok = false;
++      _update = null;
++      _fl = null;
++    });
++    await Future.wait([
++      _load(() async {
++        if (_info.packageName != tcPackage) throw const FormatException();
++        _update = await TcRelease.check(
++          tcBuildRepo,
++          _info.version,
++          int.parse(_info.buildNumber),
++        );
++        _ok = true;
++      }),
++      _load(() async {
++        _fl = await FlClashRelease.check(UpdateChannel.stable);
++      }),
++      _load(() async {
++        _run = await tcLastRun();
++      }),
++    ]);
++    if (mounted) {
++      setState(() {
++        _checking = false;
++        _last = DateTime.now();
++      });
++    }
++  }
++
++  Future<void> _load(Future<void> Function() read) async {
++    try {
++      await read();
++    } catch (_) {
++      return;
++    }
++    if (mounted) setState(() {});
++  }
++
++  String _stage(AppLocalizations l, String name) => switch (name) {
++    'build' => l.tcBuild,
++    'sign' => l.tcSign,
++    'publish' => l.tcPublish,
++    _ => l.tcPlan,
++  };
++  String _status(AppLocalizations l, TcJobPhase phase) => switch (phase) {
++    TcJobPhase.passed => l.done,
++    TcJobPhase.active => l.running,
++    TcJobPhase.skipped => l.tcSkip,
++    TcJobPhase.failed => l.tcBad,
++    TcJobPhase.unknown => l.unknown,
++  };
++
++  Widget _pipeline(AppLocalizations l) {
++    final run = _run;
++    const link = 'https://github.com/$tcBuildRepo/actions';
++    return generateSection(
++      title: l.tcPipeline,
++      items: [
++        if (run != null)
++          for (final job in run.jobs)
++            ListItem(
++              leading: GlyphIcon(
++                switch (job.phase) {
++                  TcJobPhase.passed => AppGlyphs.checkCircle,
++                  TcJobPhase.active => AppGlyphs.sync,
++                  TcJobPhase.failed => AppGlyphs.info,
++                  _ => AppGlyphs.clock,
++                },
++                color: job.phase == TcJobPhase.failed
++                    ? context.colorScheme.error
++                    : null,
++              ),
++              title: Text(_stage(l, job.name)),
++              trailing: Text(_status(l, job.phase)),
++            ),
++        ListItem(
++          title: Text(
++            run == null ? 'GitHub Actions' : 'GitHub Actions  #${run.number}',
++          ),
++          subtitle: Text(
++            run == null
++                ? (_checking ? l.tcFlChecking : l.tcNoStatus)
++                : l.tcJobHint,
++          ),
++          trailing: const GlyphIcon(AppGlyphs.openExternal),
++          onTap: () => dialogs.openUrl(
++            run == null ? '$link/workflows/tc.yml' : '$link/runs/${run.id}',
++          ),
++        ),
++      ],
++    );
++  }
++
++  Widget _notes(String repo, String tag) {
++    final l = context.appLocalizations;
++    final name = repo.split('/').last;
++    return ListItem.open(
++      title: Text('$name · ${l.tcFlNotes}'),
++      subtitle: Text(tag),
++      widget: _Notes(repo, tag),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final missing = _checking ? l.tcFlChecking : l.tcNoStatus;
++    final update = _update;
++    final fl = _fl;
++    final label = !_ok
++        ? missing
++        : update != null
++        ? '${l.discoverNewVersion}  TC ${update.version}'
++        : l.checkUpdateError;
++    final last = _last;
++    return Scaffold(
++      title: l.tcCenter,
++      iconActions: [
++        IconButtonData(
++          glyph: AppGlyphs.refresh,
++          tooltip: l.checkUpdate,
++          isLoading: _checking,
++          onPressed: _refresh,
++        ),
++      ],
++      body: SectionsView(
++        children: [
++          generateSection(
++            title: 'TC  ${_info.version}   ·   FlClash $tcUpstreamTag',
++            items: [
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.appsList),
++                title: Text(label),
++                subtitle: Text(
++                  update != null
++                      ? 'FlClash ${update.upstream} · ARM64'
++                      : last == null || _checking
++                      ? l.tcFlChecking
++                      : '${l.tcChecked} ${DateFormat('HH:mm:ss', 'en_US').format(last)}',
++                ),
++              ),
++              TcUpdateItem(
++                leading: const GlyphIcon(AppGlyphs.cloudDownload),
++                available: update,
++              ),
++              _notes(tcBuildRepo, 'tc-v${update?.version ?? _info.version}'),
++            ],
++          ),
++          generateSection(
++            title: l.tcStable,
++            items: [
++              ListItem(
++                title: Text('FlClash  ${fl?.tag ?? missing}'),
++                subtitle: fl == null
++                    ? null
++                    : Text(
++                        fl.isNewer
++                            ? (update?.upstream == fl.tag
++                                  ? l.tcReady
++                                  : (_ok ? l.tcPending : l.tcNoStatus))
++                            : l.tcAligned,
++                      ),
++              ),
++              if (fl != null) _notes('concord-net/FlClash', fl.tag),
++            ],
++          ),
++          _pipeline(l),
++        ],
++      ),
++    );
++  }
++}
++
++class _Notes extends StatefulWidget {
++  const _Notes(this.repo, this.tag);
++  final String repo;
++  final String tag;
++  @override
++  State<_Notes> createState() => _NotesState();
++}
++
++class _NotesState extends State<_Notes> {
++  late final _body = tcNotes(widget.repo, widget.tag);
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    return Scaffold(
++      title: l.tcFlNotes,
++      body: SectionsView(
++        children: [
++          generateSection(
++            title: widget.tag,
++            items: [
++              ListItem(
++                title: Text('GitHub · ${widget.repo}'),
++                trailing: const GlyphIcon(AppGlyphs.openExternal),
++                onTap: () => dialogs.openUrl(
++                  'https://github.com/${widget.repo}/releases/tag/${widget.tag}',
++                ),
++              ),
++            ],
++          ),
++          FutureBuilder<String>(
++            future: _body,
++            builder: (context, data) => Text(
++              data.data ?? (data.hasError ? l.tcNoStatus : l.tcFlChecking),
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/views/tc_network.dart b/lib/views/tc_network.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..290e7d3a8b3c38a8e8fd4c70b4efa0ab64270620
+--- /dev/null
++++ b/lib/views/tc_network.dart
+@@ -0,0 +1,211 @@
++import 'dart:io';
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_network.dart';
++import 'package:fl_clash/core/service_probe.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++class TcNetwork extends ConsumerStatefulWidget {
++  const TcNetwork({super.key});
++  @override
++  ConsumerState<TcNetwork> createState() => _TcNetworkState();
++}
++
++class _TcNetworkState extends ConsumerState<TcNetwork> {
++  late final RouteTracker _tracker;
++  bool _busy = false;
++  RouteState? _stamp;
++  TcChoice? _checked;
++  int? _dns;
++  TcLinkProbe? _link;
++  OutboundIpResult? _exit;
++  HttpClient? _client;
++
++  @override
++  void initState() {
++    super.initState();
++    _tracker = ref.read(routeTrackerProvider.notifier)..attach();
++  }
++
++  @override
++  void dispose() {
++    _client?.close(force: true);
++    _tracker.detach();
++    super.dispose();
++  }
++
++  Future<OutboundIpResult?> _probe() async {
++    try {
++      return await lookupOutboundIp(
++        ref.read(coreHandlerProvider),
++        routedOutbound,
++        timeout: const Duration(seconds: 9),
++      ).timeout(const Duration(seconds: 12));
++    } catch (_) {
++      return null;
++    }
++  }
++
++  Future<void> _run(TcChoice selected, RouteState route) async {
++    if (_busy) return;
++    if (!route.synced ||
++        !route.proxied ||
++        !route.live ||
++        !ref.read(isStartProvider) ||
++        ref.read(servicePausedProvider) ||
++        ref.read(coreStatusProvider) != CoreStatus.connected) {
++      _tracker.resync();
++      dialogs.showBanner(context.appLocalizations.tcConnect);
++      return;
++    }
++    setState(() {
++      _busy = true;
++      _stamp = null;
++    });
++    try {
++      final client = _client = HttpClient();
++      final (dns, link, exit) = await (
++        tcSystemDns(),
++        tcLinkProbe(client),
++        _probe(),
++      ).wait;
++      if (!mounted) return;
++      _stamp = route;
++      _checked = selected;
++      _dns = dns;
++      _link = link;
++      _exit = exit;
++    } catch (_) {
++      if (mounted) dialogs.showBanner(context.appLocalizations.serviceFailed);
++    } finally {
++      _client = null;
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  Widget _check(String title, String? result) {
++    final l = context.appLocalizations;
++    return ListItem(
++      leading: GlyphIcon(
++        result == null ? AppGlyphs.info : AppGlyphs.checkCircle,
++        color: result == null
++            ? context.colorScheme.error
++            : context.colorScheme.primary,
++      ),
++      title: Text(title),
++      trailing: Text(result ?? l.tcBad),
++    );
++  }
++
++  Widget _details(TcChoice choice) {
++    final l = context.appLocalizations;
++    final raw = _exit;
++    final code = raw == null
++        ? null
++        : parseOutboundIp(raw)?.countryCode.toUpperCase();
++    final chain = raw?.chains ?? const <String>[];
++    final status = tcCompareExit(choice, code, chain);
++    final label = switch (status) {
++      TcExit.same => l.tcSame,
++      TcExit.different => l.tcDifferent,
++      TcExit.direct => l.tcDirect,
++      TcExit.unknown => l.tcUnknown,
++    };
++    final error = status == TcExit.different;
++    final hint = _link?.bytes == null
++        ? l.tcDownloadHint
++        : error || status == TcExit.direct
++        ? l.tcRouteHint
++        : l.tcScope;
++    return generateSection(
++      title: l.tcExit,
++      items: [
++        ListItem(
++          leading: GlyphIcon(
++            status == TcExit.same ? AppGlyphs.checkCircle : AppGlyphs.info,
++            color: error
++                ? context.colorScheme.error
++                : context.colorScheme.primary,
++          ),
++          title: Text(label),
++          subtitle: Text(hint),
++          trailing: Text(
++            code == null || code.isEmpty
++                ? l.unknown
++                : '${code.countryFlagEmoji} $code',
++          ),
++        ),
++        ListItem(
++          title: Text(l.tcPath),
++          subtitle: Text(
++            chain.isEmpty ? l.unknown : chain.reversed.join('  ›  '),
++          ),
++        ),
++        _check(l.tcDns, _dns == null ? null : '$_dns ms'),
++        _check('HTTPS', _link?.httpsMs == null ? null : '${_link!.httpsMs} ms'),
++        _check(l.tcFile, _link?.bytes == null ? null : '${_link!.bytes} B'),
++      ],
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final route = ref.watch(routeTrackerProvider);
++    final profile = ref.watch(currentProfileProvider);
++    final choice = tcChoice(
++      ref.watch(groupsProvider),
++      profile?.selectedMap ?? {},
++      ref.watch(patchClashConfigProvider.select((s) => s.mode)),
++      profile?.currentGroupName,
++    );
++    final names = {
++      choice.group,
++      choice.pick,
++      choice.node,
++    }.where((v) => v.isNotEmpty).join('  ›  ');
++    final raw = _exit;
++    final stale =
++        _stamp != null &&
++        (_stamp != route ||
++            choice != _checked ||
++            (raw != null &&
++                raw.error == null &&
++                (raw.coreEpoch != route.coreEpoch ||
++                    raw.routeVersion != route.routeVersion)));
++    return Scaffold(
++      title: l.tcNetwork,
++      body: SectionsView(
++        children: [
++          generateSection(
++            items: [
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.locate),
++                title: Text(l.tcSelected),
++                subtitle: Text(names.isEmpty ? l.unknown : names),
++              ),
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.wifi),
++                title: Text(_busy ? l.tcFlChecking : l.tcRun),
++                subtitle: Text(l.tcTargets),
++                onTap: _busy ? null : () => _run(choice, route),
++                trailing: _busy
++                    ? const ActivityIndicator(size: 22)
++                    : const GlyphIcon(AppGlyphs.sync),
++              ),
++            ],
++          ),
++          if (stale)
++            generateSection(items: [ListItem(title: Text(l.tcChanged))])
++          else if (_stamp != null)
++            _details(choice),
++        ],
++      ),
++    );
++  }
++}
 diff --git a/lib/views/tc_palette.dart b/lib/views/tc_palette.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..9f999d91e6447a9b12fbedbd53d70a9730868837
@@ -12952,19 +14934,160 @@ index 0000000000000000000000000000000000000000..9f999d91e6447a9b12fbedbd53d70a97
 +  TcPalette(8, 0xFF9DBFDA, 0xFF9DBFDA, ThemeMode.dark, ColorStyle.soft),
 +  TcPalette(8, 0xFFD5A06E, 0xFFD5A06E, ThemeMode.dark, ColorStyle.soft),
 +];
+diff --git a/lib/views/tc_results.dart b/lib/views/tc_results.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc61b8af7c5e8fb694c6c3a9b7ce9916ec23795e
+--- /dev/null
++++ b/lib/views/tc_results.dart
+@@ -0,0 +1,134 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:intl/intl.dart';
++
++class TcResults extends ConsumerWidget {
++  const TcResults({super.key});
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final l = context.appLocalizations;
++    final action = ref.watch(proxiesActionProvider.notifier);
++    final metrics = action.tcMetrics;
++    return Scaffold(
++      title: l.tcResults,
++      body: ListenableBuilder(
++        listenable: metrics,
++        builder: (context, _) {
++          final rows = metrics.measured.toList()
++            ..sort((a, b) {
++              if (a.failed != b.failed) return a.failed ? -1 : 1;
++              return b.at!.compareTo(a.at!);
++            });
++          final bad = metrics.failed.length;
++          final byName = <String, int>{};
++          for (final m in rows) {
++            byName[m.proxyName] = (byName[m.proxyName] ?? 0) + 1;
++          }
++          return SectionsView.builder(
++            itemCount: rows.length + 1,
++            itemBuilder: (context, i) {
++              if (i != 0) {
++                final m = rows[i - 1];
++                return _ResultRow(m, showHost: byName[m.proxyName]! > 1);
++              }
++              return generateSection(
++                title: l.tcSession,
++                items: [
++                  ListItem(
++                    leading: const GlyphIcon(AppGlyphs.speed),
++                    title: Text(
++                      '${l.tcTested} ${rows.length}  ·  ${l.tcOk} ${rows.length - bad}  ·  ${l.tcBad} $bad',
++                    ),
++                    subtitle: Text(
++                      metrics.busy ? l.testingDelay : l.tcSessionHint,
++                    ),
++                    trailing: metrics.busy
++                        ? const ActivityIndicator(size: 22)
++                        : null,
++                  ),
++                  if (bad > 0)
++                    ListItem(
++                      leading: GlyphIcon(
++                        AppGlyphs.sync,
++                        color: context.colorScheme.primary,
++                      ),
++                      title: Text(
++                        '${l.tcRetry} ($bad)',
++                        style: AppTextStyle.headline
++                            .of(context)
++                            .copyWith(color: context.colorScheme.primary),
++                      ),
++                      onTap: metrics.busy ? null : action.tcRetryFailed,
++                    ),
++                  ListItem(
++                    leading: const GlyphIcon(AppGlyphs.bolt),
++                    title: Text(l.tcTestAll),
++                    onTap: metrics.busy
++                        ? null
++                        : () =>
++                              action.delayTestGroups(ref.read(groupsProvider)),
++                  ),
++                ],
++              );
++            },
++          );
++        },
++      ),
++    );
++  }
++}
++
++class _ResultRow extends StatelessWidget {
++  const _ResultRow(this.entry, {required this.showHost});
++  final TcMeasurement entry;
++  final bool showHost;
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final v = entry.value!;
++    final label = v > 0 ? '$v ms' : (v == -1 ? l.timeout : l.tcBad);
++    final host = showHost
++        ? ' · ${Uri.tryParse(entry.testUrl)?.host ?? ''}'
++        : '';
++    final stamp = DateFormat('HH:mm:ss', 'en_US').format(entry.at!);
++    final n = entry.samples.length;
++    final rate = n < 2
++        ? ''
++        : '\n${l.captureSuccessRate} ${entry.rate}%  (${entry.good}/$n)';
++    return ListItem(
++      title: Text(
++        entry.proxyName,
++        maxLines: 2,
++        overflow: TextOverflow.ellipsis,
++      ),
++      subtitle: Text('$stamp$host$rate'),
++      trailing: Text(
++        label,
++        style: AppTextStyle.headline
++            .of(context)
++            .copyWith(
++              color: entry.failed
++                  ? context.colorScheme.error
++                  : context.colorScheme.primary,
++            ),
++      ),
++      onTap: () => dialogs.showAlert(
++        title: entry.proxyName,
++        message: TextSpan(
++          text:
++              '$stamp$host\n${l.captureSuccessRate} ${entry.rate}%  (${entry.good}/$n)\n\n${entry.samples.map((v) => v > 0
++                  ? "$v ms"
++                  : v == -1
++                  ? l.timeout
++                  : l.tcBad).join("  ·  ")}',
++        ),
++      ),
++    );
++  }
++}
 diff --git a/lib/views/tc_update.dart b/lib/views/tc_update.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..f0f81ad8733e4d54dbfc11d8950dfd4d408702a3
+index 0000000000000000000000000000000000000000..e6bf4909fd7b99e7ecf0a26c9f3a044059b7f97c
 --- /dev/null
 +++ b/lib/views/tc_update.dart
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,199 @@
 +import 'dart:io';
 +
 +import 'package:dio/dio.dart' show CancelToken;
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_release.dart';
 +import 'package:fl_clash/common/tc_upstream.dart';
-+import 'package:fl_clash/providers/config.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/common/tc_snapshots.dart';
 +import 'package:fl_clash/state.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
@@ -12972,14 +15095,15 @@ index 0000000000000000000000000000000000000000..f0f81ad8733e4d54dbfc11d8950dfd4d
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
 +import 'package:path/path.dart' as path;
 +
-+class TcUpdateItem extends StatefulWidget {
-+  const TcUpdateItem({super.key, required this.leading});
++class TcUpdateItem extends ConsumerStatefulWidget {
++  const TcUpdateItem({super.key, required this.leading, this.available});
++  final TcRelease? available;
 +  final Widget leading;
 +  @override
-+  State<TcUpdateItem> createState() => _TcUpdateItemState();
++  ConsumerState<TcUpdateItem> createState() => _TcUpdateItemState();
 +}
 +
-+class _TcUpdateItemState extends State<TcUpdateItem> {
++class _TcUpdateItemState extends ConsumerState<TcUpdateItem> {
 +  bool _busy = false;
 +  bool _stoppedByUser = false;
 +  int? _percent;
@@ -13059,6 +15183,8 @@ index 0000000000000000000000000000000000000000..f0f81ad8733e4d54dbfc11d8950dfd4d
 +        if (percent != _percent) setState(() => _percent = percent);
 +      });
 +      if (!mounted || token.isCancelled) return;
++      await ref.read(backupActionProvider.notifier).protect(TcReason.upgrade);
++      if (!mounted || token.isCancelled) return;
 +      final saved = await picker.saveFileWithPath(name, file.path);
 +      if (saved != null && mounted) {
 +        await dialogs.showAlert(
@@ -13078,7 +15204,7 @@ index 0000000000000000000000000000000000000000..f0f81ad8733e4d54dbfc11d8950dfd4d
 +    final percent = _percent;
 +    return ListItem(
 +      leading: widget.leading,
-+      title: Text(l.tcCheckTc),
++      title: Text(widget.available == null ? l.tcCheckTc : l.tcInstall),
 +      subtitle: Text(
 +        percent == null
 +            ? 'github.com/$tcBuildRepo'
@@ -13174,6 +15300,53 @@ index c55188fd494b77755dac1ab5a2d9ef13e07766f0..7501dee0b41901b7a36e531671b791b0
            const _ThemeModeItem(),
            const SizedBox(height: infoSectionSpacing),
            const _PureBlackItem(),
+diff --git a/lib/views/tools.dart b/lib/views/tools.dart
+index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..f9ea9dd85ab0721ab403608bdad44f35f1c14a27 100644
+--- a/lib/views/tools.dart
++++ b/lib/views/tools.dart
+@@ -1,4 +1,8 @@
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/views/tc_network.dart';
++import 'package:fl_clash/views/tc_results.dart';
++import 'package:fl_clash/views/tc_center.dart';
++import 'package:fl_clash/views/tc_backups.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/l10n/l10n.dart';
+ import 'package:fl_clash/models/models.dart';
+@@ -96,7 +100,33 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+     final navigation = ref
+         .watch(moreToolsSelectorStateProvider)
+         .navigationItems;
++    final l = context.appLocalizations;
+     final items = [
++      generateSection(
++        title: 'TC',
++        items: [
++          ListItem.open(
++            leading: const GlyphIcon(AppGlyphs.speed),
++            title: Text(l.tcResults),
++            widget: const TcResults(),
++          ),
++          ListItem.open(
++            leading: const GlyphIcon(AppGlyphs.wifi),
++            title: Text(l.tcNetwork),
++            widget: const TcNetwork(),
++          ),
++          ListItem.open(
++            leading: const GlyphIcon(AppGlyphs.backupRestore),
++            title: Text(l.tcBackups),
++            widget: const TcBackups(),
++          ),
++          ListItem.open(
++            leading: const GlyphIcon(AppGlyphs.sync),
++            title: Text(l.tcCenter),
++            widget: const TcCenter(),
++          ),
++        ],
++      ),
+       if (navigation.isNotEmpty)
+         generateSection(items: navigation.map(_buildNavigationMenuItem)),
+       _getCoreList(),
 diff --git a/test/common/app_title_test.dart b/test/common/app_title_test.dart
 index 327a075c2d8b62bcbcb692bc287713181476b5bd..af85a0a7f2bbc75eb398068298666b180f832fb1 100644
 --- a/test/common/app_title_test.dart
@@ -13467,12 +15640,135 @@ index 0000000000000000000000000000000000000000..70932de6e3fe0f9eb40460a8255660ec
 +    "Turkey Istanbul"
 +  ]
 +}
+diff --git a/test/tc/preservation_test.dart b/test/tc/preservation_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..11f08ec0a920f981e4e82183b782dc466c1d7a2f
+--- /dev/null
++++ b/test/tc/preservation_test.dart
+@@ -0,0 +1,117 @@
++import 'dart:io';
++import 'package:fl_clash/common/tc_center.dart';
++import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/common/tc_network.dart';
++import 'package:fl_clash/common/tc_snapshots.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  test('a failed observation does not erase the last twenty samples', () {
++    final log = TcMetrics();
++    addTearDown(log.dispose);
++    for (var i = 0; i < 21; i++) {
++      log.record(
++        'a',
++        'TW',
++        'https://example.org',
++        i == 0 || i == 20 ? -1 : 42,
++        DateTime(2026, 1, 1, 0, 0, i),
++      );
++    }
++    expect(log.failed.single.samples.length, 20);
++    expect(log.failed.single.rate, 95);
++    expect(log.failed.single.at!.second, 20);
++    log.begin(['b'], full: true);
++    expect(log.measured, isEmpty);
++    log.clear();
++    expect(log.busy, isFalse);
++  });
++  test('region detection respects the selected group and the live node', () {
++    final groups = [
++      const Group(
++        type: GroupType.Selector,
++        name: '⚡ 核心优选',
++        now: '香港',
++        all: [
++          Proxy(name: '香港', type: 'URLTest'),
++          Proxy(name: '🇹🇼 台湾', type: 'URLTest'),
++        ],
++      ),
++      const Group(type: GroupType.URLTest, name: '🇹🇼 台湾', now: 'Taipei 02'),
++    ];
++    final c = tcChoice(groups, {'⚡ 核心优选': '🇹🇼 台湾'}, Mode.rule, '香港');
++    expect(c.node, 'Taipei 02');
++    expect(c.country, 'TW');
++    expect(tcCompareExit(c, 'TW', ['Taipei 02']), TcExit.same);
++    expect(tcCompareExit(c, 'HK', ['Hong Kong 01']), TcExit.different);
++    expect(tcCompareExit(c, 'HK', ['DIRECT']), TcExit.direct);
++    expect(tcCompareExit(c, null, []), TcExit.unknown);
++    expect(tcCountry('HONG KONG 03'), 'HK');
++    expect(tcCountry('新加坡 01'), 'SG');
++    expect(tcCountry('Sydney 02'), 'AU');
++    expect(tcCountry('HK / TW'), isNull);
++    expect(tcCountry('Auto'), isNull);
++    expect(tcChoice(groups, {}, Mode.direct, '香港').node, 'DIRECT');
++  });
++  test('a captive portal, a truncated file or modified bytes cannot pass', () {
++    expect(tcSampleValid('<html>proxy</html>'.codeUnits), isFalse);
++    expect(tcSampleValid(List.filled(35149, 0)), isFalse);
++  });
++  test('real workflow states remain distinct from an available release', () {
++    expect(tcPhase('queued', null), TcJobPhase.active);
++    expect(tcPhase('in_progress', null), TcJobPhase.active);
++    expect(tcPhase('completed', 'skipped'), TcJobPhase.skipped);
++    expect(tcPhase('completed', 'failure'), TcJobPhase.failed);
++    expect(tcPhase('completed', 'success'), TcJobPhase.passed);
++    expect(tcPhase('completed', null), TcJobPhase.unknown);
++    expect(
++      tcNotes('concord-net/FlClash', 'v1.2.3?token=x'),
++      throwsFormatException,
++    );
++  });
++  test(
++    'snapshot ring survives failed writes, restarts and an opt-out',
++    () async {
++      final root = await Directory.systemTemp.createTemp('tc-test');
++      addTearDown(() => root.delete(recursive: true));
++      final store = TcSnapshots(() async => root);
++      Future<void> save(String note, TcReason why) =>
++          store.capture(why, (file) async {
++            await file.writeAsString(note);
++          });
++      expect(await store.enabled(), isTrue);
++      await Future.wait([
++        save('1', TcReason.profile),
++        save('2', TcReason.script),
++        save('3', TcReason.upgrade),
++        save('4', TcReason.manual),
++      ]);
++      Future<List<String>> entries() async => Future.wait([
++        for (final row in await store.entries()) row.file.readAsString(),
++      ]);
++      expect(await entries(), ['4', '3', '2']);
++      await expectLater(
++        store.capture(TcReason.manual, (f) async {
++          await f.writeAsString('invalid');
++          throw const FormatException();
++        }),
++        throwsFormatException,
++      );
++      expect(await entries(), ['4', '3', '2']);
++      await store.enable(false);
++      expect(await TcSnapshots(() async => root).enabled(), isFalse);
++      await save('5', TcReason.profile);
++      expect(await entries(), ['4', '3', '2']);
++      await save('6', TcReason.restore);
++      expect(await entries(), ['6', '4', '3']);
++      await store.forget((await store.entries()).first);
++      expect(await entries(), ['4', '3']);
++      expect(
++        await root.list().where((f) => f.path.endsWith('.pending')).isEmpty,
++        isTrue,
++      );
++    },
++  );
++}
 diff --git a/test/tc/probe_scope_test.dart b/test/tc/probe_scope_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..f8b2b1a479d0e052d8789f7e453bffc60493e1c3
+index 0000000000000000000000000000000000000000..b467bf528b1df8d833031716d909b4b3d03d7bac
 --- /dev/null
 +++ b/test/tc/probe_scope_test.dart
-@@ -0,0 +1,557 @@
+@@ -0,0 +1,592 @@
 +import 'dart:convert';
 +import 'dart:io';
 +
@@ -13620,6 +15916,41 @@ index 0000000000000000000000000000000000000000..f8b2b1a479d0e052d8789f7e453bffc6
 +        c,
 +      ).proxyDelayTest(const Proxy(name: 'TW05', type: 'AnyTLS'), null, '台湾');
 +      expect(calls.single.name, 'TW05');
++    },
++  );
++
++  test(
++    'retry only three failed tests out of 62 without touching Taiwan',
++    () async {
++      final c = buildContainer(selected: 'TW-1');
++      final values = {'TW-2': -1, 'TW-18': -2, 'TW-61': -1};
++      final calls = recordTests(values);
++      final group = _group('E-IX', _nodes('TW', 62));
++      c.read(groupsProvider.notifier).value = [group];
++      final a = actionOf(c);
++      await a.delayTestPageGroup('E-IX');
++      expect(calls.length, 62);
++      expect(a.tcMetrics.failed.length, 3);
++      calls.clear();
++      values.remove('TW-2');
++      values.remove('TW-18');
++      await Future.wait([a.tcRetryFailed(), a.tcRetryFailed()]);
++      expect(
++        calls.map((p) => p.name),
++        unorderedEquals(['TW-2', 'TW-18', 'TW-61']),
++      );
++      expect(a.tcMetrics.failed.single.proxyName, 'TW-61');
++      calls.clear();
++      values.clear();
++      await a.tcRetryFailed();
++      await a.tcRetryFailed();
++      expect(calls.single.name, 'TW-61');
++      expect(a.tcMetrics.failed, isEmpty);
++      expect(a.tcMetrics.measured.length, 62);
++      expect(c.read(selectedProxyNameProvider('E-IX')), 'TW-1');
++      a.cancelDelayTests();
++      expect(a.tcMetrics.measured, isEmpty);
++      verifyNever(() => mocks.api.selectProxy(any(), any()));
 +    },
 +  );
 +
@@ -14027,6 +16358,152 @@ index 0000000000000000000000000000000000000000..f8b2b1a479d0e052d8789f7e453bffc6
 +      expect(calls.single.name, 'TW-0');
 +      expect(c.read(selectedProxyNameProvider(root.name)), hk.name);
 +      verifyNever(() => mocks.api.selectProxy(any(), any()));
++    },
++  );
++}
+diff --git a/test/tc/shortcuts_test.dart b/test/tc/shortcuts_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab6a6b9e79e959acd80c013cdf7fe806af30cb4a
+--- /dev/null
++++ b/test/tc/shortcuts_test.dart
+@@ -0,0 +1,67 @@
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
++import 'package:fl_clash/views/tc_results.dart';
++import 'package:fl_clash/views/tools.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:package_info_plus/package_info_plus.dart';
++
++import '../helpers/mitm_fakes.dart';
++import '../helpers/test_app.dart';
++import '../helpers/test_profiles.dart';
++
++void main() {
++  testWidgets('first screen has all four shortcuts and direct retry at 320 dp', (
++    tester,
++  ) async {
++    const size = Size(320, 640);
++    tester.view.physicalSize = size;
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.resetPhysicalSize);
++    addTearDown(tester.view.resetDevicePixelRatio);
++    final c = ProviderContainer(
++      overrides: [
++        noMitmCertificate,
++        profilesProvider.overrideWith(TestProfiles.new),
++        viewModeProvider.overrideWithValue(ViewMode.mobile),
++      ],
++    );
++    addTearDown(c.dispose);
++    globalState.container = c;
++    globalState.packageInfo = PackageInfo(
++      appName: 'TC',
++      packageName: 'com.follow.clash.tcnext',
++      version: '1.2.4',
++      buildNumber: '2026124104',
++    );
++    c.read(viewSizeProvider.notifier).value = size;
++    final m = c.read(proxiesActionProvider.notifier).tcMetrics;
++    for (var i = 0; i < 62; i++) {
++      m.record(
++        'k$i',
++        'TW-$i',
++        'https://example.org',
++        i < 3 ? -1 : 40,
++        DateTime(2026, 1, 1),
++      );
++    }
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: c,
++        child: const TestApp(locale: Locale('zh'), child: ToolsView()),
++      ),
++    );
++    await tester.pumpAndSettle();
++    for (final label in ['测速结果', '网络自检', '配置备份', '更新中心']) {
++      expect(find.text(label).hitTestable(), findsOneWidget, reason: label);
++    }
++    await tester.tap(find.text('测速结果'));
++    await tester.pumpAndSettle();
++    expect(find.byType(TcResults), findsOneWidget);
++    expect(find.text('仅重测失败节点 (3)').hitTestable(), findsOneWidget);
++    expect(find.text('TW-0'), findsOneWidget);
++    expect(tester.takeException(), isNull);
++  });
++}
+diff --git a/test/tc/snapshot_roundtrip_test.dart b/test/tc/snapshot_roundtrip_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..12a7baf95e760ed11b84037f185955c6febf4fae
+--- /dev/null
++++ b/test/tc/snapshot_roundtrip_test.dart
+@@ -0,0 +1,67 @@
++import 'dart:io';
++
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/database/database.dart';
++import 'package:fl_clash/common/tc_snapshots.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import '../helpers/app_paths.dart';
++import '../helpers/database.dart';
++import '../helpers/preferences.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  test(
++    'TC restores a local profile and script and retains an undo copy',
++    () async {
++      await mockPreferences({'version': 1});
++      loadAppLocalizations(const Locale('en'));
++      final home = await Directory.systemTemp.createTemp('tc-round-');
++      addTearDown(() => home.delete(recursive: true));
++      await useAppPaths(home);
++      final db = useTestDatabase();
++      final c = ProviderContainer()..listen(configProvider, (_, _) {});
++      addTearDown(c.dispose);
++      const profile = Profile(
++        id: 17,
++        label: 'old',
++        autoUpdateDuration: Duration.zero,
++      );
++      await db.profilesDao.putAll([profile.toCompanion()]);
++      await db.customStatement(
++        "INSERT INTO scripts (id, label, last_update_time) VALUES (3, 'example', 1)",
++      );
++      final file = await profile.file;
++      final script = File(await appPath.getScriptPath('3'));
++      await file.create(recursive: true);
++      await script.create(recursive: true);
++      await file.writeAsString('proxies: []');
++      await script.writeAsString('function main(c) { return c; }');
++      final a = c.read(backupActionProvider.notifier);
++      await a.capture(TcReason.manual);
++      final initial = (await a.snapshots.entries()).single;
++      await file.writeAsString('updated');
++      await script.writeAsString('modified');
++      await a.rollback(initial);
++      expect(await file.readAsString(), 'proxies: []');
++      expect(await script.readAsString(), 'function main(c) { return c; }');
++      final undo = (await a.snapshots.entries()).first;
++      expect(undo.reason, TcReason.restore);
++      await a.rollback(undo);
++      expect(await file.readAsString(), 'updated');
++      expect(await script.readAsString(), 'modified');
++      final before = (await a.snapshots.entries())
++          .map((e) => e.file.path)
++          .toList();
++      await initial.file.writeAsString('invalid zip');
++      await expectLater(a.rollback(initial), throwsA(isA<MessageException>()));
++      expect((await a.snapshots.entries()).map((e) => e.file.path), before);
++      expect(await file.readAsString(), 'updated');
++      expect(await script.readAsString(), 'modified');
 +    },
 +  );
 +}
@@ -14559,7 +17036,7 @@ index 1dbf538623f868e0df3990e25526eec46415774f..77b969d9274b3d675dc0d3c9f3781fc6
      expect(_RecordingProxiesAction.tested, isEmpty);
  
 diff --git a/test/widgets/proxies_pull_test.dart b/test/widgets/proxies_pull_test.dart
-index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db41529dcc 100644
+index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..4d5e6b5f88a5f5863c3bb54a7edab97cc774cd30 100644
 --- a/test/widgets/proxies_pull_test.dart
 +++ b/test/widgets/proxies_pull_test.dart
 @@ -78,7 +78,7 @@ void main() {
@@ -14602,7 +17079,42 @@ index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db
      final busy = find.descendant(
        of: find.byType(AppBarActionButton),
        matching: find.byType(ActivityIndicator),
-@@ -199,7 +199,7 @@ void main() {
+@@ -181,12 +181,33 @@ void main() {
+     expect(find.text('Scroll to selected'), findsNothing);
+   });
+ 
++  testWidgets('results stay on the narrow phone bar with locate', (
++    tester,
++  ) async {
++    const size = Size(320, 640);
++    setTestView(tester, size);
++    globalContainer.read(viewSizeProvider.notifier).value = size;
++    await mount(tester);
++    expect(find.byTooltip('Scroll to selected').hitTestable(), findsOneWidget);
++    final results = find.byTooltip('Test results').hitTestable();
++    expect(results, findsOneWidget);
++    await tester.tap(results);
++    await tester.pumpAndSettle();
++    expect(find.text('Test all nodes').hitTestable(), findsOneWidget);
++    expect(tester.takeException(), isNull);
++  });
++
+   testWidgets('a narrow desktop window switches to mobile tab actions', (
+     tester,
+   ) async {
+     setTestView(tester, const Size(390, 800));
+     await mount(tester);
+-    expect(barButtons(tester), ['Search', 'Scroll to selected', 'More']);
++    expect(barButtons(tester), [
++      'Search',
++      'Scroll to selected',
++      'Test results',
++      'More',
++    ]);
+     expect(find.byType(SliverRefresh, skipOffstage: false), findsOneWidget);
+   }, variant: const TargetPlatformVariant({TargetPlatform.linux}));
+ 
+@@ -199,7 +220,7 @@ void main() {
    });
  
    testWidgets(
@@ -14611,7 +17123,21 @@ index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db
      (tester) async {
        const size = Size(390, 800);
        setTestView(tester, size);
-@@ -233,7 +233,10 @@ void main() {
+@@ -208,7 +229,12 @@ void main() {
+       final calls = <String>[];
+       stubDelay(reply, calls);
+       await mount(tester);
+-      expect(barButtons(tester), ['Search', 'Scroll to selected', 'More']);
++      expect(barButtons(tester), [
++        'Search',
++        'Scroll to selected',
++        'Test results',
++        'More',
++      ]);
+       await tester.tap(find.byTooltip('Scroll to selected'));
+       await tester.pumpAndSettle();
+       await tester.drag(find.byType(TabBarView), const Offset(-340, 0));
+@@ -233,7 +259,10 @@ void main() {
          }
          final node = tester.getSemantics(indicator);
          if (calls.isEmpty) {
@@ -14623,7 +17149,7 @@ index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db
          }
          await finger.up();
          for (var i = 0; i < 45; i++) {
-@@ -243,7 +246,7 @@ void main() {
+@@ -243,7 +272,7 @@ void main() {
          expect(node, isSemantics(label: 'Testing latency', isLiveRegion: true));
          final scroll = tester.getSemantics(find.byType(CustomScrollView));
          final id = scroll.getSemanticsData().customSemanticsActionIds!.single;
@@ -14632,7 +17158,7 @@ index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db
        }
  
        final messenger = tester.binding.defaultBinaryMessenger;
-@@ -260,14 +263,14 @@ void main() {
+@@ -260,14 +289,14 @@ void main() {
        );
        await pull();
        expect(triggers, 1);
@@ -14650,7 +17176,7 @@ index 9a0f0e0b64c41f70e9bcae233fa0a74d5f9b9a9b..53e38d1c0b66a5be14d4709c9e4639db
        reply.complete(
          const DelayResult(name: 'node-C', url: defaultTestUrl, value: 42),
        );
-@@ -278,7 +281,7 @@ void main() {
+@@ -278,7 +307,7 @@ void main() {
        await tester.tap(find.byTooltip('More'));
        await tester.pumpAndSettle();
        expect(find.text('Scroll to selected'), findsNothing);
@@ -14676,194 +17202,12 @@ index ee05cf343db515940ae68b3446582d4946b97ed7..2c4cee3c032c32bb0ec6592eb2101af5
      tested.add(proxy.name);
    }
  }
-diff --git a/lib/common/tc_upstream.dart b/lib/common/tc_upstream.dart
-new file mode 100644
-index 0000000000000000000000000000000000000000..186bbe79bb4cca4af33505a6ecbb610fd001ebb7
---- /dev/null
-+++ b/lib/common/tc_upstream.dart
-@@ -0,0 +1,58 @@
-+import 'package:fl_clash/common/constant.dart';
-+import 'package:fl_clash/common/release_version.dart';
-+import 'package:fl_clash/common/request.dart';
-+import 'package:fl_clash/enum/enum.dart';
-+
-+const tcUpstreamTag = String.fromEnvironment(
-+  'TC_UPSTREAM',
-+  defaultValue: 'v0.9.7',
-+);
-+
-+final class FlClashRelease {
-+  const FlClashRelease._(this.tag, this.isNewer);
-+
-+  final String tag;
-+  final bool isNewer;
-+
-+  Uri get notes => Uri.https('github.com', '/$repository/releases/tag/$tag');
-+
-+  static FlClashRelease compare(
-+    String base,
-+    Map<String, dynamic> release,
-+    UpdateChannel channel,
-+  ) {
-+    final tag = release['tag_name'];
-+    if (release['draft'] == true ||
-+        tag is! String ||
-+        tag.length > 64 ||
-+        !tag.startsWith('v')) {
-+      throw const FormatException('Invalid FlClash release');
-+    }
-+    final installed = ReleaseVersion.tryParse(base);
-+    final latest = ReleaseVersion.tryParse(tag);
-+    if (installed == null ||
-+        installed.isPrerelease ||
-+        latest == null ||
-+        !latest.isPublished ||
-+        latest.toString() != tag ||
-+        (channel == UpdateChannel.stable &&
-+            (latest.isPrerelease || release['prerelease'] == true))) {
-+      throw const FormatException('Invalid FlClash channel or tag');
-+    }
-+    return FlClashRelease._(tag, latest > installed);
-+  }
-+
-+  static final _checks = <UpdateChannel, Future<FlClashRelease>>{};
-+
-+  static Future<FlClashRelease> check(UpdateChannel channel) =>
-+      _checks.putIfAbsent(
-+        channel,
-+        () => request
-+            .newestRelease(channel)
-+            .timeout(const Duration(seconds: 20))
-+            .then((data) => compare(tcUpstreamTag, data, channel))
-+            .whenComplete(() {
-+              _checks.remove(channel);
-+            }),
-+      );
-+}
-diff --git a/lib/manager/app_manager.dart b/lib/manager/app_manager.dart
-index 22253558b3aa10432dae341e7e6cdfe8de4ae906..3d4625629fdebf6fdd6e6b4706d9c2767b1ae6fc 100644
---- a/lib/manager/app_manager.dart
-+++ b/lib/manager/app_manager.dart
-@@ -2,6 +2,7 @@ import 'dart:async';
- 
- import 'package:fl_clash/common/common.dart';
- import 'package:fl_clash/common/system_dns.dart';
-+import 'package:fl_clash/common/tc_upstream.dart';
- import 'package:fl_clash/enum/enum.dart';
- import 'package:fl_clash/models/models.dart';
- import 'package:fl_clash/providers/mitm.dart';
-@@ -35,6 +36,17 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
-         _updateVisible(WidgetsBinding.instance.lifecycleState);
-       }
-     });
-+    if (system.isAndroid) {
-+      ref.listenManual(initProvider, (_, _) => _scheduleFlCheck());
-+      ref.listenManual(
-+        appSettingProvider.select((s) => (s.autoCheckUpdate, s.updateChannel)),
-+        (_, _) {
-+          _lastFlCheck = null;
-+          _scheduleFlCheck();
-+        },
-+      );
-+      scheduleMicrotask(_scheduleFlCheck);
-+    }
-     ref.listenManual(configProvider, (prev, next) {
-       if (prev != next) {
-         ref.read(storeActionProvider.notifier).savePreferencesDebounce();
-@@ -72,8 +84,57 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
-     }
-   }
- 
-+  Timer? _flTimer;
-+  DateTime? _lastFlCheck;
-+  String? _announced;
-+  int _flEpoch = 0;
-+
-+  void _scheduleFlCheck() {
-+    _flTimer?.cancel();
-+    final epoch = ++_flEpoch;
-+    if (!mounted ||
-+        !system.isAndroid ||
-+        !ref.read(initProvider) ||
-+        !ref.read(appSettingProvider).autoCheckUpdate ||
-+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-+      return;
-+    }
-+    const interval = Duration(minutes: 30);
-+    final now = DateTime.now();
-+    final last = _lastFlCheck;
-+    if (last != null && !last.isAfter(now) && now.difference(last) < interval) {
-+      _flTimer = Timer(interval - now.difference(last), _scheduleFlCheck);
-+      return;
-+    }
-+    _lastFlCheck = now;
-+    _flTimer = Timer(interval, _scheduleFlCheck);
-+    unawaited(_notifyFlUpdate(epoch, ref.read(appSettingProvider).updateChannel));
-+  }
-+
-+  Future<void> _notifyFlUpdate(int epoch, UpdateChannel channel) async {
-+    final FlClashRelease result;
-+    try {
-+      result = await FlClashRelease.check(channel);
-+    } catch (_) {
-+      if (mounted && epoch == _flEpoch) _lastFlCheck = null;
-+      return;
-+    }
-+    if (!mounted ||
-+        _flEpoch != epoch ||
-+        !result.isNewer ||
-+        _announced == result.tag) {
-+      return;
-+    }
-+    _announced = result.tag;
-+    dialogs.showBanner(
-+      '${currentAppLocalizations.discoverNewVersion} · FlClash ${result.tag}',
-+      onTap: () => unawaited(dialogs.openUrl(result.notes.toString())),
-+    );
-+  }
-+
-   @override
-   void dispose() {
-+    _flTimer?.cancel();
-     WidgetsBinding.instance.removeObserver(this);
-     super.dispose();
-   }
-@@ -107,6 +168,7 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
-   @override
-   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-     _updateVisible(state);
-+    _scheduleFlCheck();
-     if (state == AppLifecycleState.resumed) {
-       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
-       // A certificate removed meanwhile stops decryption before the next start.
-diff --git a/lib/providers/state/proxies.dart b/lib/providers/state/proxies.dart
-index 0db8bcc81e4e672244da410fa0cc0b236c40a197..a3ab2e45091f2f9cf525ff42b8ee7c90234d53cc 100644
---- a/lib/providers/state/proxies.dart
-+++ b/lib/providers/state/proxies.dart
-@@ -199,10 +199,16 @@ String realTestUrl(Ref ref, [String? testUrl]) {
-   return testUrl.takeFirstValid([currentTestUrl]);
- }
- 
-+SelectedProxyState _delayTarget(Ref ref, String name) => computeDelayTarget(
-+  name,
-+  groups: ref.watch(groupsProvider),
-+  selectedMap: ref.watch(selectedMapProvider),
-+);
-+
- @riverpod
- int? delay(Ref ref, {required String proxyName, String? testUrl}) {
-   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
--  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
-+  final proxyState = _delayTarget(ref, proxyName);
-   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
-   final effectiveProxyName = proxyState.proxyName;
-   return ref.watch(
-@@ -219,7 +225,7 @@ DelayTestPhase? delayTestPhase(
-   String? testUrl,
- }) {
-   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
--  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
-+  final proxyState = _delayTarget(ref, proxyName);
-   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
-   final key = delayTestKey(effectiveTestUrl, proxyState.proxyName);
-   return ref.watch(pendingDelayTestsProvider.select((state) => state[key]));
+diff --git a/tool/hooks/mitm_links.txt b/tool/hooks/mitm_links.txt
+index 3d5dc43de273e77752ad418bbc1ce9d585e09627..e8c0f6c31014897bfee18c8fc4d1e4fbf59b77c7 100644
+--- a/tool/hooks/mitm_links.txt
++++ b/tool/hooks/mitm_links.txt
+@@ -4,3 +4,4 @@
+ https://raw.githubusercontent.com/crossutility/Quantumult-X/ # Quantumult X's official repository, where its rewrite and snippet formats are shown.
+ https://github.com/crossutility/Quantumult-X/raw/ # The same repository, in GitHub's other raw-file form.
+ https://manual.nssurge.com/ # Surge's official manual, the specification of module and script behaviour.
++https://raw.githubusercontent.com/cqjhwei/TC/63857dcf97db657ed92068bf613a6c3785a20896/ # TC's own plain-text license, pinned by commit and verified by size and SHA-256 for the download check.

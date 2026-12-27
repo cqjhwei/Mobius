@@ -1,5 +1,6 @@
 """Offline tests for release selection. No repository changes or credentials."""
 import hashlib
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
@@ -32,6 +33,24 @@ class Gates(TestCase):
                           ('abi','arm'),('versionCode',1),('upstream','v0.9.9')]:
             with self.subTest(key=key), self.assertRaises(ValueError):
                 plan(self.future,'0'*40, dict(self.old,**{key:value}))
+
+    def test_missing_or_buried_tc_shortcut_and_lost_hooks_stop_release(self):
+        from release import TC_HOOKS, TC_LABELS, TC_LOCALES, require_tc_features
+        texts = {rel: '\n'.join(hooks * 2) for rel, hooks in TC_HOOKS.items()}
+        tools = 'lib/views/tools.dart'
+        texts[tools] += '\nif (navigation.isNotEmpty)'
+        for locale in TC_LOCALES:
+            texts[f'arb/intl_{locale}.arb'] = json.dumps({key: key for key in TC_LABELS})
+        require_tc_features(texts.__getitem__)
+        for rel, hooks in TC_HOOKS.items():
+            for hook in hooks:
+                with self.subTest(rel=rel, removed=hook), self.assertRaises(ValueError):
+                    require_tc_features(lambda path: texts[path].replace(hook, '') if path == rel else texts[path])
+        with self.assertRaises(ValueError):
+            require_tc_features(lambda path: 'if (navigation.isNotEmpty)' + texts[path]
+                                if path == tools else texts[path])
+        with self.assertRaises(ValueError):
+            require_tc_features(lambda path: '{}' if path == 'arb/intl_zh.arb' else texts[path])
 
     def test_blocked(self):
         for change in [dict(tag_name='v0.9.6'),dict(draft=True),dict(prerelease=True),
