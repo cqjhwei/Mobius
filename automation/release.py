@@ -76,8 +76,15 @@ def verify(path, version, prior_code, signed=True):
 # these connections even after a successful three-way merge.
 TC_HOOKS = {
     'lib/views/tools.dart': ['widget: const TcResults()', 'widget: const TcNetwork()',
-                             'widget: const TcBackups()', 'widget: const TcCenter()'],
-    'lib/views/proxies/proxies.dart': ['tooltip: context.appLocalizations.tcResults',
+                             'widget: const TcBackups()', 'widget: const TcCenter()', 'const TcMotionItem()'],
+    'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,'],
+    'lib/views/proxies/card.dart': ['DelayTestPhase.running => TcDelayIndicator(size: slot)'],
+    'lib/views/proxies/list.dart': ['const TcDelayIndicator(size: 24)'],
+    'lib/views/tc_results.dart': ['TcDelayIndicator(size: 22, otherPage: true)'],
+    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)'],
+    'lib/views/dashboard/widgets/service_status.dart': ['TcDelayIndicator(size: 18, otherPage: true)'],
+    'lib/views/proxies/proxies.dart': ['onPressed: () => showTcMotion(context, ref)',
+                                      'tooltip: context.appLocalizations.tcResults',
                                        'onPressed: _results', 'builder: (_) => const TcResults()'],
     'lib/views/about.dart': ['widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
     'lib/views/theme.dart': ['TcAppearanceItem('],
@@ -93,7 +100,8 @@ TC_HOOKS = {
 }
 TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
 TC_LABELS = ('tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
-             'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree')
+             'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree',
+             'tcAnimation', 'tcSyncMotion', 'tcMotionNames')
 
 
 def require_tc_features(read):
@@ -107,6 +115,9 @@ def require_tc_features(read):
                     'Keep TC shortcuts first on the Tools page')
     for locale in TC_LOCALES:
         labels = json.loads(read(f'arb/intl_{locale}.arb'))
+        names = labels.get('tcMotionNames', '').split('|')
+        require(len(names) == len(set(names)) == 31 and all(x.strip() for x in names),
+                f'Incomplete TC delay animation selector: {locale}')
         for key in TC_LABELS:
             require(isinstance(labels.get(key), str) and labels[key].strip(),
                     f'Missing TC {locale} label: {key}')

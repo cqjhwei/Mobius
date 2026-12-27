@@ -4508,11 +4508,14 @@ index cda69cf8587536ba8d63ed23cdd410adbae97acd..85e418e284d3ac27f74da091dd4c2fdc
  android.newDsl=true
 +force-version-code-ignoring-abi=true
 diff --git a/arb/intl_en.arb b/arb/intl_en.arb
-index 8996180152e27dd1dd8aeadae70dbd6776426515..6d115f8a8dd23d60bd4ca4d31d23f08a4c28f9b2 100644
+index 8996180152e27dd1dd8aeadae70dbd6776426515..ea325c995d88639572f1a230f2b4140ad10220d4 100644
 --- a/arb/intl_en.arb
 +++ b/arb/intl_en.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "Delay animation",
++  "tcSyncMotion": "Use on other pages",
++  "tcMotionNames": "Default|Spinning disc|Pulse|Spiral|Three stars|Jumping beads|Orbit|Fading ring|Four corners|Waves|Double bounce|Twin stars|Nine squares|Dancing squares|Twin arcs|Fading tiles|Fading grid|Folding cube|Turning hourglass|Piano keys|Falling sand|Crystal timer|Pulsing grid|Heartbeat|Halo|Ripples|Flipping tile|Flipping disc|Circle to square|Wandering cubes|Overlapping waves",
 +  "tcResults": "Test results",
 +  "tcSession": "Current session",
 +  "tcSessionHint": "Counted by node and test URL. Tap for the last 20 results.",
@@ -4590,7 +4593,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..6d115f8a8dd23d60bd4ca4d31d23f08a
    "rule": "Rule",
    "rules": "Rules",
    "global": "Global",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "Scan the code with your phone's camera and paste the link on the page that opens. Both devices need to be on the same network.",
    "sendFromPhoneNoNetwork": "This device is not connected to a local network",
    "sendFromPhonePermissionDenied": "Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app's settings.",
@@ -4599,7 +4602,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..6d115f8a8dd23d60bd4ca4d31d23f08a
    "sendFromPhonePageHint": "Subscription link or proxy share link",
    "send": "Send",
    "sendFromPhonePageSent": "Sent. Confirm the import on the other device.",
-@@ -478,7 +552,7 @@
+@@ -478,7 +555,7 @@
    "actionDelayTest": "Test all delays",
    "actionUpdateProfiles": "Update profiles",
    "disclaimer": "Disclaimer",
@@ -4609,11 +4612,14 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..6d115f8a8dd23d60bd4ca4d31d23f08a
    "disclaimerSoftwareContent": "The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.",
    "disclaimerNoServiceStatement": "The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.",
 diff --git a/arb/intl_es.arb b/arb/intl_es.arb
-index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9824e4ae6fccda93a8323646d9c4ff77f5f3c646 100644
+index 77265b800dbb1471d5ff9f7c22bf761eb881594f..d3c8e0bd481cf239e873435a1a5d0acc8c7dfa98 100644
 --- a/arb/intl_es.arb
 +++ b/arb/intl_es.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "Animación de latencia",
++  "tcSyncMotion": "Usar en otras páginas",
++  "tcMotionNames": "Predeterminada|Disco giratorio|Pulso|Espiral|Tres estrellas|Cuentas|Órbita|Anillo tenue|Cuatro esquinas|Ondas|Doble rebote|Estrellas gemelas|Nueve cuadros|Cuadros danzantes|Arcos gemelos|Mosaico tenue|Cuadrícula tenue|Cubo plegable|Reloj giratorio|Teclas de piano|Arena en caída|Reloj de cristal|Matriz pulsante|Latido|Halo|Ondulaciones|Placa giratoria|Disco abatible|Círculo y cuadrado|Cubos viajeros|Olas superpuestas",
 +  "tcResults": "Resultados",
 +  "tcSession": "Sesión actual",
 +  "tcSessionHint": "Por nodo y URL. Toca para ver las últimas 20 pruebas.",
@@ -4691,7 +4697,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9824e4ae6fccda93a8323646d9c4ff77
    "rule": "Regla",
    "rules": "Reglas",
    "global": "Global",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
    "sendFromPhoneNoNetwork": "Este dispositivo no está conectado a una red local",
    "sendFromPhonePermissionDenied": "Para recibir un enlace desde el teléfono, FlClash necesita el permiso Dispositivos cercanos, que le da acceso a la red local. Actívalo en los ajustes de la aplicación.",
@@ -4700,7 +4706,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9824e4ae6fccda93a8323646d9c4ff77
    "sendFromPhonePageHint": "Enlace de suscripción o enlace para compartir un proxy",
    "send": "Enviar",
    "sendFromPhonePageSent": "Enviado. Confirma la importación en el otro dispositivo.",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "Probar la latencia de todos",
    "actionUpdateProfiles": "Actualizar perfiles",
    "disclaimer": "Aviso legal",
@@ -4710,11 +4716,14 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9824e4ae6fccda93a8323646d9c4ff77
    "disclaimerSoftwareContent": "El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.",
    "disclaimerNoServiceStatement": "El Software en sí no proporciona ningún servidor proxy, nodo, suscripción ni servicio de acceso a la red, y no mantiene ninguna relación de asociación, representación ni garantía con ningún proveedor de dichos servicios.",
 diff --git a/arb/intl_fr.arb b/arb/intl_fr.arb
-index 9457035395a0021fbfc460e8c4e80b951d33a4b3..94065ade196e481725a4ee3a428e1211eed948a7 100644
+index 9457035395a0021fbfc460e8c4e80b951d33a4b3..43336d7beb860f649a1035b2d68fa72af6c4b1da 100644
 --- a/arb/intl_fr.arb
 +++ b/arb/intl_fr.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "Animation de latence",
++  "tcSyncMotion": "Utiliser sur les autres pages",
++  "tcMotionNames": "Par défaut|Disque tournant|Pulsation|Spirale|Trois étoiles|Perles|Orbite|Anneau fondu|Quatre coins|Vagues|Double rebond|Étoiles jumelles|Neuf carrés|Carrés dansants|Arcs jumeaux|Tuiles en fondu|Grille en fondu|Cube pliant|Sablier tournant|Touches de piano|Sable fin|Sablier en verre|Grille pulsée|Battement de cœur|Halo|Ondulations|Plaque basculante|Disque basculant|Cercle et carré|Cubes mobiles|Vagues croisées",
 +  "tcResults": "Résultats",
 +  "tcSession": "Session actuelle",
 +  "tcSessionHint": "Par nœud et URL. Touchez pour voir les 20 derniers tests.",
@@ -4792,7 +4801,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..94065ade196e481725a4ee3a428e1211
    "rule": "Règle",
    "rules": "Règles",
    "global": "Global",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "Scannez le code avec l'appareil photo du téléphone, puis collez le lien dans la page qui s'ouvre. Les deux appareils doivent être sur le même réseau.",
    "sendFromPhoneNoNetwork": "Cet appareil n'est connecté à aucun réseau local",
    "sendFromPhonePermissionDenied": "Pour recevoir un lien depuis le téléphone, FlClash a besoin de l'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l'application.",
@@ -4801,7 +4810,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..94065ade196e481725a4ee3a428e1211
    "sendFromPhonePageHint": "Lien d'abonnement ou lien de partage de proxy",
    "send": "Envoyer",
    "sendFromPhonePageSent": "Envoyé. Confirmez l'importation sur l'autre appareil.",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "Tester tous les délais",
    "actionUpdateProfiles": "Mettre à jour les profils",
    "disclaimer": "Avertissement",
@@ -4811,11 +4820,14 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..94065ade196e481725a4ee3a428e1211
    "disclaimerSoftwareContent": "Le Logiciel est un client proxy réseau open source construit sur le cœur Concord. Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.",
    "disclaimerNoServiceStatement": "Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.",
 diff --git a/arb/intl_ja.arb b/arb/intl_ja.arb
-index 64c0b05acff37893442ce80ea6303c093bd67a7d..d7c678c183052f38b37522f6dc97255e43311e98 100644
+index 64c0b05acff37893442ce80ea6303c093bd67a7d..f9c7bfca96658869b9ff65520bdd18172a0dd8cc 100644
 --- a/arb/intl_ja.arb
 +++ b/arb/intl_ja.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "遅延テストのアニメーション",
++  "tcSyncMotion": "他のページにも適用",
++  "tcMotionNames": "デフォルト|回転ディスク|パルス|光のらせん|三つ星|弾むビーズ|軌道|消えるリング|四隅の光|波形|二重の鼓動|双子星|九つのタイル|踊る四角|二つの弧|揺らぐタイル|点滅グリッド|折り畳むキューブ|回る砂時計|ピアノの鍵盤|落ちる砂|ガラスの砂時計|脈打つ格子|ハート|光輪|波紋|反転する板|反転する円|円と四角|巡るキューブ|重なる波",
 +  "tcResults": "テスト結果",
 +  "tcSession": "今回の接続",
 +  "tcSessionHint": "ノードとテスト先ごとに集計。タップで直近20回を表示。",
@@ -4893,7 +4905,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..d7c678c183052f38b37522f6dc97255e
    "rule": "ルール",
    "rules": "ルール",
    "global": "グローバル",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
    "sendFromPhoneNoNetwork": "このデバイスはローカルネットワークに接続されていません",
    "sendFromPhonePermissionDenied": "スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。",
@@ -4902,7 +4914,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..d7c678c183052f38b37522f6dc97255e
    "sendFromPhonePageHint": "サブスクリプションリンクまたはプロキシ共有リンク",
    "send": "送信",
    "sendFromPhonePageSent": "送信しました。もう一方のデバイスでインポートを確認してください。",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "すべての遅延をテスト",
    "actionUpdateProfiles": "プロファイルを更新",
    "disclaimer": "免責事項",
@@ -4912,11 +4924,14 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..d7c678c183052f38b37522f6dc97255e
    "disclaimerSoftwareContent": "本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。",
    "disclaimerNoServiceStatement": "本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。",
 diff --git a/arb/intl_ko.arb b/arb/intl_ko.arb
-index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..946c158acdc39f2b93a9afc1f29ca41c7304a240 100644
+index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..f5d7e25b89f3379478b9a52833361fd382677dcb 100644
 --- a/arb/intl_ko.arb
 +++ b/arb/intl_ko.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "지연 시간 애니메이션",
++  "tcSyncMotion": "다른 페이지에도 적용",
++  "tcMotionNames": "기본값|회전 원판|맥동|나선|세 별|구슬|궤도|사라지는 고리|네 모서리|파도|이중 반동|쌍둥이별|아홉 사각형|춤추는 사각형|두 개의 호|빛나는 타일|점멸 격자|접히는 큐브|회전 모래시계|피아노 건반|흐르는 모래|유리 모래시계|맥동 격자|심장 박동|후광|잔물결|뒤집히는 판|뒤집히는 원판|원과 사각형|도는 큐브|겹치는 물결",
 +  "tcResults": "테스트 결과",
 +  "tcSession": "현재 세션",
 +  "tcSessionHint": "노드와 URL별로 집계합니다. 탭하면 최근 20회가 표시됩니다.",
@@ -4994,7 +5009,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..946c158acdc39f2b93a9afc1f29ca41c
    "rule": "규칙",
    "rules": "규칙",
    "global": "전역",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
    "sendFromPhoneNoNetwork": "이 기기는 로컬 네트워크에 연결되어 있지 않습니다",
    "sendFromPhonePermissionDenied": "휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 '근처 기기' 권한이 필요합니다. 앱 설정에서 켜 주세요.",
@@ -5003,7 +5018,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..946c158acdc39f2b93a9afc1f29ca41c
    "sendFromPhonePageHint": "구독 링크 또는 프록시 공유 링크",
    "send": "보내기",
    "sendFromPhonePageSent": "보냈습니다. 다른 기기에서 가져오기를 확인하세요.",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "모든 지연 테스트",
    "actionUpdateProfiles": "프로필 업데이트",
    "disclaimer": "면책 조항",
@@ -5013,11 +5028,14 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..946c158acdc39f2b93a9afc1f29ca41c
    "disclaimerSoftwareContent": "본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.",
    "disclaimerNoServiceStatement": "본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.",
 diff --git a/arb/intl_ru.arb b/arb/intl_ru.arb
-index a4e52165d8ebf5a0e276e99640e9ba21708be962..e9512e311a02c7f4978c91e22408956f9472ef30 100644
+index a4e52165d8ebf5a0e276e99640e9ba21708be962..e44b32481a4168682125d23f82e63b636cd492ac 100644
 --- a/arb/intl_ru.arb
 +++ b/arb/intl_ru.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "Анимация задержки",
++  "tcSyncMotion": "Применять на других страницах",
++  "tcMotionNames": "По умолчанию|Вращение диска|Пульс|Спираль|Три звезды|Бусины|Орбита|Затухающее кольцо|Четыре угла|Волны|Двойной отскок|Две звезды|Девять плиток|Танец квадратов|Две дуги|Мерцание плиток|Мерцание сетки|Складной куб|Поворот часов|Клавиши|Песок|Песочные часы|Пульсация сетки|Сердцебиение|Ореол|Рябь|Переворот плитки|Переворот диска|Круг и квадрат|Два кубика|Наложение волн",
 +  "tcResults": "Результаты",
 +  "tcSession": "Текущий сеанс",
 +  "tcSessionHint": "По узлу и URL. Нажмите для просмотра 20 последних проверок.",
@@ -5095,7 +5113,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e9512e311a02c7f4978c91e22408956f
    "rule": "Правило",
    "rules": "Правила",
    "global": "Глобальный",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
    "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
    "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
@@ -5104,7 +5122,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e9512e311a02c7f4978c91e22408956f
    "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
    "send": "Отправить",
    "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "Проверить все задержки",
    "actionUpdateProfiles": "Обновить профили",
    "disclaimer": "Отказ от ответственности",
@@ -5114,11 +5132,14 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e9512e311a02c7f4978c91e22408956f
    "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
    "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
 diff --git a/arb/intl_zh.arb b/arb/intl_zh.arb
-index 478c2d571184c8f63ad6761dde6e29af6614f3f0..fc41e7d10f83531f647f407d9856943d19565ca6 100644
+index 478c2d571184c8f63ad6761dde6e29af6614f3f0..ab51b85c3e5814953e23a48a7147825c2e2b5b5b 100644
 --- a/arb/intl_zh.arb
 +++ b/arb/intl_zh.arb
-@@ -1,4 +1,78 @@
+@@ -1,4 +1,81 @@
  {
++  "tcAnimation": "延迟动画",
++  "tcSyncMotion": "同步动画到其他页面",
++  "tcMotionNames": "默认|单圆自转|脉冲律动|流光旋绕|三星舒合|灵珠跃动|圆环流转|环影隐渐|四方烁动|波浪起伏|双重弹奏|双星追逐|九宫烁影|方块起舞|双环回旋|方影微漾|栅格隐现|魔方翻折|沙漏翻转|琴键律动|流沙倾注|玉漏凝光|矩阵脉动|怦然心动|光环流转|水波荡漾|灵板翻转|圆盘翻转|方圆化境|双角巡游|波澜叠转",
 +  "tcResults": "测速结果",
 +  "tcSession": "本次连接",
 +  "tcSessionHint": "按节点和测试地址统计。点开查看最近 20 次记录。",
@@ -5196,7 +5217,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..fc41e7d10f83531f647f407d9856943d
    "rule": "规则",
    "rules": "规则",
    "global": "全局",
-@@ -132,7 +206,7 @@
+@@ -132,7 +209,7 @@
    "sendFromPhoneTip": "用手机相机扫描二维码，在打开的页面里粘贴链接。两台设备需要连在同一个网络。",
    "sendFromPhoneNoNetwork": "这台设备没有连接局域网",
    "sendFromPhonePermissionDenied": "从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。",
@@ -5205,7 +5226,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..fc41e7d10f83531f647f407d9856943d
    "sendFromPhonePageHint": "订阅链接或代理分享链接",
    "send": "发送",
    "sendFromPhonePageSent": "已发送，请在另一台设备上确认导入。",
-@@ -429,7 +503,7 @@
+@@ -429,7 +506,7 @@
    "actionDelayTest": "测试全部延迟",
    "actionUpdateProfiles": "更新全部配置",
    "disclaimer": "免责声明",
@@ -12139,6 +12160,49 @@ index 0000000000000000000000000000000000000000..4c05bf6783b870dbdb3a680657018adb
 +    finish();
 +  }
 +}
+diff --git a/lib/common/tc_motion.dart b/lib/common/tc_motion.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..3bec3083b8fba71b7f8f133863eb549da8b3a504
+--- /dev/null
++++ b/lib/common/tc_motion.dart
+@@ -0,0 +1,37 @@
++/// Saved by name so the order on the wheel can change between releases.
++enum TcMotion {
++  standard(1350),
++  spinningDisc(1200),
++  pulse(1000),
++  spiral(1300),
++  trio(1600),
++  beads(1400),
++  circle(1200),
++  fadingCircle(1200),
++  four(1200),
++  wave(1200),
++  bounce(2000),
++  chase(2000),
++  cubes(1300),
++  squares(1200),
++  arcs(1200),
++  folds(2400),
++  grid(1200),
++  cube(2400),
++  turn(1200),
++  keys(1200),
++  sand(2400),
++  glass(2400),
++  matrix(1200),
++  heart(1100),
++  halo(1100),
++  ripple(1400),
++  plane(1200),
++  flip(1200),
++  morph(1800),
++  corners(1800),
++  tide(1300);
++
++  const TcMotion(this.millis);
++  final int millis;
++}
 diff --git a/lib/common/tc_network.dart b/lib/common/tc_network.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572ecab7eab
@@ -12874,10 +12938,16 @@ index 883a3802e96b74a5a52e67a1d4a4d36475a1d10a..cf3be5bf0f56bdfdcafe26fd9231e018
        name: _generalOverrideKeysJsonKey,
        fromJson: _generalOverrideKeysFromJson,
 diff --git a/lib/models/config.dart b/lib/models/config.dart
-index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..902712ebef4fb3eff12ad87366b30065ecb09cd9 100644
+index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..d4652bffcee8109fe781e776c86d7c975d5c2c1a 100644
 --- a/lib/models/config.dart
 +++ b/lib/models/config.dart
-@@ -309,9 +309,9 @@ abstract class AppSettingProps with _$AppSettingProps {
+@@ -1,4 +1,5 @@
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:flutter/services.dart';
+ import 'package:flutter/widgets.dart';
+@@ -309,9 +310,9 @@ abstract class AppSettingProps with _$AppSettingProps {
      @Default(false) bool onlyStatisticsProxy,
      @Default(true) bool trafficStatistics,
      @Default(true) bool showNotificationStopAction,
@@ -12889,7 +12959,7 @@ index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..902712ebef4fb3eff12ad87366b30065
      @Default(false) bool openLogs,
      @Default(true) bool closeConnections,
      @Default(defaultDelayTestTimeout) int delayTestTimeout,
-@@ -319,7 +319,7 @@ abstract class AppSettingProps with _$AppSettingProps {
+@@ -319,7 +320,7 @@ abstract class AppSettingProps with _$AppSettingProps {
      @JsonKey(readValue: _readTabAnimation)
      TabAnimation tabAnimation,
      @Default(true) bool floatingNavigationBar,
@@ -12898,7 +12968,7 @@ index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..902712ebef4fb3eff12ad87366b30065
      @Default(UpdateChannel.stable) UpdateChannel updateChannel,
      @Default(true)
      @JsonKey(readValue: _readSidebarExpanded)
-@@ -476,7 +476,7 @@ abstract class VpnProps with _$VpnProps {
+@@ -476,7 +477,7 @@ abstract class VpnProps with _$VpnProps {
      @Default(true) bool systemProxy,
      @Default(false) bool ipv6,
      @Default(true) bool allowBypass,
@@ -12907,6 +12977,17 @@ index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..902712ebef4fb3eff12ad87366b30065
      @Default('') String inet4Address,
      @Default('') String inet6Address,
      @Default(defaultAccessControlProps) AccessControlProps accessControlProps,
+@@ -555,6 +556,10 @@ abstract class ProxiesStyleProps with _$ProxiesStyleProps {
+     @JsonKey(fromJson: proxyCardTypeSafeFromJson)
+     ProxyCardType cardType,
+     @Default(false) bool hideTimeoutProxies,
++    @Default(TcMotion.standard)
++    @JsonKey(unknownEnumValue: TcMotion.standard)
++    TcMotion tcDelayStyle,
++    @Default(true) bool tcSyncDelay,
+   }) = _ProxiesStyleProps;
+ 
+   factory ProxiesStyleProps.fromJson(Map<String, Object?>? json) => json == null
 diff --git a/lib/pages/error.dart b/lib/pages/error.dart
 index e7a276ef1289dd04b1a745d4b83fc582dc1cf7ee..571249e6c5902ad8626b1c120f202d62bd14cd11 100644
 --- a/lib/pages/error.dart
@@ -13394,6 +13475,18 @@ index 0db8bcc81e4e672244da410fa0cc0b236c40a197..a3ab2e45091f2f9cf525ff42b8ee7c90
    final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
    final key = delayTestKey(effectiveTestUrl, proxyState.proxyName);
    return ref.watch(pendingDelayTestsProvider.select((state) => state[key]));
+diff --git a/lib/ui/icons/glyph_tones.dart b/lib/ui/icons/glyph_tones.dart
+index de56affeea1b204da7f98bd781425f20cd5331d7..af3363e0a97270ee8e9879276d08dc21121fffed 100644
+--- a/lib/ui/icons/glyph_tones.dart
++++ b/lib/ui/icons/glyph_tones.dart
+@@ -11,6 +11,7 @@ final _glyphTones = <Glyph, GlyphTone>{
+   AppGlyphs.puzzle: GlyphTone.data,
+   AppGlyphs.account: GlyphTone.data,
+   AppGlyphs.cloudDownload: GlyphTone.data,
++  AppGlyphs.sparkle: GlyphTone.settings,
+   AppGlyphs.paintbrush: GlyphTone.settings,
+   AppGlyphs.language: GlyphTone.settings,
+   AppGlyphs.keyboard: GlyphTone.settings,
 diff --git a/lib/views/about.dart b/lib/views/about.dart
 index 8606bd892564b110a8815778aa0cbb697602f8fe..cfef342ea17db1c63a91f5a8f19ff0c29f2f88f6 100644
 --- a/lib/views/about.dart
@@ -13606,6 +13699,27 @@ index 8e04c97ea88cf50bc2ee636ec6741377f076c5a3..5fa2c32aa031d02fd44ed13b980a3511
        _appSettingToggle(
          title: (l) => l.minimizeOnExit,
          select: (state) => state.minimizeOnExit,
+diff --git a/lib/views/dashboard/widgets/service_status.dart b/lib/views/dashboard/widgets/service_status.dart
+index 20a051683787ab85dbb4cc21e860df9af7f276b9..9af7eeac4d05c62e483fb26e97b90ef284b4f1f3 100644
+--- a/lib/views/dashboard/widgets/service_status.dart
++++ b/lib/views/dashboard/widgets/service_status.dart
+@@ -4,6 +4,7 @@ import 'package:fl_clash/providers/service_status.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
+ import 'package:fl_clash/views/dashboard/layout.dart';
+ import 'package:fl_clash/views/dashboard/style.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/widgets.dart';
+@@ -305,7 +306,7 @@ class _CheckAllButton extends StatelessWidget {
+     if (loading) {
+       return const SizedBox.square(
+         dimension: 32,
+-        child: Center(child: ActivityIndicator(size: 18)),
++        child: Center(child: TcDelayIndicator(size: 18, otherPage: true)),
+       );
+     }
+     return DashboardIconButton(
 diff --git a/lib/views/developer.dart b/lib/views/developer.dart
 index 572ccbc98a2731d03889836aa05fdbb009d9ae69..3ea2e0c58ffd6cfbeabbac484fa8488086fdd56c 100644
 --- a/lib/views/developer.dart
@@ -13647,10 +13761,18 @@ index d3f131d51be926ba07f3c4811cb77599621f9e5c..b4070d0a3eabf19a13a4b60fca8ae781
              glyph: AppGlyphs.importFile,
              label: appLocalizations.file,
 diff --git a/lib/views/proxies/card.dart b/lib/views/proxies/card.dart
-index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..478aab945d266cbc990c9b9a0eb9652f83224f9e 100644
+index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d452e7051d 100644
 --- a/lib/views/proxies/card.dart
 +++ b/lib/views/proxies/card.dart
-@@ -134,6 +134,7 @@ class ProxyCard extends ConsumerWidget {
+@@ -5,6 +5,7 @@ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/state.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -134,6 +135,7 @@ class ProxyCard extends ConsumerWidget {
      final measure = globalState.measure;
      final isLoose = type == ProxyCardType.loose;
      final delayText = _DelayText(
@@ -13658,7 +13780,7 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..478aab945d266cbc990c9b9a0eb9652f
        proxy: proxy,
        testUrl: testUrl,
        alignment: isLoose ? Alignment.centerLeft : Alignment.centerRight,
-@@ -258,11 +259,13 @@ class _ProxyDesc extends ConsumerWidget {
+@@ -258,11 +260,13 @@ class _ProxyDesc extends ConsumerWidget {
  
  class _DelayText extends ConsumerStatefulWidget {
    const _DelayText({
@@ -13672,7 +13794,7 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..478aab945d266cbc990c9b9a0eb9652f
    final Proxy proxy;
    final String? testUrl;
    final Alignment alignment;
-@@ -301,7 +304,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
+@@ -301,7 +305,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
    void _handleTestCurrentDelay() {
      ref
          .read(proxiesActionProvider.notifier)
@@ -13681,11 +13803,38 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..478aab945d266cbc990c9b9a0eb9652f
    }
  
    Widget _withFocusRing(BuildContext context, Widget child) {
+@@ -363,7 +367,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
+                     height: slot,
+                     width: slot,
+                     child: _withFocusRing(context, switch (phase) {
+-                      DelayTestPhase.running => ActivityIndicator(size: slot),
++                      DelayTestPhase.running => TcDelayIndicator(size: slot),
+                       DelayTestPhase.queued => GlyphIcon(
+                         AppGlyphs.clock,
+                         size: slot,
 diff --git a/lib/views/proxies/list.dart b/lib/views/proxies/list.dart
-index dfbcd42246a9ec36d07fb16490c90b0ea6378b7f..18d30e2e19774f39417d0f23cd0eeda36811f04c 100644
+index dfbcd42246a9ec36d07fb16490c90b0ea6378b7f..d4dcc5c6310d87e541e0f825692e5ef0c9115d14 100644
 --- a/lib/views/proxies/list.dart
 +++ b/lib/views/proxies/list.dart
-@@ -769,7 +769,7 @@ class _GroupActions extends StatelessWidget {
+@@ -5,6 +5,7 @@ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -680,8 +681,7 @@ class _GroupIcon extends ConsumerWidget {
+           },
+         ),
+       ),
+-      // Lines the title up with the proxy card names below, which sit at the
+-      // row inset plus the card padding.
++      // Align with the name using the row inset plus the card padding.
+       ProxiesIconStyle.hidden => const SizedBox(width: 4),
+     };
+   }
+@@ -769,10 +769,10 @@ class _GroupActions extends StatelessWidget {
                    icon: const GlyphIcon(AppGlyphs.locate),
                  ),
                  IconButton(
@@ -13693,12 +13842,21 @@ index dfbcd42246a9ec36d07fb16490c90b0ea6378b7f..18d30e2e19774f39417d0f23cd0eeda3
 +                  tooltip: context.appLocalizations.tcTestAll,
                    onPressed: isDelayTesting ? null : onDelayTest,
                    icon: isDelayTesting
-                       ? const ActivityIndicator(size: 24)
+-                      ? const ActivityIndicator(size: 24)
++                      ? const TcDelayIndicator(size: 24)
+                       : const GlyphIcon(AppGlyphs.bolt),
+                 ),
+               ],
 diff --git a/lib/views/proxies/proxies.dart b/lib/views/proxies/proxies.dart
-index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc2cffbe1b 100644
+index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905719a32c4 100644
 --- a/lib/views/proxies/proxies.dart
 +++ b/lib/views/proxies/proxies.dart
-@@ -8,6 +8,7 @@ import 'package:fl_clash/widgets/widgets.dart';
+@@ -4,10 +4,12 @@ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
+ import 'package:fl_clash/views/proxies/list.dart';
++import 'package:fl_clash/views/tc_motion.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
@@ -13706,7 +13864,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc
  import 'tab.dart';
  
  class ProxiesView extends ConsumerStatefulWidget {
-@@ -41,6 +42,12 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -41,6 +43,17 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
    ) {
      final appLocalizations = context.appLocalizations;
      return [
@@ -13716,10 +13874,15 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc
 +          label: appLocalizations.tcResults,
 +          onPressed: _results,
 +        ),
++      PopupMenuItem(
++        glyph: AppGlyphs.sparkle,
++        label: appLocalizations.tcAnimation,
++        onPressed: () => showTcMotion(context, ref),
++      ),
        _optionsMenuItem(
          glyph: AppGlyphs.appsList,
          label: appLocalizations.style,
-@@ -113,6 +120,14 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -113,6 +126,14 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
      ];
    }
  
@@ -13734,7 +13897,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc
    IconButtonData _delayAction() {
      final isDelayTesting = ref.watch(currentGroupDelayTestingProvider);
      return IconButtonData(
-@@ -120,7 +135,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -120,7 +141,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
        onPressed: () {
          _proxiesTabKey.currentState?.delayTestCurrentGroup();
        },
@@ -13743,7 +13906,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..2433723ac7f29a316fdf22ad50f264fc
        isLoading: isDelayTesting,
      );
    }
-@@ -169,7 +184,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -169,7 +190,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
        isLoading: isLoading || !isInit,
        resizeToAvoidBottomInset: false,
        searchActions: [if (_isTab) delay ?? locate],
@@ -14591,12 +14754,249 @@ index 0000000000000000000000000000000000000000..feeb3f06f2b452f0fb975e2d1dbe1515
 +    );
 +  }
 +}
+diff --git a/lib/views/tc_motion.dart b/lib/views/tc_motion.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c27b1107cb4f85c7c4498866f97248be622bc30
+--- /dev/null
++++ b/lib/views/tc_motion.dart
+@@ -0,0 +1,231 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/providers/config.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++Future<void> showTcMotion(BuildContext context, WidgetRef ref) async {
++  final saved = ref.read(proxiesStyleSettingProvider);
++  final choice = await dialogs.showCommonDialog<({TcMotion style, bool sync})>(
++    context: context,
++    child: TcMotionDialog(style: saved.tcDelayStyle, sync: saved.tcSyncDelay),
++  );
++  if (choice == null || !context.mounted) return;
++  ref
++      .read(proxiesStyleSettingProvider.notifier)
++      .update(
++        (current) => current.copyWith(
++          tcDelayStyle: choice.style,
++          tcSyncDelay: choice.sync,
++        ),
++      );
++}
++
++class TcMotionItem extends ConsumerWidget {
++  const TcMotionItem({super.key});
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final l = context.appLocalizations;
++    final motion = ref.watch(
++      proxiesStyleSettingProvider.select((s) => s.tcDelayStyle),
++    );
++    return ListItem(
++      leading: const GlyphIcon(AppGlyphs.sparkle),
++      title: Text(l.tcAnimation),
++      subtitle: Text(l.tcMotionNames.split('|')[motion.index]),
++      trailing: const GlyphIcon(AppGlyphs.chevronForward),
++      onTap: () => showTcMotion(context, ref),
++    );
++  }
++}
++
++class TcMotionDialog extends StatefulWidget {
++  const TcMotionDialog({super.key, required this.style, required this.sync});
++  final TcMotion style;
++  final bool sync;
++  @override
++  State<TcMotionDialog> createState() => _TcMotionDialogState();
++}
++
++class _TcMotionDialogState extends State<TcMotionDialog> {
++  late final _wheel = FixedExtentScrollController(
++    initialItem: widget.style.index,
++  );
++  late int _index = widget.style.index;
++  late bool _sync = widget.sync;
++
++  @override
++  void dispose() {
++    _wheel.dispose();
++    super.dispose();
++  }
++
++  void _go(int index) {
++    if (index < 0 || index >= TcMotion.values.length) return;
++    if (MediaQuery.disableAnimationsOf(context)) {
++      _wheel.jumpToItem(index);
++    } else {
++      _wheel.animateToItem(
++        index,
++        duration: const Duration(milliseconds: 185),
++        curve: Curves.easeOutCubic,
++      );
++    }
++  }
++
++  Widget _choices(BuildContext context) {
++    final l = context.appLocalizations;
++    final colors = context.colorScheme;
++    final labels = l.tcMotionNames.split('|');
++    final extent =
++        MediaQuery.textScalerOf(context).scale(18).clamp(18.0, 28.0) + 26;
++    return Semantics(
++      label: l.tcAnimation,
++      value: labels[_index],
++      increasedValue: _index + 1 < labels.length ? labels[_index + 1] : null,
++      decreasedValue: _index > 0 ? labels[_index - 1] : null,
++      onIncrease: _index + 1 < labels.length ? () => _go(_index + 1) : null,
++      onDecrease: _index > 0 ? () => _go(_index - 1) : null,
++      child: ExcludeSemantics(
++        child: SizedBox(
++          height: extent * 3.35,
++          width: double.infinity,
++          child: Stack(
++            alignment: Alignment.center,
++            children: [
++              SizedBox(
++                height: extent,
++                width: double.infinity,
++                child: DecoratedBox(
++                  decoration: ShapeDecoration(
++                    color: colors.primary.withValues(alpha: .08),
++                    shape: AppShape.sm.copyWith(
++                      side: BorderSide(
++                        color: colors.primary.withValues(alpha: .22),
++                      ),
++                    ),
++                  ),
++                ),
++              ),
++              ListWheelScrollView.useDelegate(
++                controller: _wheel,
++                physics: const FixedExtentScrollPhysics(),
++                diameterRatio: 1.31,
++                perspective: .003,
++                itemExtent: extent,
++                onSelectedItemChanged: (i) => setState(() => _index = i),
++                childDelegate: ListWheelChildBuilderDelegate(
++                  childCount: labels.length,
++                  builder: (context, i) {
++                    final active = i == _index;
++                    return GestureDetector(
++                      behavior: HitTestBehavior.opaque,
++                      onTap: () => _go(i),
++                      child: Center(
++                        child: Padding(
++                          padding: const EdgeInsets.symmetric(horizontal: 10),
++                          child: FittedBox(
++                            fit: BoxFit.scaleDown,
++                            child: Text(
++                              labels[i],
++                              maxLines: 1,
++                              style: active
++                                  ? AppTextStyle.headline
++                                        .of(context)
++                                        .copyWith(color: colors.primary)
++                                  : AppTextStyle.subheadline
++                                        .of(context)
++                                        .copyWith(
++                                          color: colors.onSurfaceVariant
++                                              .withValues(alpha: .54),
++                                        ),
++                            ),
++                          ),
++                        ),
++                      ),
++                    );
++                  },
++                ),
++              ),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final colors = context.colorScheme;
++    return AlertDialog(
++      title: l.tcAnimation,
++      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
++      actions: [
++        TextButton(
++          onPressed: () => Navigator.of(context).pop(),
++          child: Text(l.cancel),
++        ),
++        TextButton(
++          onPressed: () => Navigator.of(
++            context,
++          ).pop((style: TcMotion.values[_index], sync: _sync)),
++          child: Text(l.confirm),
++        ),
++      ],
++      child: SizedBox(
++        width: 280,
++        child: Column(
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            SizedBox(
++              height: 72,
++              width: double.infinity,
++              child: DecoratedBox(
++                decoration: ShapeDecoration(
++                  shape: AppShape.md,
++                  color: colors.onSurface.withValues(alpha: .055),
++                ),
++                child: Center(
++                  child: TcMotionPreview(
++                    motion: TcMotion.values[_index],
++                    size: 40,
++                  ),
++                ),
++              ),
++            ),
++            const SizedBox(height: 4),
++            Padding(
++              padding: const EdgeInsets.symmetric(horizontal: 8),
++              child: _choices(context),
++            ),
++            const SizedBox(height: 6),
++            Row(
++              children: [
++                Expanded(
++                  child: GestureDetector(
++                    behavior: HitTestBehavior.opaque,
++                    onTap: () => setState(() => _sync = !_sync),
++                    child: Text(
++                      l.tcSyncMotion,
++                      style: AppTextStyle.subheadline.of(context),
++                    ),
++                  ),
++                ),
++                const SizedBox(width: 8),
++                Switch(
++                  value: _sync,
++                  semanticLabel: l.tcSyncMotion,
++                  onChanged: (v) => setState(() => _sync = v),
++                ),
++              ],
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
 diff --git a/lib/views/tc_network.dart b/lib/views/tc_network.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..290e7d3a8b3c38a8e8fd4c70b4efa0ab64270620
+index 0000000000000000000000000000000000000000..3461584119b10d65ff3c68e49975baff14f397fd
 --- /dev/null
 +++ b/lib/views/tc_network.dart
-@@ -0,0 +1,211 @@
+@@ -0,0 +1,212 @@
 +import 'dart:io';
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_network.dart';
@@ -14605,6 +15005,7 @@ index 0000000000000000000000000000000000000000..290e7d3a8b3c38a8e8fd4c70b4efa0ab
 +import 'package:fl_clash/models/models.dart';
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14794,7 +15195,7 @@ index 0000000000000000000000000000000000000000..290e7d3a8b3c38a8e8fd4c70b4efa0ab
 +                subtitle: Text(l.tcTargets),
 +                onTap: _busy ? null : () => _run(choice, route),
 +                trailing: _busy
-+                    ? const ActivityIndicator(size: 22)
++                    ? const TcDelayIndicator(size: 22, otherPage: true)
 +                    : const GlyphIcon(AppGlyphs.sync),
 +              ),
 +            ],
@@ -14936,14 +15337,15 @@ index 0000000000000000000000000000000000000000..9f999d91e6447a9b12fbedbd53d70a97
 +];
 diff --git a/lib/views/tc_results.dart b/lib/views/tc_results.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..fc61b8af7c5e8fb694c6c3a9b7ce9916ec23795e
+index 0000000000000000000000000000000000000000..924544e0149c9b961b4d836c653eda91c25b2585
 --- /dev/null
 +++ b/lib/views/tc_results.dart
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,135 @@
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_metrics.dart';
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14991,7 +15393,7 @@ index 0000000000000000000000000000000000000000..fc61b8af7c5e8fb694c6c3a9b7ce9916
 +                      metrics.busy ? l.testingDelay : l.tcSessionHint,
 +                    ),
 +                    trailing: metrics.busy
-+                        ? const ActivityIndicator(size: 22)
++                        ? const TcDelayIndicator(size: 22, otherPage: true)
 +                        : null,
 +                  ),
 +                  if (bad > 0)
@@ -15301,7 +15703,7 @@ index c55188fd494b77755dac1ab5a2d9ef13e07766f0..7501dee0b41901b7a36e531671b791b0
            const SizedBox(height: infoSectionSpacing),
            const _PureBlackItem(),
 diff --git a/lib/views/tools.dart b/lib/views/tools.dart
-index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..f9ea9dd85ab0721ab403608bdad44f35f1c14a27 100644
+index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..7f860842b4be4da2370b9f286c89778f6bad3427 100644
 --- a/lib/views/tools.dart
 +++ b/lib/views/tools.dart
 @@ -1,4 +1,8 @@
@@ -15313,7 +15715,15 @@ index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..f9ea9dd85ab0721ab403608bdad44f35
  import 'package:fl_clash/enum/enum.dart';
  import 'package:fl_clash/l10n/l10n.dart';
  import 'package:fl_clash/models/models.dart';
-@@ -96,7 +100,33 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -9,6 +13,7 @@ import 'package:fl_clash/views/access.dart';
+ import 'package:fl_clash/views/backup_and_restore.dart';
+ import 'package:fl_clash/views/config/general.dart';
+ import 'package:fl_clash/views/hotkey.dart';
++import 'package:fl_clash/views/tc_motion.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -96,7 +101,34 @@ class _ToolViewState extends ConsumerState<ToolsView> {
      final navigation = ref
          .watch(moreToolsSelectorStateProvider)
          .navigationItems;
@@ -15342,11 +15752,721 @@ index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..f9ea9dd85ab0721ab403608bdad44f35
 +            title: Text(l.tcCenter),
 +            widget: const TcCenter(),
 +          ),
++          const TcMotionItem(),
 +        ],
 +      ),
        if (navigation.isNotEmpty)
          generateSection(items: navigation.map(_buildNavigationMenuItem)),
        _getCoreList(),
+diff --git a/lib/widgets/tc_motion.dart b/lib/widgets/tc_motion.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..8123806785d50cb8c0b5002c6a8dbfd221c69d2e
+--- /dev/null
++++ b/lib/widgets/tc_motion.dart
+@@ -0,0 +1,451 @@
++import 'dart:math' as math;
++
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/providers/config.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++/// Only a running measurement mounts this indicator. The probe scheduler owns
++/// the transition from queued to running to result, including timeouts.
++class TcDelayIndicator extends ConsumerWidget {
++  const TcDelayIndicator({
++    super.key,
++    required this.size,
++    this.otherPage = false,
++  });
++  final double size;
++  final bool otherPage;
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final motion = ref.watch(
++      proxiesStyleSettingProvider.select(
++        (s) => otherPage && !s.tcSyncDelay ? TcMotion.standard : s.tcDelayStyle,
++      ),
++    );
++    return TcMotionPreview(motion: motion, size: size);
++  }
++}
++
++class TcMotionPreview extends StatefulWidget {
++  const TcMotionPreview({super.key, required this.motion, required this.size});
++  final TcMotion motion;
++  final double size;
++  @override
++  State<TcMotionPreview> createState() => _TcMotionPreviewState();
++}
++
++class _TcMotionPreviewState extends State<TcMotionPreview>
++    with SingleTickerProviderStateMixin {
++  static final _clock = Stopwatch()..start();
++  late final _time = AnimationController(vsync: this);
++  bool _reduce = false;
++
++  @override
++  void didChangeDependencies() {
++    super.didChangeDependencies();
++    _reduce = MediaQuery.disableAnimationsOf(context);
++    _sync();
++  }
++
++  @override
++  void didUpdateWidget(TcMotionPreview oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    if (oldWidget.motion != widget.motion) _sync();
++  }
++
++  void _sync() {
++    if (_reduce || widget.motion == TcMotion.standard) {
++      _time.stop();
++      _time.value = .32;
++      return;
++    }
++    final ms = widget.motion.millis;
++    if (_time.isAnimating && _time.duration?.inMilliseconds == ms) return;
++    _time.duration = Duration(milliseconds: ms);
++    _time.value = (_clock.elapsedMilliseconds % ms) / ms;
++    _time.repeat();
++  }
++
++  @override
++  void dispose() {
++    _time.dispose();
++    super.dispose();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final color = context.colorScheme.primary;
++    final label = context.appLocalizations.testingDelay;
++    if (!_reduce && widget.motion == TcMotion.standard) {
++      return ActivityIndicator(
++        size: widget.size,
++        color: color,
++        semanticLabel: label,
++      );
++    }
++    return Semantics(
++      label: label,
++      child: SizedBox.square(
++        dimension: widget.size,
++        child: RepaintBoundary(
++          child: CustomPaint(
++            painter: TcMotionPainter(widget.motion, color, _time),
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++/// Draw in a unit square, centered on the measurement's original text slot.
++/// Only the paint layer ticks. No subscriptions or layout updates per frame.
++class TcMotionPainter extends CustomPainter {
++  TcMotionPainter(this.motion, this.ink, this.time) : super(repaint: time);
++  final TcMotion motion;
++  final Color ink;
++  final Animation<double> time;
++  static const tau = 2 * math.pi;
++  static const o = Offset.zero;
++  static double wave(double phase) => (1 - math.cos(tau * phase)) * .5;
++  static double smooth(double x) {
++    final v = x.clamp(0.0, 1.0);
++    return v * v * (3 - 2 * v);
++  }
++
++  static Offset polar(double turns, double radius) =>
++      Offset.fromDirection(tau * turns, radius);
++  Paint fill([double alpha = 1]) =>
++      Paint()..color = ink.withValues(alpha: alpha.clamp(0.0, 1.0));
++  Paint line(double width, [double alpha = 1]) => fill(alpha)
++    ..style = PaintingStyle.stroke
++    ..strokeWidth = width;
++  Rect box(double w, [double? h, Offset center = o]) =>
++      Rect.fromCenter(center: center, width: w, height: h ?? w);
++
++  @override
++  void paint(Canvas canvas, Size size) {
++    final d = size.shortestSide;
++    if (d <= 0) return;
++    canvas.save();
++    canvas.translate(size.width / 2, size.height / 2);
++    canvas.scale(d);
++    final t = time.value;
++    switch (motion) {
++      case TcMotion.standard ||
++          TcMotion.spiral ||
++          TcMotion.arcs ||
++          TcMotion.halo ||
++          TcMotion.ripple ||
++          TcMotion.tide:
++        _rings(canvas, t);
++      case TcMotion.trio ||
++          TcMotion.beads ||
++          TcMotion.circle ||
++          TcMotion.fadingCircle ||
++          TcMotion.four ||
++          TcMotion.pulse ||
++          TcMotion.bounce ||
++          TcMotion.chase:
++        _dots(canvas, t);
++      case TcMotion.grid ||
++          TcMotion.cubes ||
++          TcMotion.squares ||
++          TcMotion.matrix ||
++          TcMotion.wave ||
++          TcMotion.keys:
++        _patterns(canvas, t);
++      case TcMotion.turn || TcMotion.sand || TcMotion.glass:
++        _hourglass(canvas, t);
++      case TcMotion.heart:
++        _heart(canvas, t);
++      case TcMotion.spinningDisc ||
++          TcMotion.flip ||
++          TcMotion.plane ||
++          TcMotion.morph ||
++          TcMotion.corners ||
++          TcMotion.cube ||
++          TcMotion.folds:
++        _tiles(canvas, t);
++    }
++    canvas.restore();
++  }
++
++  void _rings(Canvas c, double t) {
++    final a = t * tau;
++    switch (motion) {
++      case TcMotion.spiral:
++        for (var i = 0; i < 4; i++) {
++          final r = .10 + .115 * i;
++          final start = a * (i.isEven ? 1 : -1) + i * 1.8;
++          final path = Path();
++          for (var j = 0; j <= 26; j++) {
++            final phase = j / 26;
++            final v = polar(start / tau + phase * .57, r - .027 * phase);
++            if (j == 0) {
++              path.moveTo(v.dx, v.dy);
++            } else {
++              path.lineTo(v.dx, v.dy);
++            }
++          }
++          for (var j = 26; j >= 0; j--) {
++            final phase = j / 26;
++            final v = polar(start / tau + phase * .57, r + .027 * phase);
++            path.lineTo(v.dx, v.dy);
++          }
++          c.drawPath(path..close(), fill());
++        }
++      case TcMotion.ripple:
++        for (final v in [t, (t + .5) % 1]) {
++          c.drawCircle(o, .44 * v, line(.024 + .07 * v, 1 - v * v));
++        }
++      case TcMotion.tide:
++        c.drawCircle(
++          o,
++          .354,
++          Paint()
++            ..style = PaintingStyle.stroke
++            ..strokeWidth = .205
++            ..color = ink.withValues(alpha: .25),
++        );
++        c.drawArc(box(.708), a, math.pi, false, line(.21));
++        c.rotate(-a);
++        c.drawOval(box(.22, .09 + .18 * wave(2 * t)), fill(.53));
++      case TcMotion.arcs:
++        for (var i = 0; i < 2; i++) {
++          c.drawArc(
++            box(.838),
++            a + i * math.pi,
++            math.pi * .49,
++            false,
++            line(.113),
++          );
++        }
++      default:
++        final pen = line(motion == TcMotion.standard ? .066 : .12);
++        if (motion == TcMotion.standard) pen.strokeCap = StrokeCap.round;
++        c.drawArc(
++          box(.82),
++          a * 2 - tau * wave(t) * .34,
++          .51 + 4.85 * wave(t),
++          false,
++          pen,
++        );
++    }
++  }
++
++  void _dots(Canvas c, double t) {
++    switch (motion) {
++      case TcMotion.pulse:
++        c.drawCircle(o, .48 * math.sqrt(t), fill(1 - t));
++      case TcMotion.bounce:
++        for (final v in [wave(t), 1 - wave(t)]) {
++          c.drawCircle(o, .45 * v, fill(.58));
++        }
++      case TcMotion.chase:
++        for (var i = 0; i < 2; i++) {
++          c.drawCircle(
++            polar(t + i * .5, .284),
++            .062 + .135 * wave(t + i * .5),
++            fill(),
++          );
++        }
++      case TcMotion.trio:
++        for (var i = 0; i < 4; i++) {
++          final p = (t - i * .19) % 1;
++          final f = math.sin(p * math.pi);
++          final x = -.39 + .78 * smooth(p);
++          c.drawCircle(Offset(x, 0), .117 * f, fill(f));
++        }
++      case TcMotion.beads:
++        for (var i = -1; i <= 1; i++) {
++          final k = wave(t - i * .16);
++          c.drawCircle(
++            Offset(i * .313, 0),
++            .016 + .122 * k * k,
++            fill(.48 + .52 * k),
++          );
++        }
++      case TcMotion.four:
++        for (var i = 0; i < 4; i++) {
++          c.drawCircle(
++            polar(.125 + i / 4, .303),
++            .11,
++            fill(.09 + .91 * wave(t - i / 4)),
++          );
++        }
++      default:
++        for (var i = 0; i < 12; i++) {
++          final phase = wave(t - i / 12);
++          final fade = motion == TcMotion.fadingCircle;
++          c.drawCircle(
++            polar(i / 12, .355),
++            fade ? .074 : .012 + .064 * phase,
++            fill(fade ? .08 + phase * .92 : 1),
++          );
++        }
++    }
++  }
++
++  void _patterns(Canvas c, double t) {
++    if (motion == TcMotion.wave || motion == TcMotion.keys) {
++      for (var i = -2; i <= 2; i++) {
++        final v = wave(t - i * .105);
++        final w = motion == TcMotion.wave ? .139 : .036 + .1 * v;
++        final h = motion == TcMotion.wave ? .28 + .58 * v : .85;
++        c.drawRect(box(w, h, Offset(.192 * i, 0)), fill());
++      }
++      return;
++    }
++    final compact = motion == TcMotion.squares;
++    final n = compact ? 2 : 3;
++    for (var row = 0; row < n; row++) {
++      for (var col = 0; col < n; col++) {
++        final x = col - (n - 1) * .5;
++        final y = row - (n - 1) * .5;
++        final center = Offset(x, y) * (compact ? .39 : .324);
++        switch (motion) {
++          case TcMotion.cubes:
++            final scale = 1 - math.pow(wave(t - .084 * (x - y)), 3).toDouble();
++            c.drawRect(box(.324 * scale, null, center), fill());
++          case TcMotion.squares:
++            final phase = (t - (row == 0 ? col : 3 - col) * .25) % 1;
++            final scale = wave(phase);
++            c.save();
++            c.translate(center.dx, center.dy);
++            c.rotate(math.pi * smooth(phase));
++            c.drawRect(box(.063 + .23 * scale), fill(.2 + .8 * scale));
++            c.restore();
++          case TcMotion.matrix:
++            final depth = x.abs() + y.abs();
++            final phase = wave(t - depth * .25);
++            c.drawCircle(center, .11 * phase, fill());
++          default:
++            c.drawCircle(
++              center,
++              .105,
++              fill(.14 + .86 * wave(t - (row * n + col) * .125)),
++            );
++        }
++      }
++    }
++  }
++
++  void _tiles(Canvas c, double t) {
++    switch (motion) {
++      case TcMotion.spinningDisc:
++        c.drawOval(box(.87, .87 * math.cos(t * math.pi).abs() + .015), fill());
++      case TcMotion.plane || TcMotion.flip:
++        final k = math.cos(math.pi * smooth(t * 2 % 1)).abs().clamp(.035, 1.0);
++        final r = t < .5 ? box(.84, .84 * k) : box(.84 * k, .84);
++        if (motion == TcMotion.flip) {
++          c.drawOval(r, fill());
++        } else {
++          c.drawRect(r, fill());
++        }
++      case TcMotion.morph:
++        final v = wave(t);
++        c.rotate(tau * t * .5);
++        final w = .8 - .13 * wave(t * 2);
++        c.drawRSuperellipse(
++          RSuperellipse.fromRectAndRadius(box(w), Radius.circular(w * .5 * v)),
++          fill(),
++        );
++      case TcMotion.corners:
++        for (var i = 0; i < 2; i++) {
++          final u = t * 4 + i * 2;
++          final start = u.floor() / 4 + .625;
++          final p = u % 1;
++          final pt = Offset.lerp(
++            polar(start, .394),
++            polar(start + .25, .394),
++            smooth(p),
++          )!;
++          c.save();
++          c.translate(pt.dx, pt.dy);
++          c.rotate(math.pi * smooth(p));
++          c.drawRect(box(.108 + .101 * wave(p)), fill());
++          c.restore();
++        }
++      default:
++        c.rotate(math.pi / 4);
++        for (var i = 0; i < 4; i++) {
++          final p = (t - .12 * i) % 1;
++          final k = smooth(p * 6) * smooth((.66 - p) * 6);
++          final fade = motion == TcMotion.folds;
++          c.drawRect(
++            Rect.fromLTWH(0, 0, .34 * (fade ? 1 : k), .34),
++            fill(fade ? k * (1 - .15 * i) : k),
++          );
++          c.rotate(math.pi / 2);
++        }
++    }
++  }
++
++  void _hourglass(Canvas c, double t) {
++    if (motion == TcMotion.turn) {
++      c.rotate(math.pi * smooth((t - .3) / .56));
++      for (final start in [-math.pi / 2, math.pi / 2]) {
++        c.drawArc(box(.87), start, math.pi / 2, true, fill());
++      }
++      return;
++    }
++    final v = (t / .72).clamp(0.0, 1.0);
++    c.rotate(math.pi * smooth((t - .72) / .28));
++    final round = motion == TcMotion.glass;
++    final shape = Path()
++      ..moveTo(-.30, -.295)
++      ..lineTo(.30, -.295);
++    if (round) {
++      shape
++        ..quadraticBezierTo(.385, -.04, .04, 0)
++        ..quadraticBezierTo(.385, .04, .30, .295);
++    } else {
++      shape
++        ..lineTo(.04, 0)
++        ..lineTo(.30, .295);
++    }
++    shape.lineTo(-.30, .295);
++    if (round) {
++      shape
++        ..quadraticBezierTo(-.385, .04, -.04, 0)
++        ..quadraticBezierTo(-.385, -.04, -.30, -.295);
++    } else {
++      shape.lineTo(-.04, 0);
++    }
++    shape.close();
++    c.drawPath(
++      shape,
++      line(.069)..strokeJoin = round ? StrokeJoin.round : StrokeJoin.miter,
++    );
++    c.save();
++    c.clipPath(shape);
++    c.drawRect(Rect.fromLTRB(-.38, -.295 * math.sqrt(1 - v), .38, 0), fill());
++    c.drawRect(Rect.fromLTRB(-.38, .295 * math.sqrt(1 - v), .38, .296), fill());
++    if (v > 0 && v < 1) {
++      c.drawRect(const Rect.fromLTRB(-.021, 0, .021, .295), fill());
++    }
++    c.restore();
++  }
++
++  void _heart(Canvas c, double t) {
++    final scale = .78 + .21 * math.pow(wave(t * 2), 3) * (1 - t);
++    c.scale(scale.toDouble());
++    final path = Path()
++      ..moveTo(0, .424)
++      ..cubicTo(-.16, .26, -.46, .05, -.46, -.149)
++      ..cubicTo(-.46, -.40, -.16, -.47, 0, -.275)
++      ..cubicTo(.16, -.47, .46, -.40, .46, -.149)
++      ..cubicTo(.46, .05, .16, .26, 0, .424)
++      ..close();
++    c.drawPath(path, fill());
++  }
++
++  @override
++  bool shouldRepaint(TcMotionPainter oldDelegate) =>
++      oldDelegate.motion != motion ||
++      oldDelegate.ink != ink ||
++      oldDelegate.time != time;
++}
+diff --git a/test/android_tv_launcher_icon_test.dart b/test/android_tv_launcher_icon_test.dart
+index 5e9f4921881bed1b14a2bdd201656c77e25d7723..96a7be60a33d02295bef9a8132648f76de544dda 100644
+--- a/test/android_tv_launcher_icon_test.dart
++++ b/test/android_tv_launcher_icon_test.dart
+@@ -43,60 +43,50 @@ void main() {
+     }
+   });
+ 
+-  test('TV adaptive launcher icon stays centered in the safe zone', () {
+-    final adaptiveIcon = _resource('mipmap-television-anydpi-v26/ic_launcher');
+-    expect(
+-      _androidAttribute(adaptiveIcon, 'foreground', 'drawable'),
+-      '@drawable/ic_launcher_foreground_tv',
+-    );
+-    expect(
+-      _androidAttribute(adaptiveIcon, 'background', 'drawable'),
+-      '@drawable/ic_launcher_plate',
+-    );
+-
+-    final glyph = _insetGlyph('ic_launcher_foreground_tv', 108);
+-    const safeZone = ui.Rect.fromLTWH(18, 18, 72, 72);
+-
+-    expect(glyph.bounds.left, greaterThanOrEqualTo(safeZone.left));
+-    expect(glyph.bounds.top, greaterThanOrEqualTo(safeZone.top));
+-    expect(glyph.bounds.right, lessThanOrEqualTo(safeZone.right));
+-    expect(glyph.bounds.bottom, lessThanOrEqualTo(safeZone.bottom));
+-    expect(glyph.bounds.center.dx, closeTo(safeZone.center.dx, 0.5));
+-    expect(glyph.bounds.center.dy, closeTo(safeZone.center.dy, 0.5));
+-    expect(glyph.bounds.height, closeTo(70.12, 0.5));
+-  });
+-
+-  test('phone adaptive launcher glyph stays centered at its size', () async {
+-    final glyph = _insetGlyph('ic_launcher_foreground', 108);
+-    expect(glyph.bounds.center.dx, closeTo(54, 0.5));
+-    expect(glyph.bounds.center.dy, closeTo(54, 0.5));
+-    expect(glyph.bounds.height, closeTo(45.69, 0.5));
+-    expect(glyph.radius, lessThanOrEqualTo(33));
+-    expect(
+-      await _haloRadius('ic_launcher_foreground', 108),
+-      lessThanOrEqualTo(33),
+-    );
+-  });
++  for (final target in ['mipmap-television-anydpi-v26', 'mipmap-anydpi-v26']) {
++    test('TC cat stays centered in the adaptive safe zone for $target', () {
++      final icon = _resource('$target/ic_launcher');
++      for (final entry in const {
++        'foreground': 'ic_launcher_foreground',
++        'background': 'ic_launcher_plate',
++        'monochrome': 'ic_launcher_monochrome',
++      }.entries) {
++        expect(
++          _androidAttribute(icon, entry.key, 'drawable'),
++          '@drawable/${entry.value}',
++        );
++      }
++      final glyph = _tcGlyph(108);
++      expect(glyph.bounds.center.dx, closeTo(54, 0.5));
++      expect(glyph.bounds.center.dy, closeTo(54, 0.5));
++      expect(glyph.bounds.height, closeTo(49.06, 0.25));
++      expect(glyph.bounds.width, closeTo(51.53, 0.25));
++      expect(glyph.radius, lessThanOrEqualTo(33));
++    });
++  }
+ 
+-  test('the launcher art is the halo bitmap under the vector glyph', () {
+-    for (final foreground in [
++  test('the TC cat path is shared by the launcher and splash variants', () {
++    expect(_layers('ic_launcher_art'), [
++      'ic_launcher_plate',
+       'ic_launcher_foreground',
++    ]);
++    final standard = _resource('drawable/ic_launcher_foreground');
++    for (final name in [
+       'ic_launcher_foreground_tv',
++      'ic_launcher_monochrome',
++      'ic_launcher_glyph',
++      'ic_splash_glyph',
+     ]) {
+-      expect(_inset(foreground).drawable, 'ic_launcher_art');
++      expect(_resource('drawable/$name'), standard, reason: name);
+     }
+-    expect(_layers('ic_launcher_art'), [
+-      'ic_launcher_halo',
+-      'ic_launcher_glyph',
+-    ]);
+-    expect(
+-      File('$_res/drawable-xxxhdpi/ic_launcher_halo.webp').existsSync(),
+-      isTrue,
+-    );
+-    expect(_resource('drawable/ic_launcher_glyph'), startsWith('<vector'));
++    final plate = _resource('drawable/ic_launcher_plate');
++    expect(_androidAttribute(plate, 'path', 'pathData'), 'M0,0 H512 V512 H0 Z');
++    expect(_androidAttribute(plate, 'gradient', 'startColor'), '#ff73b9');
++    expect(_androidAttribute(plate, 'gradient', 'centerColor'), '#d26eff');
++    expect(_androidAttribute(plate, 'gradient', 'endColor'), '#8278ff');
+   });
+ 
+-  test('the splash screen draws only the vector glyph', () {
++  test('day and night splash use the centered TC artwork', () {
+     for (final styles in ['values-v27', 'values-night-v27']) {
+       final source = _resource('$styles/styles');
+       expect(
+@@ -107,19 +97,13 @@ void main() {
+         reason: styles,
+       );
+     }
+-    final splashGlyph = _inset('ic_splash').drawable;
+-    expect(_resource('drawable/$splashGlyph'), startsWith('<vector'));
+-    expect(_resource('drawable/$splashGlyph'), isNot(contains('stroke')));
+-    expect(
+-      _resource('drawable/ic_launcher_glyph'),
+-      contains('android:strokeColor'),
+-    );
+-
+-    // An unplated splash icon is 288 dp and must fit a centered 192 dp circle.
+-    final glyph = _insetGlyph('ic_splash', 288);
+-    expect(glyph.bounds.center.dx, closeTo(144, 0.5));
+-    expect(glyph.bounds.center.dy, closeTo(144, 0.5));
+-    expect(glyph.bounds.height, closeTo(45.69 / 108 * 288, 0.5));
++    final inset = _inset('ic_splash');
++    expect(inset.drawable, 'ic_launcher_art');
++    expect(inset.fraction, .12);
++    final glyph = _tcGlyph(288 * (1 - 2 * inset.fraction));
++    final shift = 288 * inset.fraction;
++    expect(glyph.bounds.center.dx + shift, closeTo(144, 0.5));
++    expect(glyph.bounds.center.dy + shift, closeTo(144, 0.5));
+     expect(glyph.radius, lessThanOrEqualTo(96));
+   });
+ 
+@@ -164,91 +148,37 @@ List<String> _layers(String drawable) => [
+     item[1]!,
+ ];
+ 
+-/// The glyph of the vector under [drawable]'s inset, in dp of a [canvas] dp
+-/// square: its bounds and how far it reaches from the canvas center.
+-({ui.Rect bounds, double radius}) _insetGlyph(String drawable, double canvas) {
+-  final (drawable: child, :fraction) = _inset(drawable);
+-  var vector = _resource('drawable/$child');
+-  if (!vector.startsWith('<vector')) {
+-    vector = _resource('drawable/${_layers(child).last}');
++// A cubic stays inside its control polygon. Check the entire hull, not samples.
++({ui.Rect bounds, double radius}) _tcGlyph(double canvas) {
++  final vector = _resource('drawable/ic_launcher_foreground');
++  for (final axis in ['viewportWidth', 'viewportHeight']) {
++    expect(_androidAttribute(vector, 'vector', axis), '512');
+   }
+-  expect(_androidAttribute(vector, 'vector', 'viewportWidth'), '240');
+-  expect(_androidAttribute(vector, 'vector', 'viewportHeight'), '240');
+-  double group(String name) =>
+-      double.parse(_androidAttribute(vector, 'group', name));
+-  final scale = group('scaleX');
+-  expect(group('scaleY'), scale);
+-  final dpPerUnit = canvas * (1 - 2 * fraction) / 240;
+-  final offset = canvas * fraction;
+-  ui.Offset place(ui.Offset p) => ui.Offset(
+-    offset + (p.dx * scale + group('translateX')) * dpPerUnit,
+-    offset + (p.dy * scale + group('translateY')) * dpPerUnit,
+-  );
+-  ui.Rect? bounds;
+-  var radius = 0.0;
+-  for (final extent in _extents(vector)) {
+-    final center = place(extent.center);
+-    final r = extent.radius * scale * dpPerUnit;
+-    final box = ui.Rect.fromCircle(center: center, radius: r);
+-    bounds = bounds?.expandToInclude(box) ?? box;
+-    radius = math.max(
+-      radius,
+-      (center - ui.Offset(canvas / 2, canvas / 2)).distance + r,
+-    );
+-  }
+-  return (bounds: bounds!, radius: radius);
+-}
+-
+-/// The points and half-circle arcs that bound [vector]'s paths.
+-Iterable<({ui.Offset center, double radius})> _extents(String vector) sync* {
+-  for (final data in RegExp(r'android:pathData="([^"]+)"').allMatches(vector)) {
+-    var current = ui.Offset.zero;
+-    for (final command in RegExp(
+-      r'([A-Za-z])([^A-Za-z]*)',
+-    ).allMatches(data[1]!)) {
+-      expect('MLAZ'.split(''), contains(command[1]));
+-      final numbers = [
+-        for (final n in RegExp(r'-?[\d.]+').allMatches(command[2]!))
+-          double.parse(n[0]!),
+-      ];
+-      if (command[1] == 'Z') continue;
+-      final end = ui.Offset(
+-        numbers[numbers.length - 2],
+-        numbers[numbers.length - 1],
+-      );
+-      if (command[1] == 'A') {
+-        expect(numbers[0], numbers[1]);
+-        expect((end - current).distance, closeTo(2 * numbers[0], 0.05));
+-        yield (center: (current + end) / 2, radius: numbers[0]);
+-      } else {
+-        yield (center: end, radius: 0);
+-      }
+-      current = end;
+-    }
+-  }
+-}
+-
+-/// How far the halo under [drawable] reaches from the canvas center, in dp.
+-Future<double> _haloRadius(String drawable, double canvas) async {
+-  final (drawable: art, :fraction) = _inset(drawable);
+-  final halo = _layers(art).first;
+-  final codec = await ui.instantiateImageCodec(
+-    await File('$_res/drawable-xxxhdpi/$halo.webp').readAsBytes(),
++  expect(_androidAttribute(vector, 'path', 'fillColor'), '#ffffffff');
++  final path = _androidAttribute(vector, 'path', 'pathData');
++  expect(RegExp(r'[a-zA-Z]').allMatches(path).map((m) => m[0]).toSet(), {
++    'M',
++    'C',
++    'Z',
++  });
++  final pts = RegExp(r'([0-9.]+),([0-9.]+)')
++      .allMatches(path)
++      .map(
++        (m) =>
++            ui.Offset(double.parse(m[1]!), double.parse(m[2]!)) *
++            (canvas / 512),
++      )
++      .toList();
++  expect(pts, hasLength(364));
++  final xs = pts.map((v) => v.dx), ys = pts.map((v) => v.dy);
++  final center = ui.Offset(canvas / 2, canvas / 2);
++  return (
++    bounds: ui.Rect.fromLTRB(
++      xs.reduce(math.min),
++      ys.reduce(math.min),
++      xs.reduce(math.max),
++      ys.reduce(math.max),
++    ),
++    radius: pts.map((v) => (v - center).distance).reduce(math.max),
+   );
+-  addTearDown(codec.dispose);
+-  final image = (await codec.getNextFrame()).image;
+-  addTearDown(image.dispose);
+-  final pixels = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+-  final size = canvas * (1 - 2 * fraction);
+-  var maxRadiusSquared = 0.0;
+-  for (var y = 0; y < image.height; y++) {
+-    for (var x = 0; x < image.width; x++) {
+-      if (pixels.getUint8((y * image.width + x) * 4 + 3) == 0) continue;
+-      final dx = ((x + 0.5 - image.width / 2).abs() + 0.5) * size / image.width;
+-      final dy =
+-          ((y + 0.5 - image.height / 2).abs() + 0.5) * size / image.height;
+-      maxRadiusSquared = math.max(maxRadiusSquared, dx * dx + dy * dy);
+-    }
+-  }
+-  return math.sqrt(maxRadiusSquared);
+ }
 diff --git a/test/common/app_title_test.dart b/test/common/app_title_test.dart
 index 327a075c2d8b62bcbcb692bc287713181476b5bd..af85a0a7f2bbc75eb398068298666b180f832fb1 100644
 --- a/test/common/app_title_test.dart
@@ -15391,6 +16511,36 @@ index a79f0ff45c34c1ffb55199ee612b7b736659c16a..687047c0a68236d3660be3859603733b
  file-lines test/providers/resource_refresh_test.dart 1284
  file-lines test/providers/routed_probe_test.dart 1345
  file-lines test/providers/setup_action_test.dart 8558
+diff --git a/test/models/config_test.dart b/test/models/config_test.dart
+index f2d249ccbd4ebb365db593a3d1feff8922aba781..ba866193cfff25dd2979b7e713dfad18a8d1b7cd 100644
+--- a/test/models/config_test.dart
++++ b/test/models/config_test.dart
+@@ -180,13 +180,13 @@ void main() {
+         AppSettingProps.fromJson,
+       );
+       expect(restored.onlyStatisticsProxy, false);
+-      expect(restored.autoLaunch, false);
++      expect(restored.autoLaunch, true);
+       expect(restored.silentLaunch, false);
+-      expect(restored.autoRun, false);
++      expect(restored.autoRun, true);
+       expect(restored.openLogs, false);
+       expect(restored.closeConnections, true);
+       expect(restored.tabAnimation, TabAnimation.fade);
+-      expect(restored.autoCheckUpdate, true);
++      expect(restored.autoCheckUpdate, false);
+       expect(restored.sidebarExpanded, true);
+       expect(restored.minimizeOnExit, true);
+       expect(restored.restoreStrategy, RestoreStrategy.compatible);
+@@ -554,7 +554,7 @@ void main() {
+       expect(props.systemProxy, true);
+       expect(props.ipv6, false);
+       expect(props.allowBypass, true);
+-      expect(props.dnsHijacking, false);
++      expect(props.dnsHijacking, true);
+       expect(props.accessControlProps.enable, false);
+     });
+ 
 diff --git a/test/providers/config_test.dart b/test/providers/config_test.dart
 index 16c0b9352660051c99cf1a6cb51a189993ad4efd..6936b32d7e059c366834790bf6bffa47bcf2e8ae 100644
 --- a/test/providers/config_test.dart
@@ -15550,6 +16700,295 @@ index 1d43767d80f2ec8ed5b16e63be9b840ac0fe3089..e85d568cd17f8f42d8b80b55b1fb849b
  
          expect([for (final probe in probes) probe.name], ['HK-01', 'JP-01']);
        },
+diff --git a/test/tc/motion_test.dart b/test/tc/motion_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..27a2436f0c4a4454aa554d057f403bfee6448450
+--- /dev/null
++++ b/test/tc/motion_test.dart
+@@ -0,0 +1,283 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/l10n/l10n.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
++import 'package:fl_clash/views/proxies/card.dart';
++import 'package:fl_clash/views/tc_motion.dart';
++import 'package:fl_clash/views/tools.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:package_info_plus/package_info_plus.dart';
++
++import '../helpers/host_scaffold.dart';
++import '../helpers/mitm_fakes.dart';
++import '../helpers/test_app.dart';
++import '../helpers/test_profiles.dart';
++
++const _url = 'https://example.org/generate_204';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  late ProviderContainer c;
++
++  setUp(() {
++    c = ProviderContainer(
++      overrides: [
++        noMitmCertificate,
++        profilesProvider.overrideWith(TestProfiles.new),
++        viewModeProvider.overrideWithValue(ViewMode.mobile),
++      ],
++    );
++    globalState.container = c;
++    // The app manager holds this subscription across page changes.
++    c.listen(configProvider, (_, _) {});
++    globalState.packageInfo = PackageInfo(
++      appName: 'TC',
++      packageName: 'com.follow.clash.tcnext',
++      version: '1.2.5',
++      buildNumber: '2026124105',
++    );
++  });
++  tearDown(() => c.dispose());
++
++  Future<void> pump(
++    WidgetTester tester,
++    Widget child, {
++    Size size = const Size(320, 640),
++  }) async {
++    tester.view.physicalSize = size;
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.reset);
++    c.read(viewSizeProvider.notifier).value = size;
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: c,
++        child: TestApp(locale: const Locale('zh'), child: child),
++      ),
++    );
++    await tester.pump();
++  }
++
++  test(
++    'all 31 motion names are localized and compatible with older or newer backups',
++    () async {
++      expect(TcMotion.values, hasLength(31));
++      for (final locale in AppLocalizations.supportedLocales) {
++        final l = await appLocalizationsDelegate.load(locale);
++        final labels = l.tcMotionNames.split('|');
++        expect(labels.toSet(), hasLength(31), reason: locale.toString());
++        expect(labels, hasLength(31));
++        expect(labels.every((s) => s.trim().isNotEmpty), isTrue);
++      }
++      expect(ProxiesStyleProps.fromJson({}).tcDelayStyle, TcMotion.standard);
++      expect(ProxiesStyleProps.fromJson({}).tcSyncDelay, isTrue);
++      expect(
++        ProxiesStyleProps.fromJson({
++          'tcDelayStyle': 'future-effect',
++        }).tcDelayStyle,
++        TcMotion.standard,
++      );
++      for (final motion in TcMotion.values) {
++        final original = ProxiesStyleProps(
++          tcDelayStyle: motion,
++          tcSyncDelay: false,
++          hideTimeoutProxies: true,
++        );
++        expect(ProxiesStyleProps.fromJson(original.toJson()), original);
++      }
++    },
++  );
++
++  testWidgets(
++    'tools opens the live wheel, cancel discards, confirm saves and reopens',
++    (tester) async {
++      await pump(tester, const ToolsView());
++      await tester.pumpAndSettle();
++      Future<void> open() async {
++        await tester.tap(find.text('延迟动画'));
++        await tester.pump();
++        await tester.pump(const Duration(milliseconds: 650));
++        expect(find.byType(TcMotionDialog), findsOneWidget);
++        expect(find.byType(TcMotionPreview), findsOneWidget);
++      }
++
++      Future<void> choose(TcMotion motion) async {
++        final wheel = tester.widget<ListWheelScrollView>(
++          find.byType(ListWheelScrollView),
++        );
++        (wheel.controller! as FixedExtentScrollController).jumpToItem(
++          motion.index,
++        );
++        await tester.pump();
++        await tester.pump(const Duration(milliseconds: 100));
++        expect(
++          tester.widget<TcMotionPreview>(find.byType(TcMotionPreview)).motion,
++          motion,
++        );
++      }
++
++      await open();
++      await choose(TcMotion.fadingCircle);
++      await tester.tap(find.text('同步动画到其他页面'));
++      await tester.pump();
++      await tester.tap(find.text('取消'));
++      await tester.pumpAndSettle();
++      expect(
++        c.read(proxiesStyleSettingProvider).tcDelayStyle,
++        TcMotion.standard,
++      );
++      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isTrue);
++      await open();
++      await tester.drag(find.byType(ListWheelScrollView), const Offset(0, -90));
++      await tester.pump(const Duration(milliseconds: 500));
++      await tester.pump();
++      expect(
++        tester.widget<TcMotionPreview>(find.byType(TcMotionPreview)).motion,
++        isNot(TcMotion.standard),
++      );
++      await choose(TcMotion.tide);
++      await tester.tap(find.text('同步动画到其他页面'));
++      await tester.pump();
++      await tester.tap(find.text('确定'));
++      await tester.pumpAndSettle();
++      expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.tide);
++      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isFalse);
++      expect(find.text('波澜叠转'), findsOneWidget);
++      await open();
++      expect(
++        tester.widget<TcMotionPreview>(find.byType(TcMotionPreview)).motion,
++        TcMotion.tide,
++      );
++      expect(tester.widget<Switch>(find.byType(Switch).last).value, isFalse);
++      await tester.tap(find.text('取消'));
++      await tester.pumpAndSettle();
++      expect(tester.takeException(), isNull);
++    },
++  );
++
++  testWidgets(
++    'all styles render at node and preview sizes and respect reduced motion',
++    (tester) async {
++      for (final reduce in [false, true]) {
++        final data = MediaQueryData(disableAnimations: reduce);
++        await pump(
++          tester,
++          MediaQuery(
++            data: data,
++            child: Column(
++              children: [
++                for (final size in [16.0, 40.0])
++                  Wrap(
++                    children: [
++                      for (final m in TcMotion.values)
++                        TcMotionPreview(motion: m, size: size),
++                    ],
++                  ),
++              ],
++            ),
++          ),
++        );
++        await tester.pump(const Duration(milliseconds: 400));
++        expect(find.byType(TcMotionPreview), findsNWidgets(62));
++        expect(tester.takeException(), isNull);
++        if (reduce) {
++          await tester.pumpAndSettle();
++          expect(tester.binding.transientCallbackCount, 0);
++        }
++      }
++    },
++  );
++
++  testWidgets('switch applies to other pages independently of proxy cards', (
++    tester,
++  ) async {
++    final notifier = c.read(proxiesStyleSettingProvider.notifier);
++    notifier.update(
++      (s) => s.copyWith(tcDelayStyle: TcMotion.wave, tcSyncDelay: false),
++    );
++    await pump(
++      tester,
++      const Row(
++        children: [
++          TcDelayIndicator(size: 16),
++          TcDelayIndicator(size: 22, otherPage: true),
++        ],
++      ),
++    );
++    Iterable<TcMotion> animations() => tester
++        .widgetList<TcMotionPreview>(find.byType(TcMotionPreview))
++        .map((w) => w.motion);
++    expect(animations(), [TcMotion.wave, TcMotion.standard]);
++    notifier.update((s) => s.copyWith(tcSyncDelay: true));
++    await tester.pump(const Duration(milliseconds: 60));
++    expect(animations(), [TcMotion.wave, TcMotion.wave]);
++    notifier.update((s) => s.copyWith(tcDelayStyle: TcMotion.standard));
++    await tester.pump(const Duration(milliseconds: 60));
++    expect(animations(), [TcMotion.standard, TcMotion.standard]);
++    await tester.pumpWidget(const SizedBox.shrink());
++    await tester.pumpAndSettle();
++    expect(tester.binding.transientCallbackCount, 0);
++  });
++
++  for (final type in ProxyCardType.values) {
++    testWidgets(
++      'actual card shows only live tests, never stale animation ($type)',
++      (tester) async {
++        c
++            .read(proxiesStyleSettingProvider.notifier)
++            .update((s) => s.copyWith(tcDelayStyle: TcMotion.heart));
++        await pump(
++          tester,
++          HostScaffold(
++            body: SizedBox(
++              height: 120,
++              child: ProxyCard(
++                groupName: '核心优选',
++                proxy: const Proxy(name: 'TW-02', type: 'ss'),
++                groupType: GroupType.Selector,
++                type: type,
++                testUrl: _url,
++              ),
++            ),
++          ),
++        );
++        await tester.pumpAndSettle();
++        final queue = c.read(pendingDelayTestsProvider.notifier);
++        final key = delayTestKey(_url, 'TW-02');
++        queue.queue([key]);
++        await tester.pumpAndSettle();
++        expect(find.byType(TcMotionPreview), findsNothing);
++        queue.start(key);
++        await tester.pump();
++        await tester.pump(const Duration(milliseconds: 350));
++        expect(
++          tester.widget<TcMotionPreview>(find.byType(TcMotionPreview)).motion,
++          TcMotion.heart,
++        );
++        c
++            .read(delayDataSourceProvider.notifier)
++            .setDelay(const Delay(url: _url, name: 'TW-02', value: 47));
++        queue.finish(key);
++        await tester.pumpAndSettle();
++        expect(find.text('47 ms'), findsOneWidget);
++        expect(find.byType(TcMotionPreview), findsNothing);
++        queue.start(key);
++        await tester.pump();
++        c
++            .read(delayDataSourceProvider.notifier)
++            .setDelay(const Delay(url: _url, name: 'TW-02', value: -1));
++        queue.clear();
++        await tester.pumpAndSettle();
++        expect(find.text('47 ms'), findsNothing);
++        expect(find.byType(TcMotionPreview), findsNothing);
++        expect(tester.takeException(), isNull);
++      },
++    );
++  }
++}
 diff --git a/test/tc/nodes.json b/test/tc/nodes.json
 new file mode 100644
 index 0000000000000000000000000000000000000000..70932de6e3fe0f9eb40460a8255660ec03c58cf8
@@ -16363,10 +17802,10 @@ index 0000000000000000000000000000000000000000..b467bf528b1df8d833031716d909b4b3
 +}
 diff --git a/test/tc/shortcuts_test.dart b/test/tc/shortcuts_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..ab6a6b9e79e959acd80c013cdf7fe806af30cb4a
+index 0000000000000000000000000000000000000000..0fd8fbe6e6c561ccf53466909594889193a8ca60
 --- /dev/null
 +++ b/test/tc/shortcuts_test.dart
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,68 @@
 +import 'package:fl_clash/enum/enum.dart';
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/state.dart';
@@ -16382,67 +17821,69 @@ index 0000000000000000000000000000000000000000..ab6a6b9e79e959acd80c013cdf7fe806
 +import '../helpers/test_profiles.dart';
 +
 +void main() {
-+  testWidgets('first screen has all four shortcuts and direct retry at 320 dp', (
-+    tester,
-+  ) async {
-+    const size = Size(320, 640);
-+    tester.view.physicalSize = size;
-+    tester.view.devicePixelRatio = 1;
-+    addTearDown(tester.view.resetPhysicalSize);
-+    addTearDown(tester.view.resetDevicePixelRatio);
-+    final c = ProviderContainer(
-+      overrides: [
-+        noMitmCertificate,
-+        profilesProvider.overrideWith(TestProfiles.new),
-+        viewModeProvider.overrideWithValue(ViewMode.mobile),
-+      ],
-+    );
-+    addTearDown(c.dispose);
-+    globalState.container = c;
-+    globalState.packageInfo = PackageInfo(
-+      appName: 'TC',
-+      packageName: 'com.follow.clash.tcnext',
-+      version: '1.2.4',
-+      buildNumber: '2026124104',
-+    );
-+    c.read(viewSizeProvider.notifier).value = size;
-+    final m = c.read(proxiesActionProvider.notifier).tcMetrics;
-+    for (var i = 0; i < 62; i++) {
-+      m.record(
-+        'k$i',
-+        'TW-$i',
-+        'https://example.org',
-+        i < 3 ? -1 : 40,
-+        DateTime(2026, 1, 1),
++  testWidgets(
++    'first screen has all five shortcuts and direct retry at 320 dp',
++    (tester) async {
++      const size = Size(320, 640);
++      tester.view.physicalSize = size;
++      tester.view.devicePixelRatio = 1;
++      addTearDown(tester.view.resetPhysicalSize);
++      addTearDown(tester.view.resetDevicePixelRatio);
++      final c = ProviderContainer(
++        overrides: [
++          noMitmCertificate,
++          profilesProvider.overrideWith(TestProfiles.new),
++          viewModeProvider.overrideWithValue(ViewMode.mobile),
++        ],
 +      );
-+    }
-+    await tester.pumpWidget(
-+      UncontrolledProviderScope(
-+        container: c,
-+        child: const TestApp(locale: Locale('zh'), child: ToolsView()),
-+      ),
-+    );
-+    await tester.pumpAndSettle();
-+    for (final label in ['测速结果', '网络自检', '配置备份', '更新中心']) {
-+      expect(find.text(label).hitTestable(), findsOneWidget, reason: label);
-+    }
-+    await tester.tap(find.text('测速结果'));
-+    await tester.pumpAndSettle();
-+    expect(find.byType(TcResults), findsOneWidget);
-+    expect(find.text('仅重测失败节点 (3)').hitTestable(), findsOneWidget);
-+    expect(find.text('TW-0'), findsOneWidget);
-+    expect(tester.takeException(), isNull);
-+  });
++      addTearDown(c.dispose);
++      globalState.container = c;
++      globalState.packageInfo = PackageInfo(
++        appName: 'TC',
++        packageName: 'com.follow.clash.tcnext',
++        version: '1.2.4',
++        buildNumber: '2026124104',
++      );
++      c.read(viewSizeProvider.notifier).value = size;
++      final m = c.read(proxiesActionProvider.notifier).tcMetrics;
++      for (var i = 0; i < 62; i++) {
++        m.record(
++          'k$i',
++          'TW-$i',
++          'https://example.org',
++          i < 3 ? -1 : 40,
++          DateTime(2026, 1, 1),
++        );
++      }
++      await tester.pumpWidget(
++        UncontrolledProviderScope(
++          container: c,
++          child: const TestApp(locale: Locale('zh'), child: ToolsView()),
++        ),
++      );
++      await tester.pumpAndSettle();
++      for (final label in ['测速结果', '网络自检', '配置备份', '更新中心', '延迟动画']) {
++        expect(find.text(label).hitTestable(), findsOneWidget, reason: label);
++      }
++      await tester.tap(find.text('测速结果'));
++      await tester.pumpAndSettle();
++      expect(find.byType(TcResults), findsOneWidget);
++      expect(find.text('仅重测失败节点 (3)').hitTestable(), findsOneWidget);
++      expect(find.text('TW-0'), findsOneWidget);
++      expect(tester.takeException(), isNull);
++    },
++  );
 +}
 diff --git a/test/tc/snapshot_roundtrip_test.dart b/test/tc/snapshot_roundtrip_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..12a7baf95e760ed11b84037f185955c6febf4fae
+index 0000000000000000000000000000000000000000..0a1c6e5f0b1a60b4b14c1ef4261563ac4a654023
 --- /dev/null
 +++ b/test/tc/snapshot_roundtrip_test.dart
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,79 @@
 +import 'dart:io';
 +
 +import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
 +import 'package:fl_clash/database/database.dart';
 +import 'package:fl_clash/common/tc_snapshots.dart';
 +import 'package:fl_clash/models/models.dart';
@@ -16484,16 +17925,27 @@ index 0000000000000000000000000000000000000000..12a7baf95e760ed11b84037f185955c6
 +      await file.writeAsString('proxies: []');
 +      await script.writeAsString('function main(c) { return c; }');
 +      final a = c.read(backupActionProvider.notifier);
++      final style = c.read(proxiesStyleSettingProvider.notifier);
++      style.update(
++        (s) => s.copyWith(tcDelayStyle: TcMotion.tide, tcSyncDelay: false),
++      );
 +      await a.capture(TcReason.manual);
 +      final initial = (await a.snapshots.entries()).single;
++      style.update(
++        (s) => s.copyWith(tcDelayStyle: TcMotion.heart, tcSyncDelay: true),
++      );
 +      await file.writeAsString('updated');
 +      await script.writeAsString('modified');
 +      await a.rollback(initial);
++      expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.tide);
++      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isFalse);
 +      expect(await file.readAsString(), 'proxies: []');
 +      expect(await script.readAsString(), 'function main(c) { return c; }');
 +      final undo = (await a.snapshots.entries()).first;
 +      expect(undo.reason, TcReason.restore);
 +      await a.rollback(undo);
++      expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.heart);
++      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isTrue);
 +      expect(await file.readAsString(), 'updated');
 +      expect(await script.readAsString(), 'modified');
 +      final before = (await a.snapshots.entries())
@@ -16934,6 +18386,28 @@ index 0000000000000000000000000000000000000000..870720555f14f2077877ca0862c9f711
 +    expect(tester.takeException(), isNull);
 +  });
 +}
+diff --git a/test/tool/app_identity_test.dart b/test/tool/app_identity_test.dart
+index b0bc4948e322781c6dcaa3fbb359b7dbeb27f472..cecba6473c1b435aee416f4cf7aed3ddc7f77bfa 100644
+--- a/test/tool/app_identity_test.dart
++++ b/test/tool/app_identity_test.dart
+@@ -103,14 +103,14 @@ void main() {
+     );
+   });
+ 
+-  test('Android installs and labels the launcher as the app', () {
++  test('Android installs separately and keeps the TC launcher label', () {
+     expect(
+       _read('android/common/src/main/res/values/strings.xml'),
+-      contains('<string name="app_name">$appName</string>'),
++      contains('<string name="app_name">TC</string>'),
+     );
+     expect(
+       _read('android/app/build.gradle.kts'),
+-      contains('applicationId = "$packageName"'),
++      contains('applicationId = "com.follow.clash.tcnext"'),
+     );
+   });
+ }
 diff --git a/test/views/dashboard/proxy_groups_card_test.dart b/test/views/dashboard/proxy_groups_card_test.dart
 index e46698807b08368eb4eb690051dceec135da6f35..e527a2dddf6726d0b9354737fc0b1bf1c666c4a0 100644
 --- a/test/views/dashboard/proxy_groups_card_test.dart
@@ -17009,6 +18483,57 @@ index e35b592059ac1c2eec1dcb81a732715115b5dca6..1dffdf18b9ad8b8b32181c7ff651ca2b
      });
  
      testWidgets('drops the shadow of the held text scale lens onto the card '
+diff --git a/test/widgets/filled_prefix_icons_test.dart b/test/widgets/filled_prefix_icons_test.dart
+index 2a6581d8a7548a19ebc3931dc95d548052d147e0..a05d8c0f9ec03d6e4f325fcfd19ca8e9bad7d1d5 100644
+--- a/test/widgets/filled_prefix_icons_test.dart
++++ b/test/widgets/filled_prefix_icons_test.dart
+@@ -344,7 +344,7 @@ void main() {
+     addTearDown(tester.view.reset);
+     tester.view.devicePixelRatio = 1;
+     for (final (width, inset) in [(390.0, 16), (402.0, 16), (420.0, 20)]) {
+-      final size = Size(width, 1200);
++      final size = Size(width, 1700);
+       tester.view.physicalSize = size;
+       container.read(viewSizeProvider.notifier).value = size;
+       await tester.pumpWidget(
+@@ -354,8 +354,13 @@ void main() {
+         ),
+       );
+       await tester.pumpAndSettle();
+-      final icon = find.byGlyph(AppGlyphs.backupRestore);
+-      final row = find.ancestor(of: icon, matching: find.byType(ListRow));
++      final backups = find.byGlyph(AppGlyphs.backupRestore);
++      expect(backups, findsNWidgets(2));
++      final row = find.ancestor(
++        of: find.text('Backup and restore'),
++        matching: find.byType(ListRow),
++      );
++      final icon = find.descendant(of: row, matching: backups);
+       final box = tester.getRect(icon);
+       const bare = 2.25 * 22 / 24;
+       expect(box.size, const Size.square(22));
+@@ -413,10 +418,10 @@ void main() {
+         .read(appSettingProvider.notifier)
+         .update((s) => s.copyWith(developerMode: true));
+     await show(tester, const ToolsView());
+-    expectVariedGlyphSections([4, 3, 5, 5, 3]);
++    expectVariedGlyphSections([5, 4, 3, 5, 5, 3]);
+     for (final hidden in [AppGlyphs.logs, AppGlyphs.requests]) {
+       expectVariedGlyphSections(
+-        [3, 3, 5, 4, 3],
++        [5, 3, 3, 5, 4, 3],
+         hidden: {hidden, AppGlyphs.keyboard, AppGlyphs.appsList},
+       );
+     }
+@@ -424,7 +429,7 @@ void main() {
+         .read(appSettingProvider.notifier)
+         .update((s) => s.copyWith(developerMode: false));
+     await tester.pumpAndSettle();
+-    expectVariedGlyphSections([4, 3, 5, 5]);
++    expectVariedGlyphSections([5, 4, 3, 5, 5]);
+     expect(glyphToneOf(AppGlyphs.appsList), GlyphTone.connection);
+   });
+ 
 diff --git a/test/widgets/proxies_list_test.dart b/test/widgets/proxies_list_test.dart
 index 1dbf538623f868e0df3990e25526eec46415774f..77b969d9274b3d675dc0d3c9f3781fc60822b7f0 100644
 --- a/test/widgets/proxies_list_test.dart

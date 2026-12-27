@@ -40,8 +40,14 @@ class Gates(TestCase):
         tools = 'lib/views/tools.dart'
         texts[tools] += '\nif (navigation.isNotEmpty)'
         for locale in TC_LOCALES:
-            texts[f'arb/intl_{locale}.arb'] = json.dumps({key: key for key in TC_LABELS})
+            texts[f'arb/intl_{locale}.arb'] = json.dumps({
+                key: '|'.join(map(str, range(31))) if key == 'tcMotionNames' else key
+                for key in TC_LABELS
+            })
         require_tc_features(texts.__getitem__)
+        with self.assertRaises(ValueError):
+            require_tc_features(lambda path: texts[path].replace('29|30', '29|29')
+                                if path == 'arb/intl_zh.arb' else texts[path])
         for rel, hooks in TC_HOOKS.items():
             for hook in hooks:
                 with self.subTest(rel=rel, removed=hook), self.assertRaises(ValueError):
