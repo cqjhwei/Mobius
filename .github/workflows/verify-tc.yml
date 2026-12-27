@@ -1,11 +1,103 @@
-name: TC baseline verification
-on: workflow_dispatch
+name: TC release verification
+on:
+  workflow_dispatch:
+    inputs:
+      published:
+        description: Verify public downloads only. Uncheck to test the fixed TC 1.2.2 baseline and signing environment.
+        type: boolean
+        default: true
 permissions:
   contents: read
 
 jobs:
+  verify:
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && inputs.published
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: automation
+      - name: Verify the public update and both Android signing certificates
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          if ! test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner"; then
+            sdkmanager 'build-tools;36.0.0'
+          fi
+          PYTHONPATH=automation python3 -B - <<'PY'
+          import json, re, subprocess, tempfile, zipfile
+          from pathlib import Path
+          from release import APP, BASE, CERT, REPO, require, run, serial, sha, verify, verify_source
+          from sync import stable
+
+          def fetch(route, name, cap):
+              out = work / name
+              subprocess.run(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+                              '--max-time', '150', '--retry', '2', '--max-filesize', str(cap),
+                              '-o', str(out), f'https://github.com/{REPO}/releases/{route}/{name}'], check=True)
+              return out
+
+          with tempfile.TemporaryDirectory() as temp:
+              work = Path(temp)
+              manifest = fetch('latest/download', 'TC-Android.json', 16384)
+              received = manifest.read_bytes()
+              data = json.loads(received)
+              version = data['version']
+              code = serial(version)
+              stable(data['upstream'])
+              require(code >= serial('1.2.3') and data['versionCode'] == code, 'Unexpected release')
+              require((data['package'], data['certificateSha256'], data['abi']) ==
+                      (APP, CERT, 'arm64-v8a'), 'Unexpected app identity')
+              require(re.fullmatch('[a-f0-9]{40}', data['upstreamCommit']), 'Invalid source commit')
+              current = f'download/tc-v{version}'
+              name = f'TC-{version}-arm64.apk'
+              require(name == data['apk'], 'Unexpected APK filename')
+              apk = fetch(current, name, 256 * 1024 * 1024)
+              source = fetch(current, f'TC-{version}-Source.zip', 256 * 1024 * 1024)
+              sums = fetch(current, 'SHA256SUMS.txt', 4096).read_text().splitlines()
+              calculated = [f'{sha(f)}  {f.name}' for f in (apk, source, manifest)]
+              require(sorted(calculated) == sorted(sums) and sha(apk) == data['sha256'], 'Download mismatch')
+              print(*calculated, sep='\n')
+              previous = f'1.2.{code - BASE - 1}'
+              before = fetch(f'download/tc-v{previous}', f'TC-{previous}-arm64.apk', 256 * 1024 * 1024)
+              if previous == '1.2.2':
+                  require(sha(before) == '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786',
+                          'Previous APK differs from the original baseline')
+              verify(before, previous, code - 2)
+              verify(apk, version, code - 1)
+              print('Same package and original v2/v3 signing certificate:', CERT)
+              def permissions(path):
+                  return set(re.findall(r"uses-permission[^:]*: name='([^']+)'",
+                                        run('aapt2', 'dump', 'permissions', path)))
+              old, new = permissions(before), permissions(apk)
+              require(old and new, 'Empty permission report')
+              print('Permissions:', len(old), 'to', len(new), 'added:', sorted(new-old), 'removed:', sorted(old-new))
+              require(old == new, 'Android permissions changed, please review')
+              def artwork(path):
+                  with zipfile.ZipFile(path) as z:
+                      return {n: z.read(n) for n in z.namelist()
+                              if 'ic_launcher' in n or 'ic_splash' in n or n.endswith('images/icon.png')}
+              prior_icons, icons = artwork(before), artwork(apk)
+              require(len(icons) >= 33 and icons == prior_icons, 'Launcher, splash or in-app artwork changed')
+              print('Identical launcher, splash and in-app icons:', len(icons))
+              verify_source(source, version, data['upstream'], data['upstreamCommit'])
+              root = f'TC-{version}/'
+              with zipfile.ZipFile(source) as z:
+                  require(z.testzip() is None, 'Source CRC error')
+                  for lang in ('en', 'es', 'fr', 'ja', 'ko', 'ru', 'zh'):
+                      labels = json.loads(z.read(root + 'app/arb/intl_' + lang + '.arb'))
+                      require(len(labels['tcSeries'].split('|')) == 9 and len(labels['tcTones'].split('|')) == 92
+                              and labels['tcCheckFl'] != labels['tcCheckTc'], 'Wrong localized theme or update labels')
+                  print('Confirmed both update entries and 92 themes across all 7 locales')
+              require(fetch('latest/download', 'TC-Android.json', 16384).read_bytes() == received,
+                      'Latest changed during verification')
+              print(f"Verified public TC {version} for Android ARM64, built from FlClash {data['upstream']}")
+          PY
+
   overlay:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main'
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && !inputs.published
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -32,13 +124,15 @@ jobs:
         run: python3 -B automation/sync.py apply
 
   signer:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main'
+    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && !inputs.published
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     environment: tc-signing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          # Use the corresponding verification tools for the fixed 1.2.2 baseline.
+          ref: 0f40a93e80f45ed814f64e52e9ee172e7c1d2da3
           persist-credentials: false
           sparse-checkout: automation
       - name: Check pinned TC 1.2.2 release and its original signature
@@ -48,7 +142,7 @@ jobs:
           curl -fsSL --retry 3 -o baseline.apk "$base/TC-1.2.2-arm64.apk"
           echo '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786  baseline.apk' | sha256sum -c -
           tools="$ANDROID_HOME/build-tools/36.0.0"
-          if [ ! -x "$tools/apksigner" ]; then sdkmanager 'build-tools;36.0.0'; fi
+          if [ ! -x "$tools/apksigner" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'; fi
           export PATH="$tools:$PATH"
           echo "$tools" >> "$GITHUB_PATH"
           PYTHONPATH=automation python3 -B -c 'from release import verify,Path; verify(Path("baseline.apk"),"1.2.2",2026124101)'
