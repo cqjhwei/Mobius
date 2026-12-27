@@ -11406,11 +11406,22 @@ index f00af2088b59a78ae0ee97910c54bf0dae324f57..b9785f2db7d398dcf36bb416269878db
  @visibleForTesting
  Future<bool> Function(Uri uri) launchReleasePage = launchUrl;
 diff --git a/lib/common/compute.dart b/lib/common/compute.dart
-index 86cd31542d35451f314529c49d660f1f010ef6d7..b8a8eb2792ff8944cf57887d1cb630670eb530c1 100644
+index 86cd31542d35451f314529c49d660f1f010ef6d7..072402a8fcee666e9e1f021c3508ae4863e48493 100644
 --- a/lib/common/compute.dart
 +++ b/lib/common/compute.dart
-@@ -127,20 +127,17 @@ SelectedProxyState getRealSelectedProxyState(
+@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart'
+ 
+ import 'proxy_index.dart';
+ import 'string.dart';
++import 'tc_probes.dart';
+ 
+ List<Group> computeSort({
+   required List<Group> groups,
+@@ -125,22 +126,28 @@ SelectedProxyState getRealSelectedProxyState(
+   SelectedProxyState state, {
+   required List<Group> groups,
    required Map<String, String> selectedMap,
++  bool forDelay = false,
  }) {
    if (state.proxyName.isEmpty) return state;
 -  final group = groups.getGroup(state.proxyName);
@@ -11425,9 +11436,17 @@ index 86cd31542d35451f314529c49d660f1f010ef6d7..b8a8eb2792ff8944cf57887d1cb63067
 +  for (var depth = 0; depth <= groups.length; depth++) {
 +    final group = groups.getGroup(current.proxyName);
 +    if (group == null) return current;
-+    final pick = group.getCurrentSelectedName(
++    var pick = group.getCurrentSelectedName(
 +      selectedMap[current.proxyName] ?? '',
 +    );
++    // A lazy group may have no live pick. Use a real member for delay only.
++    if (forDelay &&
++        group.all.isNotEmpty &&
++        (pick.isEmpty || !isGroupMember(group, pick))) {
++      pick =
++          group.all.where((p) => tcProbeNode(p, groups)).firstOrNull?.name ??
++          '';
++    }
 +    if (pick.isEmpty) return current;
 +    current = current.copyWith(proxyName: pick, testUrl: group.testUrl);
    }
@@ -11440,6 +11459,33 @@ index 86cd31542d35451f314529c49d660f1f010ef6d7..b8a8eb2792ff8944cf57887d1cb63067
  }
  
  SelectedProxyState computeRealSelectedProxyState(
+@@ -159,6 +166,17 @@ String delayTestKey(String testUrl, String proxyName) {
+   return '$testUrl\u0000$proxyName';
+ }
+ 
++SelectedProxyState computeDelayTarget(
++  String proxyName, {
++  required List<Group> groups,
++  required Map<String, String> selectedMap,
++}) => getRealSelectedProxyState(
++  SelectedProxyState(proxyName: proxyName),
++  groups: groups,
++  selectedMap: selectedMap,
++  forDelay: true,
++);
++
+ DelayState computeProxyDelayState({
+   required String proxyName,
+   required String testUrl,
+@@ -166,7 +184,7 @@ DelayState computeProxyDelayState({
+   required Map<String, String> selectedMap,
+   required DelayMap delayMap,
+ }) {
+-  final state = computeRealSelectedProxyState(
++  final state = computeDelayTarget(
+     proxyName,
+     groups: groups,
+     selectedMap: selectedMap,
 diff --git a/lib/common/constant.dart b/lib/common/constant.dart
 index 3b2ec8abac36b433b1f52ff8a874a7e2846e9025..13a4059959c452ce06a30dee86cc0626f5d427c8 100644
 --- a/lib/common/constant.dart
@@ -11540,10 +11586,10 @@ index d36d3c401dab665bba8b7c1474ce25a93a20490a..1c113dae54e3d1f2d2e3b23066891dd3
      UpdateChannel channel, {
 diff --git a/lib/common/tc_probes.dart b/lib/common/tc_probes.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..c97e94f5551f1212ea5db2f0001f273b8e18c624
+index 0000000000000000000000000000000000000000..234ac4554ed4675347f2d3f2ae8fe0415b5c8169
 --- /dev/null
 +++ b/lib/common/tc_probes.dart
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,62 @@
 +import 'package:fl_clash/models/models.dart';
 +
 +const _skip = {
@@ -11574,6 +11620,12 @@ index 0000000000000000000000000000000000000000..c97e94f5551f1212ea5db2f0001f273b
 +bool tcTestableName(String name) =>
 +    name.isNotEmpty && !_skip.contains(name.toUpperCase());
 +
++bool tcProbeNode(Proxy proxy, List<Group> groups) =>
++    tcTestableName(proxy.name) &&
++    !_skip.contains(proxy.type.toUpperCase()) &&
++    !_groupTypes.contains(proxy.type.toLowerCase()) &&
++    groups.getGroup(proxy.name) == null;
++
 +typedef TcProbeBatch = ({List<Proxy> proxies, String? testUrl});
 +
 +List<TcProbeBatch> tcProbeBatches(
@@ -11585,11 +11637,7 @@ index 0000000000000000000000000000000000000000..c97e94f5551f1212ea5db2f0001f273b
 +  for (final group in groups) {
 +    final nodes = [
 +      for (final p in group.all)
-+        if (groups.getGroup(p.name) == null &&
-+            tcTestableName(p.name) &&
-+            !_skip.contains(p.type.toUpperCase()) &&
-+            !_groupTypes.contains(p.type.toLowerCase()))
-+          p,
++        if (tcProbeNode(p, groups)) p,
 +    ];
 +    if (nodes.isNotEmpty) result.add((proxies: nodes, testUrl: group.testUrl));
 +  }
@@ -11597,10 +11645,7 @@ index 0000000000000000000000000000000000000000..c97e94f5551f1212ea5db2f0001f273b
 +    result.add((
 +      proxies: [
 +        for (final p in ungrouped)
-+          if (tcTestableName(p.name) &&
-+              !_skip.contains(p.type.toUpperCase()) &&
-+              groups.getGroup(p.name) == null)
-+            p,
++          if (tcProbeNode(p, groups)) p,
 +      ],
 +      testUrl: null,
 +    ));
@@ -11941,7 +11986,7 @@ index 1123c271e8f14f5a266822f6195742fbdd4053f3..34b8437b1526f16ec49ec42654c0e5f6
  import 'package:fl_clash/common/mitm_module_file.dart';
  import 'package:fl_clash/common/release_asset.dart';
 diff --git a/lib/providers/actions/proxies.dart b/lib/providers/actions/proxies.dart
-index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151b7841356 100644
+index aa8f3c985858383a46d59ddb5fa21be07eab97d2..d970614938e05f85f50a55f2e70847a16461259d 100644
 --- a/lib/providers/actions/proxies.dart
 +++ b/lib/providers/actions/proxies.dart
 @@ -12,8 +12,6 @@ class _DelayTestTarget {
@@ -11981,7 +12026,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
      return _runDelayTests([
        (proxies: [proxy], testUrl: testUrl),
      ], queued: false);
-@@ -384,41 +385,46 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -384,41 +385,65 @@ class ProxiesAction extends _$ProxiesAction {
      ref.read(sortNumProvider.notifier).add();
    }
  
@@ -11992,10 +12037,12 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
 -    ref.read(sortNumProvider.notifier).add();
 +  Future<void>? _manualBatch;
 +
-+  Future<void> delayTestGroups(List<Group> groups) {
++  Future<void> delayTestGroups(List<Group> groups) => _manualTest(groups);
++
++  Future<void> _manualTest(List<Group> groups, {Group? page}) {
 +    final live = ref.read(groupsProvider);
 +    if (_manualBatch case final pending?) return pending;
-+    final run = _testAll(live.isEmpty ? groups : live);
++    final run = _testAll(live.isEmpty ? groups : live, page);
 +    _manualBatch = run;
 +    return run.whenComplete(() {
 +      if (identical(_manualBatch, run)) _manualBatch = null;
@@ -12008,11 +12055,30 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
 -  }) async {
 -    final group = ref.read(groupsProvider).getGroup(groupName);
 -    if (group == null) {
-+  Future<void> _testAll(List<Group> groups) async {
+-      return;
++  Future<void> _testAll(List<Group> groups, Group? page) async {
 +    final batches = tcProbeBatches(
 +      groups,
 +      ungrouped: ref.read(proxyWorkerProvider).ungrouped,
 +    );
++    // Queue displayed child cards first. The same URL and node are probed once.
++    for (final group in groups) {
++      final first = group.name == page?.name;
++      if (!first && (group.testUrl ?? '').isEmpty) continue;
++      final cards = [
++        for (final p in group.all)
++          if (groups.getGroup(p.name) != null) p,
++      ];
++      if (cards.isEmpty) continue;
++      final batch = (proxies: cards, testUrl: group.testUrl);
++      if (first) {
++        batches.insert(0, batch);
++      } else {
++        batches.add(batch);
++      }
+     }
+-    final testing = ref.read(delayTestingGroupsProvider.notifier);
+-    if (!testing.start(groupName)) {
 +    if (batches.isEmpty) {
 +      if (groups.isNotEmpty) {
 +        dialogs.showBanner(currentAppLocalizations.tcNoProbe);
@@ -12025,11 +12091,9 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
 +
 +  Future<void> delayTestPageGroup(String groupName) async {
 +    final groups = ref.read(groupsProvider);
-+    if (groups.getGroup(groupName) == null) return;
-     final testing = ref.read(delayTestingGroupsProvider.notifier);
--    if (!testing.start(groupName)) {
--      return;
--    }
++    final page = groups.getGroup(groupName);
++    if (page == null) return;
++    final testing = ref.read(delayTestingGroupsProvider.notifier);
 +    if (!testing.start(groupName)) return;
      try {
 -      final query = SearchQuery(
@@ -12039,7 +12103,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
 -        group.all.whereMatches(query, (proxy) => proxy.searchFields).toList(),
 -        group.testUrl,
 -      );
-+      await delayTestGroups(groups);
++      await _manualTest(groups, page: page);
      } finally {
 -      testing.stop(groupName);
 +      if (ref.mounted) testing.stop(groupName);
@@ -12053,7 +12117,13 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
      final groups = ref.read(groupsProvider);
      final selectedMap = ref.read(
        currentProfileProvider.select((state) => state?.selectedMap ?? {}),
-@@ -433,7 +439,8 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -428,12 +453,13 @@ class ProxiesAction extends _$ProxiesAction {
+     for (final batch in batches) {
+       final fallbackTestUrl = ref.read(realTestUrlProvider(batch.testUrl));
+       for (final proxy in batch.proxies) {
+-        final state = computeRealSelectedProxyState(
++        final state = computeDelayTarget(
+           proxy.name,
            groups: groups,
            selectedMap: selectedMap,
          );
@@ -12063,7 +12133,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..3c0f6402540bd01cc5b465e42e905151
            continue;
          }
          final currentTestUrl = state.testUrl.takeFirstValid([fallbackTestUrl]);
-@@ -454,7 +461,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -454,7 +480,7 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    Future<void> _runDelayTests(
@@ -13399,10 +13469,10 @@ index 0000000000000000000000000000000000000000..70932de6e3fe0f9eb40460a8255660ec
 +}
 diff --git a/test/tc/probe_scope_test.dart b/test/tc/probe_scope_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..6fe277a05aa085c4e3a3e7cc43ec5e98eab14bc1
+index 0000000000000000000000000000000000000000..f8b2b1a479d0e052d8789f7e453bffc60493e1c3
 --- /dev/null
 +++ b/test/tc/probe_scope_test.dart
-@@ -0,0 +1,409 @@
+@@ -0,0 +1,557 @@
 +import 'dart:convert';
 +import 'dart:io';
 +
@@ -13434,10 +13504,10 @@ index 0000000000000000000000000000000000000000..6fe277a05aa085c4e3a3e7cc43ec5e98
 +  TestWidgetsFlutterBinding.ensureInitialized();
 +  late CoreMocks mocks;
 +  setUp(() => mocks = coreMocks());
-+  ProviderContainer buildContainer({String? selected}) {
++  ProviderContainer buildContainer({String? selected, String page = 'E-IX'}) {
 +    final profile = Profile.normal().copyWith(
-+      selectedMap: {'E-IX': ?selected},
-+      unfoldSet: {'E-IX'},
++      selectedMap: {page: ?selected},
++      unfoldSet: {page},
 +    );
 +    final c = ProviderContainer(
 +      overrides: [
@@ -13809,6 +13879,154 @@ index 0000000000000000000000000000000000000000..6fe277a05aa085c4e3a3e7cc43ec5e98
 +      await tester.pumpAndSettle();
 +      expect(calls, hasLength(12));
 +      expect(c.read(pendingDelayTestsProvider), isEmpty);
++    },
++  );
++  testWidgets(
++    'one tap refreshes all nine regional cards and roaming with Taiwan active',
++    (tester) async {
++      tester.view.physicalSize = const Size(390, 946);
++      tester.view.devicePixelRatio = 1;
++      addTearDown(tester.view.resetPhysicalSize);
++      addTearDown(tester.view.resetDevicePixelRatio);
++      final data =
++          jsonDecode(File('test/tc/nodes.json').readAsStringSync())
++              as Map<String, dynamic>;
++      final regions = <Group>[];
++      final results = <String, int>{};
++      for (final entry in data.entries) {
++        final i = regions.length;
++        final nodes = [
++          for (final name in List<String>.from(entry.value as List))
++            Proxy(name: name, type: 'AnyTLS'),
++        ];
++        final pick = i == 1 || i == 9 ? nodes.last.name : nodes.first.name;
++        results[pick] = switch (i) {
++          5 => -1,
++          6 => -2,
++          _ => 61 + i,
++        };
++        regions.add(
++          Group(
++            name: i == 9 ? '🌍 环球漫游' : '${entry.key}优选',
++            type: i == 9 ? GroupType.Selector : GroupType.URLTest,
++            testUrl: i == 9 ? null : '$_altUrl/$i',
++            now: i == 1 || i == 9 ? pick : '',
++            all: nodes,
++          ),
++        );
++      }
++      final root = _group('核心优选', [
++        for (final g in regions) Proxy(name: g.name, type: 'Selector'),
++      ]).copyWith(now: '台湾优选');
++      final c = buildContainer(page: root.name, selected: '台湾优选');
++      globalState.container = c;
++      final calls = recordTests(results);
++      c.read(groupsProvider.notifier).value = [root, ...regions];
++      await tester.pumpWidget(
++        UncontrolledProviderScope(
++          container: c,
++          child: TestApp(
++            homeBuilder: (child) => HostScaffold(body: child),
++            child: const ProxiesListView(),
++          ),
++        ),
++      );
++      await tester.pumpAndSettle();
++      final bolt = find.byTooltip('Test all nodes').first;
++      for (var round = 0; round < 2; round++) {
++        if (round == 1) {
++          results.updateAll((key, value) => value > 0 ? value + 40 : value);
++          c.read(groupsProvider.notifier).value = [
++            root,
++            for (final (i, group) in regions.indexed)
++              group.copyWith(now: results.keys.elementAt(i)),
++          ];
++          await tester.pumpAndSettle();
++        }
++        calls.clear();
++        await tester.tap(bolt);
++        await tester.pumpAndSettle();
++        expect(calls, hasLength(62));
++        expect(calls.map((p) => p.name).toSet(), hasLength(62));
++        for (final value in results.values) {
++          final label = switch (value) {
++            -1 => 'Timeout',
++            -2 => 'Failed',
++            _ => '$value ms',
++          };
++          expect(find.text(label), findsOneWidget, reason: label);
++        }
++        expect(
++          calls.take(10).map((p) => p.name),
++          unorderedEquals(results.keys),
++        );
++        expect(c.read(selectedProxyNameProvider(root.name)), '台湾优选');
++        expect(c.read(pendingDelayTestsProvider), isEmpty);
++        expect(c.read(delayTestingGroupsProvider), isEmpty);
++      }
++      verifyNever(() => mocks.api.selectProxy(any(), any()));
++    },
++  );
++
++  test(
++    'a parent URL and sleeping child share the correct pending and result keys',
++    () async {
++      final c = buildContainer();
++      final calls = recordTests({'HK-1': 66, 'TW-0': 75});
++      final root = _group('核心优选', const [
++        Proxy(name: '香港优选', type: 'URLTest'),
++        Proxy(name: '台湾优选', type: 'URLTest'),
++      ]).copyWith(testUrl: _altUrl, now: '香港优选');
++      final hk = Group(
++        type: GroupType.URLTest,
++        name: '香港优选',
++        now: 'HK-1',
++        all: _nodes('HK', 2),
++      );
++      final tw = Group(
++        type: GroupType.URLTest,
++        name: '台湾优选',
++        now: '',
++        testUrl: '$_altUrl/tw',
++        all: [
++          const Proxy(name: 'DIRECT', type: 'Direct'),
++          ..._nodes('TW', 2),
++        ],
++      );
++      c.read(groupsProvider.notifier).value = [root, hk, tw];
++      final action = actionOf(c);
++      final run = action.delayTestPageGroup(root.name);
++      for (final g in [hk, tw]) {
++        expect(
++          c.read(
++            delayTestPhaseProvider(proxyName: g.name, testUrl: root.testUrl),
++          ),
++          isNotNull,
++          reason: g.name,
++        );
++      }
++      await run;
++      for (final g in [hk, tw]) {
++        expect(
++          c.read(delayProvider(proxyName: g.name, testUrl: root.testUrl)),
++          g == hk ? 66 : 75,
++        );
++      }
++      expect(
++        calls.map((p) => (p.name, p.url)),
++        unorderedEquals([
++          ('HK-1', _altUrl),
++          ('HK-1', _testUrl),
++          ('HK-0', _testUrl),
++          ('TW-0', '$_altUrl/tw'),
++          ('TW-1', '$_altUrl/tw'),
++        ]),
++      );
++      calls.clear();
++      await action.proxyDelayTest(root.all.last, root.testUrl, root.name);
++      expect(calls.single.name, 'TW-0');
++      expect(c.read(selectedProxyNameProvider(root.name)), hk.name);
++      verifyNever(() => mocks.api.selectProxy(any(), any()));
 +    },
 +  );
 +}
@@ -14618,3 +14836,34 @@ index 22253558b3aa10432dae341e7e6cdfe8de4ae906..3d4625629fdebf6fdd6e6b4706d9c276
      if (state == AppLifecycleState.resumed) {
        unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
        // A certificate removed meanwhile stops decryption before the next start.
+diff --git a/lib/providers/state/proxies.dart b/lib/providers/state/proxies.dart
+index 0db8bcc81e4e672244da410fa0cc0b236c40a197..a3ab2e45091f2f9cf525ff42b8ee7c90234d53cc 100644
+--- a/lib/providers/state/proxies.dart
++++ b/lib/providers/state/proxies.dart
+@@ -199,10 +199,16 @@ String realTestUrl(Ref ref, [String? testUrl]) {
+   return testUrl.takeFirstValid([currentTestUrl]);
+ }
+ 
++SelectedProxyState _delayTarget(Ref ref, String name) => computeDelayTarget(
++  name,
++  groups: ref.watch(groupsProvider),
++  selectedMap: ref.watch(selectedMapProvider),
++);
++
+ @riverpod
+ int? delay(Ref ref, {required String proxyName, String? testUrl}) {
+   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
+-  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
++  final proxyState = _delayTarget(ref, proxyName);
+   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
+   final effectiveProxyName = proxyState.proxyName;
+   return ref.watch(
+@@ -219,7 +225,7 @@ DelayTestPhase? delayTestPhase(
+   String? testUrl,
+ }) {
+   final currentTestUrl = ref.watch(realTestUrlProvider(testUrl));
+-  final proxyState = ref.watch(realSelectedProxyStateProvider(proxyName));
++  final proxyState = _delayTarget(ref, proxyName);
+   final effectiveTestUrl = proxyState.testUrl.takeFirstValid([currentTestUrl]);
+   final key = delayTestKey(effectiveTestUrl, proxyState.proxyName);
+   return ref.watch(pendingDelayTestsProvider.select((state) => state[key]));
