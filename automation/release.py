@@ -75,8 +75,12 @@ def verify(path, version, prior_code, signed=True):
 # TC-owned files are locked byte for byte. Shared upstream files must keep
 # these connections even after a successful three-way merge.
 TC_HOOKS = {
+    'lib/common/preferences.dart': ['shared state: invalid JSON: ${e.runtimeType}', 'getConfigMap error ${e.runtimeType}', 'getClashConfigMap error ${e.runtimeType}'],
+    'lib/providers/actions/clash_providers.dart': ['prepare rule set failed: ${_tcRuleFailure(e)}', 'reload rule set failed: ${_tcRuleFailure(error)}'],
+    'lib/providers/actions/setup_apply.dart': ['setup ===> profile #${profile?.id}'],
+    'lib/providers/actions/resources.dart': ['auto update failed: ${e.runtimeType}'],
     'lib/application.dart': ['tcIncomingLabel(url)'],
-    'lib/common/print.dart': ['tcRedact(error.toString())', "tcRedact('[APP] $text')"],
+    'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'tcRedact(error.toString())', "tcRedact('[APP] $text')"],
     'lib/core/error_message.dart': ['tcRedact(_message('],
     'lib/plugins/app.dart': ["'tcArchive'", "'tcCopySubscription'"],
     'lib/providers/action.dart': ["part 'actions/tc_subscription.dart';"],
@@ -110,6 +114,7 @@ TC_HOOKS = {
     'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check(', '.tcArchive(file.path)', 'update.matchesArchive('],
     'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
     'lib/providers/actions/proxies.dart': [
+        'Delay test failed: ${error.runtimeType}', 'changeProxy failed: ${error.runtimeType}',
         'tcMetrics.record(', 'tcMetrics.finish()', 'tcProbeBatches(', '_manualTest(groups, page: page)',
          'Future<bool> tcTestSaved()', 'tcRecent.value = tcRecordPick(', 'tcSavedBatches(', 'result.value == -1', '.tcRetryOnce)',
         'unawaited(tcRetryFailed())', 'await _runDelayTests(batches, full: true)'],

@@ -63,7 +63,8 @@
   "lib/common/tc_privacy.dart": "b58df61b4aad091ac75e80ee38be9c522b496e2f35be66ad94dea918f5f15351",
   "lib/providers/actions/tc_subscription.dart": "e2eb23d550ce221fe681b127de7449cc798754ed610c59c90ae02b542f60d2ea",
   "lib/widgets/tc_throughput.dart": "5cf8a8c8f3184d4a48fb8319d0c5d08b373a0954038432460f8caa89b865cdd4",
+  "test/tc/about_updates_test.dart": "dd2af673bdd2c46627b96336ca8e1400ae754b67ed9a5d60d4981f5a754e9434",
   "test/tc/light_download_test.dart": "68786f6c76a70adfe4fa91d44e78f29f0bfde7e6a7af6a5e39674b6fbb6a53bd",
-  "test/tc/privacy_and_import_test.dart": "714a9b82e5be7872db23945c7144b090b6099d3113c661c1dcc7d1538b35dabb",
+  "test/tc/privacy_and_import_test.dart": "b95b7db36beab0d53a6bc913bf297047de013486205f6b176430b568577a1c2f",
   "test/tc/refresh_flow_test.dart": "b1d1606d48ee8175785c6630a88f1e0a98ab36656896c6843d1e70a206f750a0"
 }

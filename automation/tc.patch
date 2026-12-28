@@ -12468,27 +12468,90 @@ index 3b2ec8abac36b433b1f52ff8a874a7e2846e9025..13a4059959c452ce06a30dee86cc0626
  const maxConcurrentImports = 4;
  const maxConcurrentIconLoads = 8;
  
+diff --git a/lib/common/preferences.dart b/lib/common/preferences.dart
+index 46a9d7e4758f726e3f17336d00f0c7a357778fe6..5ef6e6593f7316e84b4577f8da4d0fafc7a93342 100644
+--- a/lib/common/preferences.dart
++++ b/lib/common/preferences.dart
+@@ -73,7 +73,7 @@ class Preferences {
+       }
+     } on FormatException catch (e) {
+       commonPrint.log(
+-        'shared state: invalid JSON: $e',
++        'shared state: invalid JSON: ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+     }
+@@ -102,7 +102,7 @@ class Preferences {
+       return configMap;
+     } catch (e) {
+       commonPrint.log(
+-        'getConfigMap error ${e.toString()}',
++        'getConfigMap error ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+       return null;
+@@ -117,7 +117,7 @@ class Preferences {
+       return json.decode(clashConfigString);
+     } catch (e) {
+       commonPrint.log(
+-        'getClashConfigMap error ${e.toString()}',
++        'getClashConfigMap error ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+       return null;
+@@ -131,7 +131,7 @@ class Preferences {
+       return;
+     } catch (e) {
+       commonPrint.log(
+-        'clearClashConfig error ${e.toString()}',
++        'clearClashConfig error ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+       return;
+@@ -153,7 +153,7 @@ class Preferences {
+       return SystemDnsRecord.fromJson(json.decode(raw));
+     } catch (e) {
+       commonPrint.log(
+-        'getSystemDnsRecord error ${e.toString()}',
++        'getSystemDnsRecord error ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+       return null;
+@@ -175,7 +175,7 @@ class Preferences {
+       return BootRecord.fromJson(json.decode(raw));
+     } catch (e) {
+       commonPrint.log(
+-        'getBootRecord error ${e.toString()}',
++        'getBootRecord error ${e.runtimeType}',
+         logLevel: LogLevel.warning,
+       );
+       return null;
 diff --git a/lib/common/print.dart b/lib/common/print.dart
-index 2511fd12076b2f783d1ef59a0e984c178379211c..89f5d860ccedf507f7df1f2f573c6ec1d29374f8 100644
+index 2511fd12076b2f783d1ef59a0e984c178379211c..f6e7dc28df14ff04b0d6f8f0e77d9117acd293ec 100644
 --- a/lib/common/print.dart
 +++ b/lib/common/print.dart
-@@ -1,5 +1,6 @@
+@@ -1,5 +1,8 @@
++import 'dart:io' show FileSystemException;
++
  import 'package:dio/dio.dart';
  import 'package:fl_clash/enum/enum.dart';
 +import 'package:fl_clash/common/tc_privacy.dart';
  import 'package:fl_clash/models/models.dart';
  import 'package:flutter/widgets.dart';
  
-@@ -12,7 +13,7 @@ String compactError(Object error) {
+@@ -12,7 +15,10 @@ String compactError(Object error) {
          ? 'DioException(${error.type.name}, HTTP $statusCode)'
          : 'DioException(${error.type.name})';
    }
 -  return error.toString();
++  if (error is FormatException || error is FileSystemException) {
++    return error.runtimeType.toString();
++  }
 +  return tcRedact(error.toString());
  }
  
  class CommonPrint {
-@@ -26,7 +27,7 @@ class CommonPrint {
+@@ -26,7 +32,7 @@ class CommonPrint {
    }
  
    void log(String? text, {LogLevel logLevel = LogLevel.info}) {
@@ -14195,8 +14258,95 @@ index 56687589501b4c0a0a9a77fc348f2fcf1d392301..517112818dbfdfabd2721983aa41d224
        await applyRestore(data, option, stagingDirPath: stagingDirPath);
        return true;
      });
+diff --git a/lib/providers/actions/clash_providers.dart b/lib/providers/actions/clash_providers.dart
+index ac4e345d8194a52109ce520753af3b0e665b853a..850a7a57b85cf9d379181eac064e83ad42518e31 100644
+--- a/lib/providers/actions/clash_providers.dart
++++ b/lib/providers/actions/clash_providers.dart
+@@ -115,6 +115,21 @@ class ClashProvidersAction extends _$ClashProvidersAction {
+     return saved;
+   }
+ 
++  String _tcRuleFailure(Object error) => switch (error) {
++    CoreMethodException(:final code)
++        when const {
++          'not_found',
++          'rule_set_invalid',
++          'rule_set_empty',
++          'core_unavailable',
++          'transport_disconnected',
++          'transport_error',
++          'session_superseded',
++        }.contains(code) =>
++      code,
++    _ => error.runtimeType.toString(),
++  };
++
+   /// Backups leave remote sets out.
+   Future<ClashProvider> prepare(ClashProvider provider) async {
+     if (await File(await provider.path).exists()) {
+@@ -128,7 +143,7 @@ class ClashProvidersAction extends _$ClashProvidersAction {
+       return await syncRemote(provider) ?? provider;
+     } catch (e) {
+       commonPrint.log(
+-        'prepare rule set ${provider.label}: $e',
++        'prepare rule set failed: ${_tcRuleFailure(e)}',
+         logLevel: LogLevel.warning,
+       );
+       return provider;
+@@ -141,7 +156,7 @@ class ClashProvidersAction extends _$ClashProvidersAction {
+       await File(await provider.legacyCompiledPath).safeDelete();
+     } on FileSystemException catch (e) {
+       commonPrint.log(
+-        'drop old mrs of ${provider.label}: $e',
++        'drop old mrs failed: ${_tcRuleFailure(e)}',
+         logLevel: LogLevel.warning,
+       );
+     }
+@@ -246,7 +261,7 @@ class ClashProvidersAction extends _$ClashProvidersAction {
+       return;
+     } catch (error) {
+       commonPrint.log(
+-        'reload ${provider.label} failed: $error',
++        'reload rule set failed: ${_tcRuleFailure(error)}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
+diff --git a/lib/providers/actions/core.dart b/lib/providers/actions/core.dart
+index 5b77fb746d3acadf675a650b50d63207bd1bf8af..245fe3e9a22ed6af054b99f8e6687429615b7c7f 100644
+--- a/lib/providers/actions/core.dart
++++ b/lib/providers/actions/core.dart
+@@ -28,7 +28,7 @@ class CoreAction extends _$CoreAction {
+       ref.read(coreCapabilitiesStateProvider.notifier).value = capabilities;
+     } catch (error) {
+       commonPrint.log(
+-        'core capabilities unavailable: ${compactError(error)}',
++        'core capabilities unavailable: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
+@@ -50,7 +50,10 @@ class CoreAction extends _$CoreAction {
+ 
+   void _markStopped(Object error) {
+     ref.read(coreStatusProvider.notifier).value = CoreStatus.disconnected;
+-    commonPrint.log('Core start failed: $error', logLevel: LogLevel.warning);
++    commonPrint.log(
++      'Core start failed: ${error.runtimeType}',
++      logLevel: LogLevel.warning,
++    );
+     final reason = coreStopReason(error, currentAppLocalizations);
+     ref.read(coreStopReasonProvider.notifier).value = reason.isEmpty
+         ? null
+@@ -106,7 +109,7 @@ class CoreAction extends _$CoreAction {
+       );
+     } catch (error) {
+       commonPrint.log(
+-        'reportNetworkChange error: $error',
++        'reportNetworkChange error: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
 diff --git a/lib/providers/actions/profiles.dart b/lib/providers/actions/profiles.dart
-index ccfd091039758549b093301c0e998625e584daa6..78d37e4aea9021fd75e2c9c5f1488c4fc832c316 100644
+index ccfd091039758549b093301c0e998625e584daa6..02c87c59790636100f219449b10cda25f950b124 100644
 --- a/lib/providers/actions/profiles.dart
 +++ b/lib/providers/actions/profiles.dart
 @@ -7,6 +7,17 @@ class ProfilesAction extends _$ProfilesAction {
@@ -14393,8 +14543,17 @@ index ccfd091039758549b093301c0e998625e584daa6..78d37e4aea9021fd75e2c9c5f1488c4f
          );
        }
        for (final definition in definitions) {
+@@ -529,7 +590,7 @@ class ProfilesAction extends _$ProfilesAction {
+       await _core.api.clearEffect(profileId);
+     } catch (error) {
+       commonPrint.log(
+-        'clearEffect($profileId) failed: $error',
++        'clearEffect failed: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
 diff --git a/lib/providers/actions/proxies.dart b/lib/providers/actions/proxies.dart
-index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4acd82f172 100644
+index aa8f3c985858383a46d59ddb5fa21be07eab97d2..550d5924c793a448178fb228bde4d398b1079ea3 100644
 --- a/lib/providers/actions/proxies.dart
 +++ b/lib/providers/actions/proxies.dart
 @@ -12,8 +12,6 @@ class _DelayTestTarget {
@@ -14470,6 +14629,33 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
      final window = _delayWindow;
      _delayWindow = null;
      window?.cancelled.complete();
+@@ -100,7 +141,7 @@ class ProxiesAction extends _$ProxiesAction {
+       },
+       onError: (Object error) {
+         commonPrint.log(
+-          'proxies feed: ${compactError(error)}',
++          'proxies feed: ${error.runtimeType}',
+           logLevel: coreFailureLogLevel(error),
+         );
+         _releaseGroupsWaiters();
+@@ -120,7 +161,7 @@ class ProxiesAction extends _$ProxiesAction {
+       return;
+     }
+     commonPrint.log(
+-      'proxy worker failed, reopening proxies feed: ${compactError(error)}',
++      'proxy worker failed, reopening proxies feed: ${error.runtimeType}',
+       logLevel: coreFailureLogLevel(error),
+     );
+     final worker = ref.read(proxyWorkerProvider);
+@@ -136,7 +177,7 @@ class ProxiesAction extends _$ProxiesAction {
+       _watchGroups();
+     } catch (reopenError) {
+       commonPrint.log(
+-        'proxies feed reopen failed: ${compactError(reopenError)}',
++        'proxies feed reopen failed: ${reopenError.runtimeType}',
+         logLevel: coreFailureLogLevel(reopenError),
+       );
+     }
 @@ -147,6 +188,7 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
@@ -14499,6 +14685,15 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
    }
  
    /// One build at a time; a call ends with the first build begun after it.
+@@ -213,7 +261,7 @@ class ProxiesAction extends _$ProxiesAction {
+       ref.read(groupsProvider.notifier).value = groups;
+     } catch (e) {
+       commonPrint.log(
+-        'updateGroups failed: $e',
++        'updateGroups failed: ${e.runtimeType}',
+         logLevel: coreFailureLogLevel(e),
+       );
+     }
 @@ -244,9 +292,13 @@ class ProxiesAction extends _$ProxiesAction {
      required String proxyName,
    }) async {
@@ -14513,6 +14708,15 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
      profilesAction.updateCurrentSelectedMap(groupName, proxyName);
      final sync = ref.read(coreStateSyncProvider);
      final bool changed;
+@@ -257,7 +309,7 @@ class ProxiesAction extends _$ProxiesAction {
+       changed = result.changed;
+     } catch (error) {
+       commonPrint.log(
+-        'changeProxy($groupName -> $proxyName) failed: $error',
++        'changeProxy failed: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+       profilesAction.updateCurrentSelectedMap(groupName, rollbackName);
 @@ -268,6 +320,18 @@ class ProxiesAction extends _$ProxiesAction {
        );
        return;
@@ -14531,6 +14735,15 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
 +    }
      if (!changed) {
        return;
+     }
+@@ -279,7 +343,7 @@ class ProxiesAction extends _$ProxiesAction {
+       }
+     } catch (error) {
+       commonPrint.log(
+-        'changeProxy($groupName -> $proxyName) connection reset failed: $error',
++        'changeProxy connection reset failed: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
      }
 @@ -372,8 +436,7 @@ class ProxiesAction extends _$ProxiesAction {
      dialogs.showBanner(appLocalizations.addedToLocalProxies(name));
@@ -14753,7 +14966,13 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
          ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(result));
        }
      } catch (error) {
-@@ -517,6 +671,14 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -512,11 +666,19 @@ class ProxiesAction extends _$ProxiesAction {
+         return;
+       }
+       commonPrint.log(
+-        'Delay test failed for ${target.proxyName}: $error',
++        'Delay test failed: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
        );
        if (error is CoreMethodException && error.isCoreUnavailable) {
          cancelDelayTests();
@@ -14768,6 +14987,25 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4a
        }
      }
    }
+diff --git a/lib/providers/actions/resources.dart b/lib/providers/actions/resources.dart
+index 2c9d857a8cc151508814a72d6d73f35cc60381c7..d6969f61524289a7bd2fbcc90f11539caf007dcb 100644
+--- a/lib/providers/actions/resources.dart
++++ b/lib/providers/actions/resources.dart
+@@ -123,12 +123,12 @@ class ResourcesAction extends _$ResourcesAction {
+     }
+     _autoUpdating = true;
+     try {
+-      await for (final (label, update) in due) {
++      await for (final (_, update) in due) {
+         try {
+           await update();
+         } catch (e) {
+           commonPrint.log(
+-            'auto update $label: ${compactError(e)}',
++            'auto update failed: ${e.runtimeType}',
+             logLevel: LogLevel.warning,
+           );
+         }
 diff --git a/lib/providers/actions/scripts.dart b/lib/providers/actions/scripts.dart
 index 3e4b673a760ab115b97abf0192805bae910c0416..2657343f8632ac6541d2ea6989fa2ba2166905d2 100644
 --- a/lib/providers/actions/scripts.dart
@@ -14783,6 +15021,74 @@ index 3e4b673a760ab115b97abf0192805bae910c0416..2657343f8632ac6541d2ea6989fa2ba2
      final saved = await database.transaction(() async {
        if (create) {
          await database.into(database.scripts).insert(script.toCompanion());
+diff --git a/lib/providers/actions/setup.dart b/lib/providers/actions/setup.dart
+index 98d11745f126d7819a33b6f651ca41d24b657b94..6ef2b87312fe95b9e05286e1cbde24568677a9e6 100644
+--- a/lib/providers/actions/setup.dart
++++ b/lib/providers/actions/setup.dart
+@@ -46,8 +46,8 @@ class SetupAction extends _$SetupAction
+     ref.read(requestCountProvider.notifier).value = 0;
+     try {
+       return await setupResult;
+-    } catch (e, s) {
+-      commonPrint.log('fullSetup ===> ${compactError(e)}, $s');
++    } catch (e) {
++      commonPrint.log('fullSetup ===> ${e.runtimeType}');
+       return false;
+     }
+   }
+diff --git a/lib/providers/actions/setup_apply.dart b/lib/providers/actions/setup_apply.dart
+index fcf676e18e9f4d496941389962ba7e482dd6c6be..3ae1b72b28ed49814fec6fab62912a7060d7feb8 100644
+--- a/lib/providers/actions/setup_apply.dart
++++ b/lib/providers/actions/setup_apply.dart
+@@ -157,7 +157,7 @@ class SetupConfigApplier {
+       _ref.read(configWarningsStateProvider.notifier).report(warnings);
+     } catch (error) {
+       commonPrint.log(
+-        'config warnings unavailable: ${compactError(error)}',
++        'config warnings unavailable: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
+@@ -183,7 +183,7 @@ class SetupConfigApplier {
+       );
+     } catch (error) {
+       commonPrint.log(
+-        'host settings: ${compactError(error)}',
++        'host settings: ${error.runtimeType}',
+         logLevel: coreFailureLogLevel(error),
+       );
+     }
+@@ -223,7 +223,7 @@ class SetupConfigApplier {
+         await appPath.ensureProviderDirs(profileId);
+       } on FileSystemException catch (error) {
+         commonPrint.log(
+-          'provider directories unavailable: ${compactError(error)}',
++          'provider directories unavailable: ${error.runtimeType}',
+           logLevel: LogLevel.warning,
+         );
+       }
+@@ -379,7 +379,7 @@ class SetupConfigApplier {
+     CoreRestart? restart,
+   }) async {
+     final profile = await _refreshCurrentProfile();
+-    commonPrint.log('setup ===> ${profile?.realLabel}');
++    commonPrint.log('setup ===> profile #${profile?.id}');
+     final DesktopCoreSession? session;
+     switch (await _admit(restart)) {
+       case Refused(:final result):
+diff --git a/lib/providers/actions/store.dart b/lib/providers/actions/store.dart
+index 43a7b11727f2285769af2a4c2ca1b78e12293f1b..dbb23bf3e8d12823d03a38453d1d2d1062525652 100644
+--- a/lib/providers/actions/store.dart
++++ b/lib/providers/actions/store.dart
+@@ -58,7 +58,7 @@ class StoreAction extends _$StoreAction {
+           await _core.api.clearEffect(profileId);
+         } catch (error) {
+           commonPrint.log(
+-            'clearEffect($profileId) failed: $error',
++            'clearEffect failed: ${error.runtimeType}',
+             logLevel: LogLevel.warning,
+           );
+         }
 diff --git a/lib/providers/actions/system.dart b/lib/providers/actions/system.dart
 index 4a387014424a297e31507e6655762b537c6c6c52..d5af44ead80565dcdc68ea8a0a318751c40b2e12 100644
 --- a/lib/providers/actions/system.dart
@@ -14927,6 +15233,45 @@ index f968db882ce0ef6deec66eb850f42008aa11050a..b589c6c7a8db5bfef3c202bf2768eafa
      final download = _state;
      if (download is! UpdateReady) return;
      if (apkInstaller case final android?) {
+diff --git a/lib/providers/actions/usage.dart b/lib/providers/actions/usage.dart
+index 5e1f4cdaa65907165669ee277f57a83194fad7c9..6be88a29f820a3f0ac4981f5b2a538db623eaee3 100644
+--- a/lib/providers/actions/usage.dart
++++ b/lib/providers/actions/usage.dart
+@@ -101,7 +101,7 @@ class UsageAction extends _$UsageAction {
+         await step();
+       } catch (error) {
+         commonPrint.log(
+-          'usage collection failed: ${compactError(error)}',
++          'usage collection failed: ${error.runtimeType}',
+           logLevel: coreFailureLogLevel(error),
+         );
+       }
+@@ -161,7 +161,7 @@ class UsageAction extends _$UsageAction {
+   Future<void> _storeGroup(Service spool, List<String> files) async {
+     final batches = <UsageStored>[];
+     for (final file in files) {
+-      final batch = await _parse(file, await spool.readUsage(file));
++      final batch = await _parse(await spool.readUsage(file));
+       if (batch != null) {
+         batches.add(batch);
+       }
+@@ -174,14 +174,14 @@ class UsageAction extends _$UsageAction {
+     }
+   }
+ 
+-  Future<UsageStored?> _parse(String file, String text) async {
++  Future<UsageStored?> _parse(String text) async {
+     try {
+       return text.length < coreOffloadBytes
+           ? _decode(text)
+           : await Isolate.run(() => _decode(text));
+     } catch (error) {
+       commonPrint.log(
+-        'usage batch $file dropped: ${compactError(error)}',
++        'usage batch dropped: ${error.runtimeType}',
+         logLevel: LogLevel.error,
+       );
+       return null;
 diff --git a/lib/providers/state/proxies.dart b/lib/providers/state/proxies.dart
 index 0db8bcc81e4e672244da410fa0cc0b236c40a197..a3ab2e45091f2f9cf525ff42b8ee7c90234d53cc 100644
 --- a/lib/providers/state/proxies.dart
@@ -19258,6 +19603,92 @@ index 327a075c2d8b62bcbcb692bc287713181476b5bd..af85a0a7f2bbc75eb398068298666b18
 +    expect(appTitle(developerBuild: false), 'TC');
    });
  }
+diff --git a/test/common/preferences_test.dart b/test/common/preferences_test.dart
+index 4ff68c5135f5f11e9245daafbd354c4beff69d9f..dde3cee111a87bc117db65a476d7a064357dc287 100644
+--- a/test/common/preferences_test.dart
++++ b/test/common/preferences_test.dart
+@@ -4,11 +4,11 @@ import 'package:fl_clash/common/boot_record.dart';
+ import 'package:fl_clash/common/constant.dart';
+ import 'package:fl_clash/common/preferences.dart';
+ import 'package:fl_clash/models/models.dart';
+-import 'package:flutter/foundation.dart';
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:shared_preferences/shared_preferences.dart';
+ 
+ import '../helpers/preferences.dart';
++import '../helpers/private_logs.dart';
+ 
+ const _sharedState = SharedState(
+   stopTip: 'stop',
+@@ -51,28 +51,48 @@ void main() {
+       },
+     );
+ 
+-    test('an unreadable shared state is replaced and logged', () async {
++    test(
++      'an unreadable shared state is replaced without logging its contents',
++      () async {
++        await store.setString(
++          sharedStateKey,
++          '{"setupParams": {"secret": "hunter2"}, ',
++        );
++        final logged = capturePrivateLogs();
++
++        await preferences.saveShareState(_sharedState);
++
++        expect(logged.join('\n'), contains('shared state: invalid JSON'));
++        expect(logged.join('\n'), contains('FormatException'));
++        expect(logged.join('\n'), isNot(contains('hunter2')));
++        expect(logged.join('\n'), isNot(contains('setupParams')));
++        expect(
++          SharedState.fromJson(
++            json.decode(store.getString(sharedStateKey)!)
++                as Map<String, Object?>,
++          ),
++          _sharedState,
++        );
++      },
++    );
++  });
++
++  test('damaged settings never put their JSON snippets in the log', () async {
++    final logs = capturePrivateLogs();
++    for (final key in [configKey, clashConfigKey, bootRecordKey]) {
+       await store.setString(
+-        sharedStateKey,
+-        '{"setupParams": {"secret": "hunter2"}, ',
+-      );
+-      final logged = <String>[];
+-      final print = debugPrint;
+-      debugPrint = (message, {wrapWidth}) => logged.add(message ?? '');
+-      addTearDown(() => debugPrint = print);
+-
+-      await preferences.saveShareState(_sharedState);
+-
+-      expect(logged.join('\n'), contains('shared state: invalid JSON'));
+-      expect(logged.join('\n'), contains('FormatException'));
+-      expect(logged.join('\n'), contains('hunter2'));
+-      expect(
+-        SharedState.fromJson(
+-          json.decode(store.getString(sharedStateKey)!) as Map<String, Object?>,
+-        ),
+-        _sharedState,
++        key,
++        '{"owner":"private-value","credentials":"user:pass",',
+       );
+-    });
++    }
++    expect(await preferences.getConfigMap(), isNull);
++    expect(await preferences.getClashConfigMap(), isNull);
++    expect(await preferences.getBootRecord(), isNull);
++    expect(
++      logs.where((line) => line.contains('FormatException')),
++      hasLength(3),
++    );
++    expectPrivateLogsSafe(logs);
+   });
+ 
+   group('host credential', () {
 diff --git a/test/common/tray_menu_test.dart b/test/common/tray_menu_test.dart
 index 274458a36de0647e62b213af9803feb9b2f2d9c1..edebecf7e48c3984bfb6d42266a62f5d112849af 100644
 --- a/test/common/tray_menu_test.dart
@@ -19271,11 +19702,54 @@ index 274458a36de0647e62b213af9803feb9b2f2d9c1..edebecf7e48c3984bfb6d42266a62f5d
        );
        expect(
          content.image.pngs.first,
+diff --git a/test/helpers/private_logs.dart b/test/helpers/private_logs.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3b5bf97fec0f46a7b3297e003ca821146918c7b
+--- /dev/null
++++ b/test/helpers/private_logs.dart
+@@ -0,0 +1,22 @@
++import 'package:flutter/foundation.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++List<String> capturePrivateLogs() {
++  final lines = <String>[];
++  final previous = debugPrint;
++  addTearDown(() => debugPrint = previous);
++  debugPrint = (message, {wrapWidth}) => lines.add(message ?? '');
++  return lines;
++}
++
++void expectPrivateLogsSafe(Iterable<String> lines) {
++  final text = lines.join('\n');
++  for (final marker in const [
++    'user:pass',
++    'private-value',
++    'private-message',
++    'private-detail',
++  ]) {
++    expect(text, isNot(contains(marker)));
++  }
++}
 diff --git a/test/lint/length_ratchets.txt b/test/lint/length_ratchets.txt
-index a79f0ff45c34c1ffb55199ee612b7b736659c16a..687047c0a68236d3660be3859603733b7085a5ca 100644
+index a79f0ff45c34c1ffb55199ee612b7b736659c16a..fd26db0e2346f8d4bd01f90b2c804a2074c53081 100644
 --- a/test/lint/length_ratchets.txt
 +++ b/test/lint/length_ratchets.txt
-@@ -56,7 +56,7 @@ file-lines test/providers/custom_import_test.dart 1889
+@@ -37,7 +37,7 @@ file-lines test/features/custom_profile_views_test.dart 2094
+ file-lines test/features/custom_quick_edit_test.dart 1333
+ file-lines test/features/list_editor_page_test.dart 702
+ file-lines test/features/profile_views_test.dart 1060
+-file-lines test/manager/core_manager_test.dart 3097
++file-lines test/manager/core_manager_test.dart 3090
+ file-lines test/manager/window_header_test.dart 791
+ file-lines test/manager/window_manager_test.dart 792
+ file-lines test/models/config_test.dart 1786
+@@ -51,15 +51,15 @@ file-lines test/plugins/code_forge/painting_test.dart 654
+ file-lines test/providers/action_test.dart 1406
+ file-lines test/providers/app_test.dart 682
+ file-lines test/providers/backup_action_test.dart 989
+-file-lines test/providers/clash_providers_action_test.dart 909
++file-lines test/providers/clash_providers_action_test.dart 905
+ file-lines test/providers/custom_import_test.dart 1889
  file-lines test/providers/custom_state_test.dart 1752
  file-lines test/providers/database_test.dart 1245
  file-lines test/providers/mitm_modules_action_test.dart 1155
@@ -19283,7 +19757,85 @@ index a79f0ff45c34c1ffb55199ee612b7b736659c16a..687047c0a68236d3660be3859603733b
 +file-lines test/providers/proxies_action_test.dart 1298
  file-lines test/providers/resource_refresh_test.dart 1284
  file-lines test/providers/routed_probe_test.dart 1345
- file-lines test/providers/setup_action_test.dart 8558
+-file-lines test/providers/setup_action_test.dart 8558
++file-lines test/providers/setup_action_test.dart 8555
+ file-lines test/providers/state_derived_test.dart 1767
+ file-lines test/views/access_test.dart 919
+ file-lines test/views/clash_providers_view_test.dart 635
+@@ -90,8 +90,8 @@ file-lines test/widgets/navigation_dock_test.dart 1444
+ file-lines test/widgets/proxies_tab_test.dart 934
+ file-lines test/widgets/route_motion_hold_test.dart 646
+ file-lines test/widgets/snap_sheet_test.dart 1098
+-file-lines test/widgets/uncovered_views_test.dart 1132
+-file-lines test/widgets/update_dialog_test.dart 974
++file-lines test/widgets/uncovered_views_test.dart 867
++file-lines test/widgets/update_dialog_test.dart 973
+ fn-lines lib/database/database.dart::Database._migrateToCustomProfiles 133
+ fn-lines lib/features/connection/mitm_exchange_detail.dart::_MitmExchangeDetail._buildOverview 125
+ fn-lines lib/features/connection/tracker_timeline.dart::trackerTimelineEvents 158
+diff --git a/test/manager/core_manager_test.dart b/test/manager/core_manager_test.dart
+index 76ca99c5e4559742bb1af15cb0133fa93b33315e..859b31aa446e47f29bffa21da0dd63c6aa2c93d0 100644
+--- a/test/manager/core_manager_test.dart
++++ b/test/manager/core_manager_test.dart
+@@ -30,6 +30,7 @@ import '../helpers/app_paths.dart';
+ import '../helpers/core_mocks.dart';
+ import '../helpers/preferences.dart';
+ import '../helpers/test_database_providers.dart';
++import '../helpers/private_logs.dart';
+ import '../helpers/test_profiles.dart';
+ import '../helpers/test_app.dart';
+ 
+@@ -1771,12 +1772,8 @@ void main() {
+       await tester.pump();
+       expect(watchCalls, 2);
+       expect(tester.takeException(), isNull);
+-      expect(
+-        logs,
+-        contains(
+-          contains('proxies feed reopen failed: Bad state: reopen threw'),
+-        ),
+-      );
++      expect(logs, contains('[APP] proxies feed reopen failed: StateError'));
++      expect(logs.join(), isNot(contains('reopen threw')));
+ 
+       await tester.pumpWidget(const SizedBox.shrink());
+     },
+@@ -2411,7 +2408,7 @@ void main() {
+   });
+ 
+   testWidgets(
+-    'applying the first batch import logs the active profile label once setup starts',
++    'the first batch import logs its profile id without logging its label',
+     (tester) async {
+       globalState.packageInfo = PackageInfo(
+         appName: 'FlClash',
+@@ -2465,14 +2462,9 @@ void main() {
+           ),
+         ],
+       );
+-      final previous = debugPrint;
+       final attached = globalState.isAttach;
+-      addTearDown(() {
+-        debugPrint = previous;
+-        globalState.isAttach = attached;
+-      });
+-      final logs = <String>[];
+-      debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
++      addTearDown(() => globalState.isAttach = attached);
++      final logs = capturePrivateLogs();
+       globalState.container = container;
+       globalState.isAttach = true;
+       logPort = globalState.addLog;
+@@ -2489,7 +2481,8 @@ void main() {
+       expect(container.read(currentProfileIdProvider), profile.id);
+       expect(setupCalls, 1);
+       logs.addAll(container.read(logsProvider).list.map((log) => log.payload));
+-      expect(logs, contains('[APP] setup ===> ${profile.realLabel}'));
++      expect(logs, contains('[APP] setup ===> profile #${profile.id}'));
++      expectPrivateLogsSafe(logs);
+       await tester.pumpWidget(const SizedBox.shrink());
+     },
+   );
 diff --git a/test/models/config_test.dart b/test/models/config_test.dart
 index f2d249ccbd4ebb365db593a3d1feff8922aba781..ba866193cfff25dd2979b7e713dfad18a8d1b7cd 100644
 --- a/test/models/config_test.dart
@@ -19314,6 +19866,108 @@ index f2d249ccbd4ebb365db593a3d1feff8922aba781..ba866193cfff25dd2979b7e713dfad18
        expect(props.accessControlProps.enable, false);
      });
  
+diff --git a/test/pages/home_tools_test.dart b/test/pages/home_tools_test.dart
+index 2364ff49e89ed25491adde78ba1ab5f540b9fa51..cb663760ea8b4661bfda3ad87ca4374be87cd0da 100644
+--- a/test/pages/home_tools_test.dart
++++ b/test/pages/home_tools_test.dart
+@@ -190,7 +190,12 @@ void main() {
+       await tester.scrollUntilVisible(
+         generalItem,
+         500,
+-        scrollable: find.byType(Scrollable).first,
++        scrollable: find
++            .descendant(
++              of: find.byType(ToolsView),
++              matching: find.byType(Scrollable),
++            )
++            .first,
+       );
+       await tester.ensureVisible(generalItem);
+       await tester.pump();
+diff --git a/test/providers/action_test.dart b/test/providers/action_test.dart
+index 14b6619caae7cf3d7f314a236b1ea6041e2c1439..32eb58bc6eff71195320e443f8c0f4c54cf8202f 100644
+--- a/test/providers/action_test.dart
++++ b/test/providers/action_test.dart
+@@ -520,7 +520,7 @@ void main() {
+               (entry) => entry.payload.contains('Core start failed'),
+             );
+         expect(log.logLevel, LogLevel.warning);
+-        expect(log.payload, contains(error.toString()));
++        expect(log.payload, '[APP] Core start failed: ${error.runtimeType}');
+       },
+     );
+ 
+diff --git a/test/providers/clash_providers_action_test.dart b/test/providers/clash_providers_action_test.dart
+index 83bfd28612748cc51639507628b77f0834ad5f9c..536bada66fa8a782c4570ca5c735054ad9829445 100644
+--- a/test/providers/clash_providers_action_test.dart
++++ b/test/providers/clash_providers_action_test.dart
+@@ -13,7 +13,6 @@ import 'package:fl_clash/providers/config.dart';
+ import 'package:fl_clash/providers/core.dart';
+ import 'package:fl_clash/providers/database.dart';
+ import 'package:fl_clash/providers/state.dart';
+-import 'package:flutter/foundation.dart';
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:mocktail/mocktail.dart';
+ import 'package:riverpod/riverpod.dart';
+@@ -21,6 +20,7 @@ import 'package:riverpod/riverpod.dart';
+ import '../helpers/app_paths.dart';
+ import '../helpers/core_mocks.dart';
+ import '../helpers/database.dart';
++import '../helpers/private_logs.dart';
+ import '../helpers/test_profiles.dart';
+ 
+ class _RecordingSetupAction extends SetupAction {
+@@ -514,7 +514,7 @@ void main() {
+     }
+   });
+ 
+-  test('a rejected remote import reload logs the rule set and error', () async {
++  test('a rejected remote import reload logs only the error code', () async {
+     const url = 'https://example.com/r.list';
+     const label = 'https://user:pass@a.test/r?token=private-value';
+     reloadError = const CoreMethodException(
+@@ -528,10 +528,7 @@ void main() {
+       ..listen(profileRulesProvider(profileId), (_, _) {})
+       ..listen(proxyDialersProvider(profileId), (_, _) {});
+     await pumpEventQueue();
+-    final logs = <String>[];
+-    final previous = debugPrint;
+-    addTearDown(() => debugPrint = previous);
+-    debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
++    final logs = capturePrivateLogs();
+     final profiles = container.read(profilesActionProvider.notifier);
+     final config = await profiles.readCustomImport(
+       profileId,
+@@ -548,7 +545,8 @@ rules:
+     expect(inspects.single.url, url);
+     expect(reloads, [label]);
+     expect(setup.forced, [true]);
+-    expect(logs, contains('[APP] reload $label failed: $reloadError'));
++    expect(logs, contains('[APP] reload rule set failed: not_found'));
++    expectPrivateLogsSafe(logs);
+   });
+ 
+   test('an inline import is applied without a reload, the Core never having '
+@@ -728,15 +726,13 @@ rules:
+     Process.runSync('chmod', ['555', cache]);
+     addTearDown(() => Process.runSync('chmod', ['755', cache]));
+ 
+-    final logs = <String>[];
+-    final previous = debugPrint;
+-    addTearDown(() => debugPrint = previous);
+-    debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
++    final logs = capturePrivateLogs();
+ 
+     expect(await action().prepare(named), named);
+     expect(File(await named.legacyCompiledPath).existsSync(), isTrue);
+-    expect(logs.join(), contains('drop old mrs of ${named.label}:'));
+-    expect(logs.join(), contains(await named.legacyCompiledPath));
++    expect(logs.join(), contains('drop old mrs failed:'));
++    expect(logs.join(), isNot(contains(await named.legacyCompiledPath)));
++    expectPrivateLogsSafe(logs);
+   }, skip: Platform.isWindows);
+ 
+   test('prepare downloads a remote set whose source is gone', () async {
 diff --git a/test/providers/config_test.dart b/test/providers/config_test.dart
 index 16c0b9352660051c99cf1a6cb51a189993ad4efd..6936b32d7e059c366834790bf6bffa47bcf2e8ae 100644
 --- a/test/providers/config_test.dart
@@ -19515,6 +20169,352 @@ index 1d43767d80f2ec8ed5b16e63be9b840ac0fe3089..e85d568cd17f8f42d8b80b55b1fb849b
  
          expect([for (final probe in probes) probe.name], ['HK-01', 'JP-01']);
        },
+diff --git a/test/providers/setup_action_test.dart b/test/providers/setup_action_test.dart
+index 64145de57a1b1b8f651734ff7ff48cc4f5225f36..565efb6ff409adf175c55978980f49b61d7de72c 100644
+--- a/test/providers/setup_action_test.dart
++++ b/test/providers/setup_action_test.dart
+@@ -42,6 +42,7 @@ import '../helpers/database.dart';
+ import '../helpers/preferences.dart';
+ import '../helpers/test_database_providers.dart';
+ import '../helpers/test_app.dart';
++import '../helpers/private_logs.dart';
+ import '../helpers/test_profiles.dart';
+ 
+ // restoreFile checks the file system before it refreshes, so its
+@@ -6838,7 +6839,7 @@ void main() {
+     });
+ 
+     test(
+-      'a batch reapply retries the missing rule set and logs its name and error',
++      'a batch reapply retries a missing rule set and logs only its error code',
+       () async {
+         final testDatabase = useTestDatabase();
+         final profile = Profile.custom(label: 'p');
+@@ -6882,10 +6883,7 @@ void main() {
+           ..listen(profileRulesProvider(profile.id), (_, _) {})
+           ..listen(proxyDialersProvider(profile.id), (_, _) {});
+         await pumpEventQueue();
+-        final logs = <String>[];
+-        final previous = debugPrint;
+-        addTearDown(() => debugPrint = previous);
+-        debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
++        final logs = capturePrivateLogs();
+         final profiles = scoped.read(profilesActionProvider.notifier);
+         final config = await profiles.readCustomImport(
+           profile.id,
+@@ -6907,10 +6905,9 @@ rules:
+         verify(() => _applied(mocks.api)).called(1);
+         expect(
+           logs.join(),
+-          contains(
+-            'prepare rule set $label: CoreMethodException(rule_set_invalid, private-message, private-detail)',
+-          ),
++          contains('prepare rule set failed: rule_set_invalid'),
+         );
++        expectPrivateLogsSafe(logs);
+       },
+     );
+ 
+diff --git a/test/tc/about_updates_test.dart b/test/tc/about_updates_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c3f8361282ed88086177b6d71ac6d63e44dba3a
+--- /dev/null
++++ b/test/tc/about_updates_test.dart
+@@ -0,0 +1,294 @@
++import 'dart:async';
++import 'dart:convert';
++import 'dart:typed_data';
++
++import 'package:dio/dio.dart';
++import 'package:fl_clash/common/app_localizations.dart';
++import 'package:fl_clash/common/app_update.dart';
++import 'package:fl_clash/common/request.dart';
++import 'package:fl_clash/common/tc_release.dart';
++import 'package:fl_clash/common/tc_upstream.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/views/about.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:package_info_plus/package_info_plus.dart';
++
++import '../helpers/added_rules_page.dart';
++import '../helpers/glyph_finders.dart';
++import '../helpers/test_app.dart';
++
++class _PendingAdapter implements HttpClientAdapter {
++  final response = Completer<ResponseBody>();
++  int requests = 0;
++
++  @override
++  Future<ResponseBody> fetch(
++    RequestOptions options,
++    Stream<Uint8List>? requestStream,
++    Future<void>? cancelFuture,
++  ) {
++    requests++;
++    return response.future;
++  }
++
++  @override
++  void close({bool force = false}) {}
++}
++
++void main() {
++  setUpAll(() {
++    // AboutView reads globalState.packageInfo, which only the real app bootstrap
++    // populates.
++    globalState.packageInfo = PackageInfo(
++      appName: 'TC',
++      packageName: tcPackage,
++      version: '1.2.6',
++      buildNumber: '2026124106',
++    );
++  });
++
++  testWidgets('about view renders version and link sections', (tester) async {
++    final container = containerFor(tester);
++
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: container,
++        child: const TestApp(child: AboutView()),
++      ),
++    );
++    await tester.pump();
++
++    expect(find.byType(AboutView), findsOneWidget);
++    expect(find.text('Telegram'), findsOneWidget);
++    final neutralPlate = find.ancestor(
++      of: find.byGlyph(AppGlyphs.code),
++      matching: find.byWidgetPredicate(
++        (widget) =>
++            widget is SizedBox && widget.width == 40 && widget.height == 40,
++      ),
++    );
++    expect(neutralPlate, findsOneWidget);
++    expect(find.byType(GlyphBadge), findsNothing);
++
++    container
++        .read(themeSettingProvider.notifier)
++        .update((state) => state.copyWith(filledPrefixIcons: true));
++    await tester.pump();
++    expect(find.byType(GlyphBadge), findsNWidgets(8));
++    expectVariedGlyphSections([6]);
++    final hero = find.byWidgetPredicate(
++      (widget) => widget.runtimeType.toString() == '_AboutHero',
++    );
++    expect(
++      tester.getRect(hero).top,
++      tester.getRect(find.byType(AppBar)).bottom + 12,
++    );
++    expect(tester.takeException(), null);
++
++    final scrollables = find.byType(Scrollable);
++    if (scrollables.evaluate().isNotEmpty) {
++      for (var index = 0; index < 4; index++) {
++        await tester.drag(scrollables.first, const Offset(0, -400));
++        await tester.pump();
++      }
++    }
++    expect(tester.takeException(), null);
++  });
++
++  group('about view update check', () {
++    Future<ProviderContainer> pumpAbout(WidgetTester tester) async {
++      final container = containerFor(tester, size: const Size(1400, 2000));
++      await tester.pumpWidget(
++        UncontrolledProviderScope(
++          container: container,
++          child: const TestApp(child: AboutView()),
++        ),
++      );
++      await tester.pump();
++      return container;
++    }
++
++    testWidgets('a pending upstream APK never takes over the TC action', (
++      tester,
++    ) async {
++      final c = await pumpAbout(tester);
++      c.read(appUpdateStateProvider.notifier).value = const UpdateReady(
++        'v9.9.9',
++        '/tmp/update',
++      );
++      await tester.pump();
++      final l = currentAppLocalizations;
++      expect(find.text(l.tcCheckFl), findsOneWidget);
++      expect(find.text(l.tcCheckTc), findsOneWidget);
++      expect(find.text(l.installUpdate), findsNothing);
++      expect(c.read(appUpdateStateProvider), isA<UpdateReady>());
++    });
++
++    testWidgets(
++      'the TC check is independent of the core and upstream updater',
++      (tester) async {
++        final c = await pumpAbout(tester);
++        c.read(coreStatusProvider.notifier).value = CoreStatus.disconnected;
++        c.read(appUpdateStateProvider.notifier).value = const UpdateChecking(
++          user: false,
++        );
++        final previous = request.releaseDio.httpClientAdapter;
++        addTearDown(() => request.releaseDio.httpClientAdapter = previous);
++        final adapter = _PendingAdapter();
++        request.releaseDio.httpClientAdapter = adapter;
++        final l = currentAppLocalizations;
++        await tester.ensureVisible(find.text(l.tcCheckTc));
++        await tester.pumpAndSettle();
++        await tester.tap(find.text(l.tcCheckTc));
++        await tester.pump(const Duration(milliseconds: 100));
++        expect(adapter.requests, 1);
++        expect(find.text(l.tcCheckFl), findsOneWidget);
++        await tester.tap(find.text(l.tcCheckTc));
++        await tester.pump(const Duration(milliseconds: 100));
++        expect(adapter.requests, 1);
++        adapter.response.complete(
++          ResponseBody.fromString(
++            jsonEncode({
++              'package': tcPackage,
++              'version': '1.2.7',
++              'versionCode': 2026124107,
++              'certificateSha256': tcCertificate,
++              'abi': 'arm64-v8a',
++              'upstream': tcUpstreamTag,
++              'upstreamCommit': 'a' * 40,
++              'sha256': 'b' * 64,
++              'apk': 'TC-1.2.7-arm64.apk',
++            }),
++            200,
++          ),
++        );
++        await tester.pump();
++        // The progress indicator stays active while the dialog awaits a reply.
++        await tester.pump(const Duration(milliseconds: 550));
++        expect(find.text(l.discoverNewVersion), findsOneWidget);
++        expect(
++          find.textContaining('TC 1.2.6 → 1.2.7', findRichText: true),
++          findsOneWidget,
++        );
++        expect(find.text(l.download), findsOneWidget);
++        expect(find.text(l.installUpdate), findsNothing);
++        expect(c.read(appUpdateStateProvider), isA<UpdateChecking>());
++        await tester.tap(find.text(l.cancel));
++        await tester.pumpAndSettle();
++        expect(find.text(l.download), findsNothing);
++      },
++    );
++  });
++
++  testWidgets('about view sets updates between the hero and more', (
++    tester,
++  ) async {
++    final container = containerFor(tester, size: const Size(1400, 2000));
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: container,
++        child: const TestApp(child: AboutView()),
++      ),
++    );
++    await tester.pump();
++    final l10n = currentAppLocalizations;
++    final hero = find.byWidgetPredicate(
++      (widget) => widget.runtimeType.toString() == '_AboutHero',
++    );
++    final update = tester.getRect(
++      find.widgetWithText(ListHeader, 'FlClash · ${l10n.update}'),
++    );
++    expect(update.top, greaterThan(tester.getRect(hero).bottom));
++    expect(
++      update.bottom,
++      lessThan(tester.getRect(find.text(l10n.autoCheckUpdate)).top),
++    );
++    expect(
++      tester.getRect(find.text(l10n.autoCheckUpdate)).top,
++      lessThan(tester.getRect(find.text(l10n.updateChannel)).top),
++    );
++    expect(
++      tester.getRect(find.text(l10n.updateChannel)).bottom,
++      lessThan(tester.getRect(find.widgetWithText(ListHeader, l10n.more)).top),
++    );
++    expect(find.byGlyph(AppGlyphs.autoCheckUpdate), findsOneWidget);
++    expect(find.byGlyph(AppGlyphs.updateChannel), findsNWidgets(2));
++    final titleStart = tester.getRect(find.text(l10n.project)).left;
++    expect(tester.getRect(find.text(l10n.autoCheckUpdate)).left, titleStart);
++    expect(tester.getRect(find.text(l10n.updateChannel)).left, titleStart);
++    expect(container.read(appSettingProvider).autoCheckUpdate, isFalse);
++    await tester.tap(
++      find.descendant(
++        of: find.widgetWithText(ListItem, l10n.autoCheckUpdate),
++        matching: find.byType(Switch),
++      ),
++    );
++    await tester.pumpAndSettle();
++    expect(container.read(appSettingProvider).autoCheckUpdate, isTrue);
++
++    expect(
++      container.read(appSettingProvider).updateChannel,
++      UpdateChannel.stable,
++    );
++    await tester.tap(find.text(l10n.updateChannel));
++    await tester.pumpAndSettle();
++    await tester.tap(find.text(l10n.updateChannelPre));
++    await tester.pumpAndSettle();
++    expect(container.read(appSettingProvider).updateChannel, UpdateChannel.pre);
++    expect(find.text(l10n.updateChannelPre), findsOneWidget);
++    expect(tester.takeException(), null);
++  });
++
++  testWidgets('about view shows progress while checking for updates', (
++    tester,
++  ) async {
++    final container = containerFor(tester);
++    final originalAdapter = request.dio.httpClientAdapter;
++    addTearDown(() => request.dio.httpClientAdapter = originalAdapter);
++    final adapter = _PendingAdapter();
++    request.dio.httpClientAdapter = adapter;
++
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: container,
++        child: const TestApp(child: AboutView()),
++      ),
++    );
++    await tester.pump();
++    final l = currentAppLocalizations;
++    expect(find.text(l.tcFlChecking), findsNothing);
++    await tester.tap(find.text(l.tcCheckFl));
++    await tester.pump();
++    expect(find.text(l.tcFlChecking), findsOneWidget);
++    await tester.tap(find.text(l.tcFlChecking));
++    await tester.pump(const Duration(milliseconds: 100));
++    expect(adapter.requests, 1);
++
++    adapter.response.complete(
++      ResponseBody.fromString(
++        jsonEncode({'tag_name': tcUpstreamTag}),
++        200,
++        headers: {
++          Headers.contentTypeHeader: [Headers.jsonContentType],
++        },
++      ),
++    );
++    await tester.pump();
++    await tester.pump(const Duration(seconds: 1));
++    await tester.pumpAndSettle();
++
++    expect(find.text(l.tcFlCurrent), findsOneWidget);
++    expect(find.text(l.tcFlNotes), findsOneWidget);
++    expect(find.text(l.installUpdate), findsNothing);
++    await tester.tap(find.text(l.cancel));
++    await tester.pumpAndSettle();
++    expect(find.text(l.tcCheckFl), findsOneWidget);
++    expect(tester.takeException(), null);
++  });
++}
 diff --git a/test/tc/light_download_test.dart b/test/tc/light_download_test.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..a4ea48e75d1332367c79766c2f3c30982871ce67
@@ -20120,13 +21120,14 @@ index 0000000000000000000000000000000000000000..11f08ec0a920f981e4e82183b782dc46
 +}
 diff --git a/test/tc/privacy_and_import_test.dart b/test/tc/privacy_and_import_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..635a358e4da7d209382e5be2887a4127e8266b64
+index 0000000000000000000000000000000000000000..f76c5c4a2810a8effe42f2e37f96993a8360c8e2
 --- /dev/null
 +++ b/test/tc/privacy_and_import_test.dart
-@@ -0,0 +1,188 @@
+@@ -0,0 +1,197 @@
 +import 'dart:async';
 +import 'dart:io';
 +
++import 'package:fl_clash/common/print.dart';
 +import 'package:fl_clash/common/tc_imports.dart';
 +import 'package:fl_clash/common/tc_network.dart';
 +import 'package:fl_clash/common/tc_privacy.dart';
@@ -20138,6 +21139,14 @@ index 0000000000000000000000000000000000000000..635a358e4da7d209382e5be2887a4127
 +const _url = 'https://user:secret@host.test:8443/profile/123?token=abc#name';
 +
 +void main() {
++  test('malformed data and file errors never expose source or path', () {
++    for (final failure in const <Object>[
++      FormatException('secret message', 'private source', 3),
++      FileSystemException('secret message', '/private/file'),
++    ]) {
++      expect(compactError(failure), failure.runtimeType.toString());
++    }
++  });
 +  test('only the authority is visible on an incoming subscription', () {
 +    expect(tcIncomingLabel(_url), 'https://host.test:8443/…');
 +    expect(tcIncomingLabel('vless://private@server.test#id'), 'vless://…');
@@ -22363,6 +23372,104 @@ index e46698807b08368eb4eb690051dceec135da6f35..e527a2dddf6726d0b9354737fc0b1bf1
      ),
    ]) {
      testWidgets('the sheet bar of the ${type.name} layout keeps search and '
+diff --git a/test/views/general_config_test.dart b/test/views/general_config_test.dart
+index e6c53aab04e51d523196040552273724bbb7b0fc..811fccab60faecb6b7cb26aca3402e262bdcaf70 100644
+--- a/test/views/general_config_test.dart
++++ b/test/views/general_config_test.dart
+@@ -62,25 +62,34 @@ void main() {
+     expect(find.text(l.updateChannel), findsNothing);
+   });
+ 
+-  testWidgets('lists no override until one is added', (tester) async {
+-    await pumpGeneralView(tester);
+-    final l = currentAppLocalizations;
+-
+-    expect(find.text(l.tcpConcurrent), findsNothing);
+-    expect(find.text(l.testUrl), findsNothing);
+-    expect(find.textContaining(l.generalOverrideDesc), findsOneWidget);
+-
+-    await tester.tap(find.text(l.addOverrideEntry));
+-    await tester.pumpAndSettle();
+-    await tester.tap(find.text(l.tcpConcurrent));
+-    await tester.pumpAndSettle();
+-    await tester.tapAt(Offset.zero);
+-    await tester.pumpAndSettle();
+-
+-    expect(config().generalOverrideKeys, {GeneralOverrideKey.tcpConcurrent});
+-    expect(config().tcpConcurrent, defaultClashConfig.tcpConcurrent);
+-    expect(find.text(l.tcpConcurrent), findsOneWidget);
+-  });
++  testWidgets(
++    'the TC default is visible and users can start from no overrides',
++    (tester) async {
++      expect(
++        config().generalOverrideKeys,
++        contains(GeneralOverrideKey.tcpConcurrent),
++      );
++      container.read(patchClashConfigProvider.notifier).value = config()
++          .copyWith(generalOverrideKeys: const {});
++      await pumpGeneralView(tester);
++      final l = currentAppLocalizations;
++
++      expect(find.text(l.tcpConcurrent), findsNothing);
++      expect(find.text(l.testUrl), findsNothing);
++      expect(find.textContaining(l.generalOverrideDesc), findsOneWidget);
++
++      await tester.tap(find.text(l.addOverrideEntry));
++      await tester.pumpAndSettle();
++      await tester.tap(find.text(l.tcpConcurrent));
++      await tester.pumpAndSettle();
++      await tester.tapAt(Offset.zero);
++      await tester.pumpAndSettle();
++
++      expect(config().generalOverrideKeys, {GeneralOverrideKey.tcpConcurrent});
++      expect(config().tcpConcurrent, defaultClashConfig.tcpConcurrent);
++      expect(find.text(l.tcpConcurrent), findsOneWidget);
++    },
++  );
+ 
+   testWidgets('statistics hold the process lookup on until turned off', (
+     tester,
+diff --git a/test/views/network_config_test.dart b/test/views/network_config_test.dart
+index 2b05117f5345807d0e1ec98f8f7e52516e58b192..db450b776afcf941cbd153e4d97c0a4ca83552b0 100644
+--- a/test/views/network_config_test.dart
++++ b/test/views/network_config_test.dart
+@@ -62,6 +62,7 @@ final _toggleCases = <_ToggleCase>[
+     'dns hijacking',
+     const DNSHijackingItem(),
+     (c) => c.read(vpnSettingProvider).dnsHijacking,
++    initial: true,
+   ),
+   _ToggleCase(
+     'bypass private route',
+@@ -366,9 +367,17 @@ void main() {
+       }
+ 
+       await openCongestion();
+-      expect(find.text('bbr'), findsOneWidget);
++      // TC selects bbr by default, visible in the row and the options.
++      expect(find.text('bbr'), findsNWidgets(2));
+       expect(find.text('bbr3'), findsNothing);
+-
++      // An active controller is always shown. Select cubic to check that a
++      // core without BBR can no longer offer BBR as a new selection.
++      await tester.tap(find.text('cubic'));
++      await tester.pumpAndSettle();
++      expect(
++        container.read(patchClashConfigProvider).tun.congestionController,
++        'cubic',
++      );
+       container
+           .read(coreCapabilitiesStateProvider.notifier)
+           .value = const CoreCapabilities(
+@@ -378,7 +387,6 @@ void main() {
+         transports: {'ws'},
+         ruleTypes: {'MATCH'},
+       );
+-      await tester.tapAt(Offset.zero);
+       await tester.pumpAndSettle();
+       await openCongestion();
+ 
 diff --git a/test/views/theme_test.dart b/test/views/theme_test.dart
 index e35b592059ac1c2eec1dcb81a732715115b5dca6..1dffdf18b9ad8b8b32181c7ff651ca2b247ec319 100644
 --- a/test/views/theme_test.dart
@@ -22665,6 +23772,361 @@ index ee05cf343db515940ae68b3446582d4946b97ed7..2c4cee3c032c32bb0ec6592eb2101af5
      tested.add(proxy.name);
    }
  }
+diff --git a/test/widgets/uncovered_views_test.dart b/test/widgets/uncovered_views_test.dart
+index 65724e213019b0c621a12ecd4d721ef97bdc595c..d2a20cba614341c48e1a92d548861661d1cbee6d 100644
+--- a/test/widgets/uncovered_views_test.dart
++++ b/test/widgets/uncovered_views_test.dart
+@@ -1,22 +1,13 @@
+-import 'dart:async';
+-import 'dart:convert';
+-import 'dart:typed_data';
+-
+-import 'package:dio/dio.dart';
+ import 'package:fl_clash/common/app_localizations.dart';
+-import 'package:fl_clash/common/app_update.dart';
+ import 'package:fl_clash/common/exception.dart';
+ import 'package:fl_clash/common/l10n_labels.dart';
+-import 'package:fl_clash/common/request.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/features/form/form.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/pages/editor.dart';
+ import 'package:fl_clash/providers/mitm.dart';
+ import 'package:fl_clash/providers/providers.dart';
+-import 'package:fl_clash/state.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
+-import 'package:fl_clash/views/about.dart';
+ import 'package:fl_clash/views/config/rules.dart';
+ import 'package:fl_clash/views/config/scripts.dart';
+ import 'package:fl_clash/views/profiles/extend/added_rules.dart';
+@@ -26,7 +17,6 @@ import 'package:flutter/gestures.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ import 'package:flutter_test/flutter_test.dart';
+-import 'package:package_info_plus/package_info_plus.dart';
+ import 'package:riverpod_annotation/riverpod_annotation.dart';
+ 
+ import '../helpers/added_rules_page.dart';
+@@ -38,24 +28,6 @@ import '../helpers/test_database_providers.dart';
+ import '../plugins/code_forge/support.dart';
+ import '../helpers/host_scaffold.dart';
+ 
+-class _PendingAdapter implements HttpClientAdapter {
+-  final response = Completer<ResponseBody>();
+-  int requests = 0;
+-
+-  @override
+-  Future<ResponseBody> fetch(
+-    RequestOptions options,
+-    Stream<Uint8List>? requestStream,
+-    Future<void>? cancelFuture,
+-  ) {
+-    requests++;
+-    return response.future;
+-  }
+-
+-  @override
+-  void close({bool force = false}) {}
+-}
+-
+ class _TestScripts extends Scripts {
+   _TestScripts(this.initial);
+ 
+@@ -111,17 +83,6 @@ Override _moduleNaming(String policy) =>
+     );
+ 
+ void main() {
+-  setUpAll(() {
+-    // AboutView reads globalState.packageInfo, which only the real app bootstrap
+-    // populates.
+-    globalState.packageInfo = PackageInfo(
+-      appName: 'FlClash',
+-      packageName: 'com.follow.clash',
+-      version: '0.0.0',
+-      buildNumber: '1',
+-    );
+-  });
+-
+   Future<void> openProxiesMenu(WidgetTester tester) async {
+     await tester.tap(
+       find.descendant(
+@@ -165,7 +126,7 @@ void main() {
+     expect(inMenu(find.text(l10n.iconStyle)), findsNothing);
+     expect(inMenu(find.text(l10n.scrollToSelected)), findsNothing);
+     expect(
+-      tester.getTopLeft(inMenu(find.text(l10n.style))).dy,
++      tester.getTopLeft(inMenu(find.text(l10n.tcPins))).dy,
+       lessThan(tester.getTopLeft(inMenu(find.byType(Divider)).first).dy),
+     );
+     expect(tester.takeException(), null);
+@@ -209,7 +170,10 @@ void main() {
+       ),
+       findsNothing,
+     );
+-    await tester.tap(inMenu(find.text(l10n.hideTimeoutProxies)));
++    final hide = inMenu(find.text(l10n.hideTimeoutProxies));
++    await tester.ensureVisible(hide);
++    await tester.pumpAndSettle();
++    await tester.tap(hide);
+     await tester.pumpAndSettle();
+ 
+     expect(
+@@ -219,235 +183,6 @@ void main() {
+     expect(find.byType(PopupMenu), findsNothing);
+   });
+ 
+-  testWidgets('about view renders version and link sections', (tester) async {
+-    final container = containerFor(tester);
+-
+-    await tester.pumpWidget(
+-      UncontrolledProviderScope(
+-        container: container,
+-        child: const TestApp(child: AboutView()),
+-      ),
+-    );
+-    await tester.pump();
+-
+-    expect(find.byType(AboutView), findsOneWidget);
+-    expect(find.text('Telegram'), findsOneWidget);
+-    final neutralPlate = find.ancestor(
+-      of: find.byGlyph(AppGlyphs.code),
+-      matching: find.byWidgetPredicate(
+-        (widget) =>
+-            widget is SizedBox && widget.width == 40 && widget.height == 40,
+-      ),
+-    );
+-    expect(neutralPlate, findsOneWidget);
+-    expect(find.byType(GlyphBadge), findsNothing);
+-
+-    container
+-        .read(themeSettingProvider.notifier)
+-        .update((state) => state.copyWith(filledPrefixIcons: true));
+-    await tester.pump();
+-    expect(find.byType(GlyphBadge), findsNWidgets(6));
+-    expectVariedGlyphSections([4]);
+-    final hero = find.byWidgetPredicate(
+-      (widget) => widget.runtimeType.toString() == '_AboutHero',
+-    );
+-    expect(
+-      tester.getRect(hero).top,
+-      tester.getRect(find.byType(AppBar)).bottom + 12,
+-    );
+-    expect(tester.takeException(), null);
+-
+-    final scrollables = find.byType(Scrollable);
+-    if (scrollables.evaluate().isNotEmpty) {
+-      for (var index = 0; index < 4; index++) {
+-        await tester.drag(scrollables.first, const Offset(0, -400));
+-        await tester.pump();
+-      }
+-    }
+-    expect(tester.takeException(), null);
+-  });
+-
+-  group('about view update check', () {
+-    Future<ProviderContainer> pumpAbout(WidgetTester tester) async {
+-      final container = containerFor(tester, size: const Size(1400, 2000));
+-      await tester.pumpWidget(
+-        UncontrolledProviderScope(
+-          container: container,
+-          child: const TestApp(child: AboutView()),
+-        ),
+-      );
+-      await tester.pump();
+-      return container;
+-    }
+-
+-    testWidgets('spins while any check runs and only then', (tester) async {
+-      final container = await pumpAbout(tester);
+-
+-      expect(
+-        tester.widget<LoadingBar>(find.byType(LoadingBar)).active,
+-        isFalse,
+-      );
+-
+-      container.read(appUpdateStateProvider.notifier).value =
+-          const UpdateChecking(user: false);
+-      await tester.pump();
+-
+-      expect(tester.widget<LoadingBar>(find.byType(LoadingBar)).active, isTrue);
+-
+-      container.read(appUpdateStateProvider.notifier).value = const UpdateReady(
+-        'v9.9.9',
+-        '/tmp/update',
+-      );
+-      await tester.pump();
+-
+-      expect(
+-        tester.widget<LoadingBar>(find.byType(LoadingBar)).active,
+-        isFalse,
+-      );
+-    });
+-
+-    testWidgets('opens the update in front even with a stopped core', (
+-      tester,
+-    ) async {
+-      final container = await pumpAbout(tester);
+-      container.read(coreStatusProvider.notifier).value =
+-          CoreStatus.disconnected;
+-      container.read(appUpdateStateProvider.notifier).value = const UpdateReady(
+-        'v9.9.9',
+-        '/tmp/update',
+-      );
+-
+-      await tester.tap(find.text(currentAppLocalizations.checkUpdate));
+-      await tester.pumpAndSettle();
+-
+-      expect(
+-        find.text(currentAppLocalizations.installUpdate).hitTestable(),
+-        findsOneWidget,
+-      );
+-    });
+-
+-    testWidgets('opens the update card instead of asking again', (
+-      tester,
+-    ) async {
+-      final container = await pumpAbout(tester);
+-      container.read(appUpdateStateProvider.notifier).value = const UpdateReady(
+-        'v9.9.9',
+-        '/tmp/update',
+-      );
+-
+-      await tester.tap(find.text(currentAppLocalizations.checkUpdate));
+-      await tester.pumpAndSettle();
+-
+-      expect(find.text(currentAppLocalizations.installUpdate), findsOneWidget);
+-      expect(
+-        container.read(appUpdateStateProvider),
+-        isA<UpdateReady>(),
+-        reason: 'the check left the download alone',
+-      );
+-    });
+-  });
+-
+-  testWidgets('about view sets updates between the hero and more', (
+-    tester,
+-  ) async {
+-    final container = containerFor(tester, size: const Size(1400, 2000));
+-    await tester.pumpWidget(
+-      UncontrolledProviderScope(
+-        container: container,
+-        child: const TestApp(child: AboutView()),
+-      ),
+-    );
+-    await tester.pump();
+-    final l10n = currentAppLocalizations;
+-    final hero = find.byWidgetPredicate(
+-      (widget) => widget.runtimeType.toString() == '_AboutHero',
+-    );
+-    final update = tester.getRect(find.widgetWithText(ListHeader, l10n.update));
+-    expect(update.top, greaterThan(tester.getRect(hero).bottom));
+-    expect(
+-      update.bottom,
+-      lessThan(tester.getRect(find.text(l10n.autoCheckUpdate)).top),
+-    );
+-    expect(
+-      tester.getRect(find.text(l10n.autoCheckUpdate)).top,
+-      lessThan(tester.getRect(find.text(l10n.updateChannel)).top),
+-    );
+-    expect(
+-      tester.getRect(find.text(l10n.updateChannel)).bottom,
+-      lessThan(tester.getRect(find.widgetWithText(ListHeader, l10n.more)).top),
+-    );
+-    expect(find.byGlyph(AppGlyphs.autoCheckUpdate), findsOneWidget);
+-    expect(find.byGlyph(AppGlyphs.updateChannel), findsOneWidget);
+-    final titleStart = tester.getRect(find.text(l10n.project)).left;
+-    expect(tester.getRect(find.text(l10n.autoCheckUpdate)).left, titleStart);
+-    expect(tester.getRect(find.text(l10n.updateChannel)).left, titleStart);
+-    expect(container.read(appSettingProvider).autoCheckUpdate, isTrue);
+-    await tester.tap(
+-      find.descendant(
+-        of: find.widgetWithText(ListItem, l10n.autoCheckUpdate),
+-        matching: find.byType(Switch),
+-      ),
+-    );
+-    await tester.pumpAndSettle();
+-    expect(container.read(appSettingProvider).autoCheckUpdate, isFalse);
+-
+-    expect(
+-      container.read(appSettingProvider).updateChannel,
+-      UpdateChannel.stable,
+-    );
+-    await tester.tap(find.text(l10n.updateChannel));
+-    await tester.pumpAndSettle();
+-    await tester.tap(find.text(l10n.updateChannelPre));
+-    await tester.pumpAndSettle();
+-    expect(container.read(appSettingProvider).updateChannel, UpdateChannel.pre);
+-    expect(find.text(l10n.updateChannelPre), findsOneWidget);
+-    expect(tester.takeException(), null);
+-  });
+-
+-  testWidgets('about view shows progress while checking for updates', (
+-    tester,
+-  ) async {
+-    final container = containerFor(tester);
+-    final originalAdapter = request.dio.httpClientAdapter;
+-    addTearDown(() => request.dio.httpClientAdapter = originalAdapter);
+-    final adapter = _PendingAdapter();
+-    request.dio.httpClientAdapter = adapter;
+-
+-    await tester.pumpWidget(
+-      UncontrolledProviderScope(
+-        container: container,
+-        child: const TestApp(child: AboutView()),
+-      ),
+-    );
+-    await tester.pump();
+-    expect(tester.widget<LoadingBar>(find.byType(LoadingBar)).active, isFalse);
+-
+-    await tester.tap(find.text('Check for updates'));
+-    await tester.pump();
+-    expect(tester.widget<LoadingBar>(find.byType(LoadingBar)).active, isTrue);
+-
+-    await tester.tap(find.text('Check for updates'));
+-    await tester.pump(const Duration(milliseconds: 100));
+-    expect(adapter.requests, 1);
+-
+-    adapter.response.complete(
+-      ResponseBody.fromString(
+-        jsonEncode({'tag_name': 'v0.0.0'}),
+-        200,
+-        headers: {
+-          Headers.contentTypeHeader: [Headers.jsonContentType],
+-        },
+-      ),
+-    );
+-    await tester.pump();
+-    await tester.pump(const Duration(seconds: 1));
+-    await tester.pumpAndSettle();
+-
+-    expect(tester.widget<LoadingBar>(find.byType(LoadingBar)).active, isFalse);
+-    expect(find.text('The app is already up to date'), findsOneWidget);
+-    expect(tester.takeException(), null);
+-  });
+-
+   testWidgets('scripts view lists scripts and offers the add menu', (
+     tester,
+   ) async {
+diff --git a/test/widgets/update_dialog_test.dart b/test/widgets/update_dialog_test.dart
+index 481b605a48138c18709a04365000460eed398daa..c6a3be6da8c76cf93537e15c2b19e8039f570a0d 100644
+--- a/test/widgets/update_dialog_test.dart
++++ b/test/widgets/update_dialog_test.dart
+@@ -132,12 +132,11 @@ Future<ProviderContainer> pumpApp(
+   final container = ProviderContainer();
+   addTearDown(container.dispose);
+   globalState.container = container;
+-  // appSettingProvider is autoDispose; in the app `configProvider` keeps it
+-  // alive, so the test has to hold a listener or edits are dropped.
+   container.listen(appSettingProvider, (_, _) {}, fireImmediately: true);
+   container
+-      .read(viewSizeProvider.notifier)
+-      .update((_) => const Size(1200, 800));
++      .read(appSettingProvider.notifier)
++      .update((state) => state.copyWith(autoCheckUpdate: true));
++  container.read(viewSizeProvider.notifier).value = const Size(1200, 800);
+ 
+   await tester.pumpWidget(
+     UncontrolledProviderScope(
 diff --git a/tool/hooks/mitm_links.txt b/tool/hooks/mitm_links.txt
 index 3d5dc43de273e77752ad418bbc1ce9d585e09627..e8c0f6c31014897bfee18c8fc4d1e4fbf59b77c7 100644
 --- a/tool/hooks/mitm_links.txt
