@@ -75,6 +75,17 @@ def verify(path, version, prior_code, signed=True):
 # TC-owned files are locked byte for byte. Shared upstream files must keep
 # these connections even after a successful three-way merge.
 TC_HOOKS = {
+    'lib/application.dart': ['tcIncomingLabel(url)'],
+    'lib/common/print.dart': ['tcRedact(error.toString())', "tcRedact('[APP] $text')"],
+    'lib/core/error_message.dart': ['tcRedact(_message('],
+    'lib/plugins/app.dart': ["'tcArchive'", "'tcCopySubscription'"],
+    'lib/providers/action.dart': ["part 'actions/tc_subscription.dart';"],
+    'lib/views/logs.dart': ['tcRedact(log.payload)'],
+    'lib/providers/actions/system.dart': ['native.tcCopySubscription(url)', 'app?.tcArchive(path)'],
+    'lib/views/profiles/profiles.dart': ['.tcCopySubscription(profile.url)'],
+    'android/app/src/main/kotlin/com/follow/clash/MainActivity.kt': ['setRecentsScreenshotEnabled(false)'],
+    'android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt': [
+        'ClipDescription.EXTRA_IS_SENSITIVE', 'tcArchive(GlobalState.application, path)', 'tcCopySubscription'],
     'lib/views/tools.dart': ['const TcQuickRow()', 'widget: const TcResults()', 'widget: const TcNetwork()',
                              'widget: const TcBackups()', 'widget: const TcCenter()', 'const TcMotionItem()'],
     'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,',
@@ -82,12 +93,12 @@ TC_HOOKS = {
     'lib/views/proxies/card.dart': ['DelayTestPhase.running => TcDelayIndicator(size: slot)',
                                     'tcStars: tcToggle(s.tcStars, starKey)', 'tcParsePick(starKey, id)'],
     'lib/views/proxies/list.dart': ['const TcDelayIndicator(size: 24)'],
-    'lib/views/tc_shortcuts.dart': ['const TcPicks()', 'const TcLooks()', 'const TcSubscriptions()', 'tcQuotas('],
+    'lib/views/tc_shortcuts.dart': ['const TcPicks()', 'const TcLooks()', 'const TcSubscriptions()', 'tcQuotas(', '.tcRefreshPicks(', 'l.tcRefreshHint'],
     'lib/views/tc_picks.dart': ['action.tcTestSaved', 'context.appLocalizations.tcReturnPick', 'action.tcClearRecent'],
     'lib/views/tc_looks.dart': ['l.tcSaveLook', 'l.tcUndoLook', 'l.tcPickLook', 'TcMotionPreview('],
     'lib/views/tc_results.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'l.tcRetryOnce',
                                  'TcOrder.steady:', 'metrics.summary()', 'l.tcFast', '_Trend('],
-    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'TcSummary('],
+    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'TcSummary(', 'TcThroughput('],
     'lib/views/dashboard/widgets/service_status.dart': ['TcDelayIndicator(size: 18, otherPage: true)'],
     'lib/views/proxies/proxies.dart': ['BaseNavigator.push(context, const TcPicks())',
                                       'onPressed: () => showTcMotion(context, ref)',
@@ -96,13 +107,13 @@ TC_HOOKS = {
     'lib/views/about.dart': ['widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
     'lib/views/theme.dart': ['TcAppearanceItem('],
     'lib/views/backup_and_restore.dart': ['widget: const TcBackups()', '_localSnapshots(),'],
-    'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check('],
+    'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check(', '.tcArchive(file.path)', 'update.matchesArchive('],
     'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
     'lib/providers/actions/proxies.dart': [
         'tcMetrics.record(', 'tcMetrics.finish()', 'tcProbeBatches(', '_manualTest(groups, page: page)',
-        'tcRecent.value = tcRecordPick(', 'tcSavedBatches(', 'result.value == -1', '.tcRetryOnce)',
+         'Future<bool> tcTestSaved()', 'tcRecent.value = tcRecordPick(', 'tcSavedBatches(', 'result.value == -1', '.tcRetryOnce)',
         'unawaited(tcRetryFailed())', 'await _runDelayTests(batches, full: true)'],
-    'lib/providers/actions/profiles.dart': ['protect(TcReason.profile)', 'validate: _guarded(profile)'],
+    'lib/providers/actions/profiles.dart': ['protect(TcReason.profile)', 'validate: _guarded(profile)', '_tcImports.run(', '_tcOfferRefresh(', '_tcRefreshPicks(', 'tcSameSubscription('],
     'lib/providers/actions/scripts.dart': ['protect(TcReason.script)'],
     'lib/providers/actions/backup.dart': ['TcSnapshots(', 'safetyCopy: true', 'await capture(TcReason.restore)'],
 }
@@ -115,7 +126,9 @@ TC_LABELS = ('tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
              'tcLow', 'tcSoon', 'tcEnded', 'tcLeft', 'tcNoInfo', 'tcBudget',
              'tcLooks', 'tcSaveLook', 'tcPickLook', 'tcApplyLook', 'tcSavedLooks', 'tcUndoLook',
              'tcRetryOnce', 'tcRetryHint', 'tcFast', 'tcSteady', 'tcDelta', 'tcSpread', 'tcMedian',
-             'tcPrivateCopy', 'tcPrivacyHint', 'tcTrend', 'tcOnlyBad', 'tcOnlyGood', 'tcShortcuts')
+             'tcPrivateCopy', 'tcPrivacyHint', 'tcTrend', 'tcOnlyBad', 'tcOnlyGood', 'tcShortcuts',
+             'tcRefreshPicks', 'tcRefreshHint', 'tcProbeSkipped', 'tcAlreadyAdded', 'tcReuseOriginal',
+             'tcKeyMismatch', 'tcDuplicatesSkipped', 'tcLightTest', 'tcLightHint', 'tcFirstByte', 'tcElapsed')
 
 
 def require_tc_features(read):

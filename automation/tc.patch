@@ -101,6 +101,144 @@ index 1349f737bb35ffb8d4013f7d0db95225e494c24b..bd4301ed2744491b5e581c426218cea9
      <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
  
      <application
+diff --git a/android/app/src/main/kotlin/com/follow/clash/MainActivity.kt b/android/app/src/main/kotlin/com/follow/clash/MainActivity.kt
+index a3c55886cb26986c66e28c680c0b45e6c383e4e4..796217fd022d42ec57ae905b1b3f60bc6bc0dcb9 100644
+--- a/android/app/src/main/kotlin/com/follow/clash/MainActivity.kt
++++ b/android/app/src/main/kotlin/com/follow/clash/MainActivity.kt
+@@ -1,5 +1,7 @@
+ package com.follow.clash
+ 
++import android.os.Build
++import android.os.Bundle
+ import com.follow.clash.plugins.AppPlugin
+ import com.follow.clash.plugins.BatteryPlugin
+ import com.follow.clash.plugins.LinkPlugin
+@@ -9,6 +11,13 @@ import io.flutter.embedding.android.FlutterActivity
+ import io.flutter.embedding.engine.FlutterEngine
+ 
+ class MainActivity : FlutterActivity() {
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        if (Build.VERSION.SDK_INT >= 33) {
++            setRecentsScreenshotEnabled(false)
++        }
++    }
++
+     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+         super.configureFlutterEngine(flutterEngine)
+         flutterEngine.plugins.add(AppPlugin())
+diff --git a/android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt b/android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt
+index b26cc58da000991d09eb4dc7d0a82d42e79a9505..c168ee353e60a833ee6080737ee1e5c1913a0893 100644
+--- a/android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt
++++ b/android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt
+@@ -3,6 +3,9 @@ package com.follow.clash.plugins
+ import android.app.Activity
+ import android.app.UiModeManager
+ import android.content.BroadcastReceiver
++import android.content.ClipData
++import android.content.ClipDescription
++import android.content.ClipboardManager
+ import android.content.Context
+ import android.content.Intent
+ import android.content.IntentFilter
+@@ -12,6 +15,7 @@ import android.net.ConnectivityManager
+ import android.os.Build
+ import android.os.Handler
+ import android.os.Looper
++import android.os.PersistableBundle
+ import android.provider.Settings
+ import androidx.core.view.OnApplyWindowInsetsListener
+ import androidx.core.view.ViewCompat
+@@ -151,6 +155,34 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware
+ 
+     override fun onMethodCall(call: MethodCall, result: Result) {
+         when (call.method) {
++            "tcArchive" -> reply(result) {
++                val path = call.arguments as? String
++                if (path == null) null else runCatching {
++                    tcArchive(GlobalState.application, path)
++                }.getOrNull()
++            }
++            "tcCopySubscription" -> {
++                val value = call.arguments as? String
++                val host = activity
++                if (value.isNullOrBlank() || host == null) {
++                    result.success(false)
++                    return
++                }
++                result.success(runCatching {
++                    val clipboard = host.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
++                    val clip = ClipData.newPlainText("TC", value)
++                    if (Build.VERSION.SDK_INT >= 24) {
++                        val key = if (Build.VERSION.SDK_INT >= 33) {
++                            ClipDescription.EXTRA_IS_SENSITIVE
++                        } else {
++                            "android.content.extra.IS_SENSITIVE"
++                        }
++                        clip.description.extras = PersistableBundle().apply { putBoolean(key, true) }
++                    }
++                    clipboard.setPrimaryClip(clip)
++                    true
++                }.getOrDefault(false))
++            }
+             "watchNetwork" -> {
+                 if (call.arguments == true) networkWatcher?.start() else networkWatcher?.stop()
+                 result.success(true)
+diff --git a/android/app/src/main/kotlin/com/follow/clash/plugins/TcArchive.kt b/android/app/src/main/kotlin/com/follow/clash/plugins/TcArchive.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4a4836b7217585498b763f08c19a480c36b5bee
+--- /dev/null
++++ b/android/app/src/main/kotlin/com/follow/clash/plugins/TcArchive.kt
+@@ -0,0 +1,49 @@
++package com.follow.clash.plugins
++
++import android.content.Context
++import android.content.pm.PackageManager
++import android.os.Build
++import java.io.File
++import java.security.MessageDigest
++
++/** Read the actual APK from TC's private download staging area before export. */
++@Suppress("DEPRECATION")
++internal fun tcArchive(context: Context, path: String): Map<String, Any>? {
++    val file = File(path).canonicalFile
++    val folder = file.parentFile ?: return null
++    if (folder.parentFile != context.cacheDir.canonicalFile ||
++        !folder.name.startsWith("tc-update-") ||
++        file.extension != "apk" || !file.isFile
++    ) return null
++
++    val flags = if (Build.VERSION.SDK_INT >= 28) {
++        PackageManager.GET_SIGNING_CERTIFICATES
++    } else {
++        PackageManager.GET_SIGNATURES
++    }
++    val pm = context.packageManager
++    val apk = pm.getPackageArchiveInfo(file.path, flags) ?: return null
++    if (apk.packageName != context.packageName) return null
++    val installed = pm.getPackageInfo(context.packageName, flags)
++    val candidate = (if (Build.VERSION.SDK_INT >= 28) {
++        apk.signingInfo?.apkContentsSigners
++    } else {
++        apk.signatures
++    })?.singleOrNull() ?: return null
++    val original = (if (Build.VERSION.SDK_INT >= 28) {
++        installed.signingInfo?.apkContentsSigners
++    } else {
++        installed.signatures
++    })?.singleOrNull() ?: return null
++    if (original != candidate) return null
++    val digest = MessageDigest.getInstance("SHA-256").digest(candidate.toByteArray())
++    val code = if (Build.VERSION.SDK_INT >= 28) apk.longVersionCode else apk.versionCode.toLong()
++    val current = if (Build.VERSION.SDK_INT >= 28) installed.longVersionCode else installed.versionCode.toLong()
++    if (code <= current) return null
++    return mapOf(
++        "package" to apk.packageName,
++        "version" to (apk.versionName ?: return null),
++        "code" to code,
++        "certificate" to digest.joinToString("") { "%02x".format(it.toInt() and 255) }
++    )
++}
 diff --git a/android/app/src/main/res/drawable/ic_launcher_art.xml b/android/app/src/main/res/drawable/ic_launcher_art.xml
 index 0af4f8a9bed56f343ce2d1f6af86c9c9c26d63b9..2fbd594b4a896640c714ec77ea3e7fba69347d9b 100644
 --- a/android/app/src/main/res/drawable/ic_launcher_art.xml
@@ -4486,6 +4624,53 @@ z8TY3iDwk55kxS>QHfk}G)G{Kn%GvQJh22x%5jfSiebcbcqJC8ltsi5Y1><nhm};jR
 zd%|7#%Q{0e7hE26N~d-FaiW|vID^vR1hC4vO09G4AQ2g_SKW00?Tg}J>xX+r05&0V
 xOLgq2B6uLdn4108;M1ay_JCDgVJFEj!_rkF*yyB_+bOL1JNF3f<ICK@{{WKMc|`yK
 
+diff --git a/android/app/src/main/res/xml/backup_rules.xml b/android/app/src/main/res/xml/backup_rules.xml
+index 25221571ba5cb7841abe4fb63943b6d866918aa4..a5a956c318e008db4cf2d5c32ac9e05ba475e45b 100644
+--- a/android/app/src/main/res/xml/backup_rules.xml
++++ b/android/app/src/main/res/xml/backup_rules.xml
+@@ -1,7 +1,13 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <full-backup-content>
+-    <exclude domain="file" path="usage.sqlite" />
+-    <exclude domain="file" path="usage.sqlite-wal" />
+-    <exclude domain="file" path="usage.sqlite-shm" />
+-    <exclude domain="file" path="usage.sqlite-journal" />
++    <!-- Keep subscriptions, scripts, preferences and databases out of cloud backups. -->
++    <exclude domain="root" path="." />
++    <exclude domain="file" path="." />
++    <exclude domain="database" path="." />
++    <exclude domain="sharedpref" path="." />
++    <exclude domain="external" path="." />
++    <exclude domain="device_root" path="." />
++    <exclude domain="device_file" path="." />
++    <exclude domain="device_database" path="." />
++    <exclude domain="device_sharedpref" path="." />
+ </full-backup-content>
+diff --git a/android/app/src/main/res/xml/data_extraction_rules.xml b/android/app/src/main/res/xml/data_extraction_rules.xml
+index 06686358573eeff212ff220ac78163ed3d184575..cf4f49518550a3a8beee29163541e9bfd06ce321 100644
+--- a/android/app/src/main/res/xml/data_extraction_rules.xml
++++ b/android/app/src/main/res/xml/data_extraction_rules.xml
+@@ -1,10 +1,16 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <data-extraction-rules>
+     <cloud-backup>
+-        <exclude domain="file" path="usage.sqlite" />
+-        <exclude domain="file" path="usage.sqlite-wal" />
+-        <exclude domain="file" path="usage.sqlite-shm" />
+-        <exclude domain="file" path="usage.sqlite-journal" />
++        <!-- Keep subscriptions, scripts, preferences and databases out of cloud backups. -->
++        <exclude domain="root" path="." />
++        <exclude domain="file" path="." />
++        <exclude domain="database" path="." />
++        <exclude domain="sharedpref" path="." />
++        <exclude domain="external" path="." />
++        <exclude domain="device_root" path="." />
++        <exclude domain="device_file" path="." />
++        <exclude domain="device_database" path="." />
++        <exclude domain="device_sharedpref" path="." />
+     </cloud-backup>
+     <device-transfer>
+         <exclude domain="file" path="usage.sqlite" />
 diff --git a/android/common/src/main/res/values/strings.xml b/android/common/src/main/res/values/strings.xml
 index 1e795f3c454f8d6e23ddfb68ea3f1d339c59b0a7..a423741d1e4b56ed0577ff09dcd1e683ed70fe69 100644
 --- a/android/common/src/main/res/values/strings.xml
@@ -4508,11 +4693,22 @@ index cda69cf8587536ba8d63ed23cdd410adbae97acd..85e418e284d3ac27f74da091dd4c2fdc
  android.newDsl=true
 +force-version-code-ignoring-abi=true
 diff --git a/arb/intl_en.arb b/arb/intl_en.arb
-index 8996180152e27dd1dd8aeadae70dbd6776426515..7e69875707a5e8d3b3eaaa5fbc5f1c27b2cf100d 100644
+index 8996180152e27dd1dd8aeadae70dbd6776426515..c9e4bad4ad0d08c8cf8673319e07eea205706e50 100644
 --- a/arb/intl_en.arb
 +++ b/arb/intl_en.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "Refresh and test favorites",
++  "tcRefreshHint": "Test only favorites still in this subscription. Keep the current selection.",
++  "tcProbeSkipped": "Subscription saved. Check the connection before testing again.",
++  "tcAlreadyAdded": "Subscription already added",
++  "tcReuseOriginal": "Refresh the existing subscription? Keep its name, overrides and node selections without adding a copy.",
++  "tcKeyMismatch": "Different key. Check the existing profile before updating.",
++  "tcDuplicatesSkipped": "Duplicate subscriptions skipped",
++  "tcLightTest": "Quick download test",
++  "tcLightHint": "Tap to fetch 1 MiB from Cloudflare. Includes setup time and reflects the app connection, not peak node speed.",
++  "tcFirstByte": "First byte",
++  "tcElapsed": "Total time",
 +  "tcPins": "Quick picks",
 +  "tcStar": "Favorite",
 +  "tcUnstar": "Unfavorite",
@@ -4629,7 +4825,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..7e69875707a5e8d3b3eaaa5fbc5f1c27
    "rule": "Rule",
    "rules": "Rules",
    "global": "Global",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "Scan the code with your phone's camera and paste the link on the page that opens. Both devices need to be on the same network.",
    "sendFromPhoneNoNetwork": "This device is not connected to a local network",
    "sendFromPhonePermissionDenied": "Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app's settings.",
@@ -4638,7 +4834,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..7e69875707a5e8d3b3eaaa5fbc5f1c27
    "sendFromPhonePageHint": "Subscription link or proxy share link",
    "send": "Send",
    "sendFromPhonePageSent": "Sent. Confirm the import on the other device.",
-@@ -478,7 +591,7 @@
+@@ -478,7 +602,7 @@
    "actionDelayTest": "Test all delays",
    "actionUpdateProfiles": "Update profiles",
    "disclaimer": "Disclaimer",
@@ -4648,11 +4844,22 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..7e69875707a5e8d3b3eaaa5fbc5f1c27
    "disclaimerSoftwareContent": "The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.",
    "disclaimerNoServiceStatement": "The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.",
 diff --git a/arb/intl_es.arb b/arb/intl_es.arb
-index 77265b800dbb1471d5ff9f7c22bf761eb881594f..2f40488055f6499f58bce42aa240b45dfb86b10a 100644
+index 77265b800dbb1471d5ff9f7c22bf761eb881594f..9afbf7a6852e6242cc0f256babf707d34183e8d4 100644
 --- a/arb/intl_es.arb
 +++ b/arb/intl_es.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "Actualizar y probar favoritos",
++  "tcRefreshHint": "Prueba solo los favoritos que sigan en esta suscripción y conserva la selección.",
++  "tcProbeSkipped": "Suscripción guardada. Revisa la conexión y vuelve a probar.",
++  "tcAlreadyAdded": "Suscripción ya añadida",
++  "tcReuseOriginal": "¿Actualizar la suscripción? Conserva el nombre, las modificaciones y la selección de nodos sin crear una copia.",
++  "tcKeyMismatch": "La clave es distinta. Revisa el perfil existente.",
++  "tcDuplicatesSkipped": "Suscripciones duplicadas omitidas",
++  "tcLightTest": "Prueba rápida de descarga",
++  "tcLightHint": "Toca para descargar 1 MiB de Cloudflare. Incluye la conexión de la aplicación y no indica el máximo del nodo.",
++  "tcFirstByte": "Primer byte",
++  "tcElapsed": "Tiempo total",
 +  "tcPins": "Favoritos",
 +  "tcStar": "Favorito",
 +  "tcUnstar": "Quitar de favoritos",
@@ -4769,7 +4976,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..2f40488055f6499f58bce42aa240b45d
    "rule": "Regla",
    "rules": "Reglas",
    "global": "Global",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
    "sendFromPhoneNoNetwork": "Este dispositivo no está conectado a una red local",
    "sendFromPhonePermissionDenied": "Para recibir un enlace desde el teléfono, FlClash necesita el permiso Dispositivos cercanos, que le da acceso a la red local. Actívalo en los ajustes de la aplicación.",
@@ -4778,7 +4985,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..2f40488055f6499f58bce42aa240b45d
    "sendFromPhonePageHint": "Enlace de suscripción o enlace para compartir un proxy",
    "send": "Enviar",
    "sendFromPhonePageSent": "Enviado. Confirma la importación en el otro dispositivo.",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "Probar la latencia de todos",
    "actionUpdateProfiles": "Actualizar perfiles",
    "disclaimer": "Aviso legal",
@@ -4788,11 +4995,22 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..2f40488055f6499f58bce42aa240b45d
    "disclaimerSoftwareContent": "El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.",
    "disclaimerNoServiceStatement": "El Software en sí no proporciona ningún servidor proxy, nodo, suscripción ni servicio de acceso a la red, y no mantiene ninguna relación de asociación, representación ni garantía con ningún proveedor de dichos servicios.",
 diff --git a/arb/intl_fr.arb b/arb/intl_fr.arb
-index 9457035395a0021fbfc460e8c4e80b951d33a4b3..020490a0c88dbf7921a9b51c5db37b7587b9cdfb 100644
+index 9457035395a0021fbfc460e8c4e80b951d33a4b3..ca76795b31fcbf6f8bffc047fa68ac7845897b04 100644
 --- a/arb/intl_fr.arb
 +++ b/arb/intl_fr.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "Actualiser et tester les favoris",
++  "tcRefreshHint": "Teste seulement les favoris encore présents dans cet abonnement et conserve la sélection.",
++  "tcProbeSkipped": "Abonnement enregistré. Vérifiez la connexion et réessayez.",
++  "tcAlreadyAdded": "Abonnement déjà ajouté",
++  "tcReuseOriginal": "Actualiser cet abonnement en conservant son nom, ses réglages et les nœuds choisis, sans créer de copie ?",
++  "tcKeyMismatch": "La clé diffère. Vérifiez le profil existant.",
++  "tcDuplicatesSkipped": "Abonnements en double ignorés",
++  "tcLightTest": "Test de téléchargement rapide",
++  "tcLightHint": "Touchez pour télécharger 1 Mio depuis Cloudflare. Le débit inclut la connexion de l’application et diffère du débit maximal du nœud.",
++  "tcFirstByte": "Premier octet",
++  "tcElapsed": "Temps total",
 +  "tcPins": "Accès rapide",
 +  "tcStar": "Favori",
 +  "tcUnstar": "Retirer des favoris",
@@ -4909,7 +5127,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..020490a0c88dbf7921a9b51c5db37b75
    "rule": "Règle",
    "rules": "Règles",
    "global": "Global",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "Scannez le code avec l'appareil photo du téléphone, puis collez le lien dans la page qui s'ouvre. Les deux appareils doivent être sur le même réseau.",
    "sendFromPhoneNoNetwork": "Cet appareil n'est connecté à aucun réseau local",
    "sendFromPhonePermissionDenied": "Pour recevoir un lien depuis le téléphone, FlClash a besoin de l'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l'application.",
@@ -4918,7 +5136,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..020490a0c88dbf7921a9b51c5db37b75
    "sendFromPhonePageHint": "Lien d'abonnement ou lien de partage de proxy",
    "send": "Envoyer",
    "sendFromPhonePageSent": "Envoyé. Confirmez l'importation sur l'autre appareil.",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "Tester tous les délais",
    "actionUpdateProfiles": "Mettre à jour les profils",
    "disclaimer": "Avertissement",
@@ -4928,11 +5146,22 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..020490a0c88dbf7921a9b51c5db37b75
    "disclaimerSoftwareContent": "Le Logiciel est un client proxy réseau open source construit sur le cœur Concord. Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.",
    "disclaimerNoServiceStatement": "Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.",
 diff --git a/arb/intl_ja.arb b/arb/intl_ja.arb
-index 64c0b05acff37893442ce80ea6303c093bd67a7d..f812296c70636229cf880a9c237a306c856d5ab5 100644
+index 64c0b05acff37893442ce80ea6303c093bd67a7d..ded4e7264e7fdda72be61919bf32d49956b0dd22 100644
 --- a/arb/intl_ja.arb
 +++ b/arb/intl_ja.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "更新してお気に入りのみ測定",
++  "tcRefreshHint": "この購読に残っているお気に入りのみ測定します。選択は維持されます。",
++  "tcProbeSkipped": "購読を保存しました。接続を確認して再測定してください。",
++  "tcAlreadyAdded": "登録済みの購読です",
++  "tcReuseOriginal": "既存の購読を更新しますか？名前、上書き、ノード選択を維持し、複製は作成しません。",
++  "tcKeyMismatch": "鍵が異なります。既存の設定を確認してください。",
++  "tcDuplicatesSkipped": "重複する購読をスキップ",
++  "tcLightTest": "小容量のダウンロードテスト",
++  "tcLightHint": "タップで Cloudflare から 1 MiB を取得。接続時間を含むアプリの通信速度で、ノードの最高速度とは異なります。",
++  "tcFirstByte": "最初のバイト",
++  "tcElapsed": "合計時間",
 +  "tcPins": "よく使うノード",
 +  "tcStar": "お気に入り",
 +  "tcUnstar": "お気に入りを解除",
@@ -5049,7 +5278,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f812296c70636229cf880a9c237a306c
    "rule": "ルール",
    "rules": "ルール",
    "global": "グローバル",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
    "sendFromPhoneNoNetwork": "このデバイスはローカルネットワークに接続されていません",
    "sendFromPhonePermissionDenied": "スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。",
@@ -5058,7 +5287,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f812296c70636229cf880a9c237a306c
    "sendFromPhonePageHint": "サブスクリプションリンクまたはプロキシ共有リンク",
    "send": "送信",
    "sendFromPhonePageSent": "送信しました。もう一方のデバイスでインポートを確認してください。",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "すべての遅延をテスト",
    "actionUpdateProfiles": "プロファイルを更新",
    "disclaimer": "免責事項",
@@ -5068,11 +5297,22 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f812296c70636229cf880a9c237a306c
    "disclaimerSoftwareContent": "本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。",
    "disclaimerNoServiceStatement": "本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。",
 diff --git a/arb/intl_ko.arb b/arb/intl_ko.arb
-index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..84d15859282bc163aebff067ce3908fdcfb36b4e 100644
+index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..28036c0146261ea91ba76d231fd8a5c31e5d7bd6 100644
 --- a/arb/intl_ko.arb
 +++ b/arb/intl_ko.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "새로고침 후 즐겨찾기만 테스트",
++  "tcRefreshHint": "이 구독에 남은 즐겨찾기만 테스트하며 선택은 유지합니다.",
++  "tcProbeSkipped": "구독을 저장했습니다. 연결을 확인한 후 다시 테스트하세요.",
++  "tcAlreadyAdded": "이미 추가된 구독",
++  "tcReuseOriginal": "기존 구독을 업데이트할까요? 이름, 재정의 및 노드 선택을 유지하며 복사본은 만들지 않습니다.",
++  "tcKeyMismatch": "키가 다릅니다. 기존 프로필을 확인하세요.",
++  "tcDuplicatesSkipped": "중복 구독 건너뜀",
++  "tcLightTest": "간편 다운로드 테스트",
++  "tcLightHint": "탭하면 Cloudflare에서 1 MiB를 받습니다. 연결 시간을 포함한 앱의 속도이며 노드 최고 속도와 다릅니다.",
++  "tcFirstByte": "첫 바이트",
++  "tcElapsed": "총 시간",
 +  "tcPins": "자주 쓰는 노드",
 +  "tcStar": "즐겨찾기",
 +  "tcUnstar": "즐겨찾기 해제",
@@ -5189,7 +5429,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..84d15859282bc163aebff067ce3908fd
    "rule": "규칙",
    "rules": "규칙",
    "global": "전역",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
    "sendFromPhoneNoNetwork": "이 기기는 로컬 네트워크에 연결되어 있지 않습니다",
    "sendFromPhonePermissionDenied": "휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 '근처 기기' 권한이 필요합니다. 앱 설정에서 켜 주세요.",
@@ -5198,7 +5438,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..84d15859282bc163aebff067ce3908fd
    "sendFromPhonePageHint": "구독 링크 또는 프록시 공유 링크",
    "send": "보내기",
    "sendFromPhonePageSent": "보냈습니다. 다른 기기에서 가져오기를 확인하세요.",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "모든 지연 테스트",
    "actionUpdateProfiles": "프로필 업데이트",
    "disclaimer": "면책 조항",
@@ -5208,11 +5448,22 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..84d15859282bc163aebff067ce3908fd
    "disclaimerSoftwareContent": "본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.",
    "disclaimerNoServiceStatement": "본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.",
 diff --git a/arb/intl_ru.arb b/arb/intl_ru.arb
-index a4e52165d8ebf5a0e276e99640e9ba21708be962..89780f98bc069464b4ef569c25a95c1fb8250d0a 100644
+index a4e52165d8ebf5a0e276e99640e9ba21708be962..27ae712f466fabaa4473914de2060ba145e80d75 100644
 --- a/arb/intl_ru.arb
 +++ b/arb/intl_ru.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "Обновить и проверить избранное",
++  "tcRefreshHint": "Проверяются только оставшиеся в подписке избранные узлы. Выбор сохраняется.",
++  "tcProbeSkipped": "Подписка сохранена. Проверьте соединение и повторите тест.",
++  "tcAlreadyAdded": "Подписка уже добавлена",
++  "tcReuseOriginal": "Обновить подписку? Имя, переопределения и выбор узлов сохранятся. Копия не создаётся.",
++  "tcKeyMismatch": "Ключ отличается. Проверьте текущий профиль.",
++  "tcDuplicatesSkipped": "Пропущено повторных подписок",
++  "tcLightTest": "Быстрый тест загрузки",
++  "tcLightHint": "Нажмите, чтобы скачать 1 МиБ с Cloudflare. Замер учитывает время подключения приложения, это не пиковая скорость узла.",
++  "tcFirstByte": "Первый байт",
++  "tcElapsed": "Всего",
 +  "tcPins": "Быстрый выбор",
 +  "tcStar": "В избранное",
 +  "tcUnstar": "Убрать из избранного",
@@ -5329,7 +5580,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..89780f98bc069464b4ef569c25a95c1f
    "rule": "Правило",
    "rules": "Правила",
    "global": "Глобальный",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
    "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
    "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
@@ -5338,7 +5589,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..89780f98bc069464b4ef569c25a95c1f
    "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
    "send": "Отправить",
    "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "Проверить все задержки",
    "actionUpdateProfiles": "Обновить профили",
    "disclaimer": "Отказ от ответственности",
@@ -5348,11 +5599,22 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..89780f98bc069464b4ef569c25a95c1f
    "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
    "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
 diff --git a/arb/intl_zh.arb b/arb/intl_zh.arb
-index 478c2d571184c8f63ad6761dde6e29af6614f3f0..47a3191650f25703029f7fc4aaec0227b280e810 100644
+index 478c2d571184c8f63ad6761dde6e29af6614f3f0..13ac5abc01a3ff1df9716e4ddf9b6efe2c320d1d 100644
 --- a/arb/intl_zh.arb
 +++ b/arb/intl_zh.arb
-@@ -1,4 +1,117 @@
+@@ -1,4 +1,128 @@
  {
++  "tcRefreshPicks": "更新并仅测收藏",
++  "tcRefreshHint": "只测本订阅里仍可用的收藏节点，保留当前选择。",
++  "tcProbeSkipped": "订阅已保存，未能开始测速。请确认连接后再试。",
++  "tcAlreadyAdded": "这个订阅已添加",
++  "tcReuseOriginal": "更新已有订阅？将保留原名称、覆写和节点选择，不会创建副本。",
++  "tcKeyMismatch": "此订阅的密钥与原配置不同，请先在原配置中确认。",
++  "tcDuplicatesSkipped": "已跳过重复订阅",
++  "tcLightTest": "轻量下载实测",
++  "tcLightHint": "点按从 Cloudflare 下载 1 MiB。含连接耗时，反映应用当前网络体验，不代表单节点峰值。",
++  "tcFirstByte": "首字节",
++  "tcElapsed": "总耗时",
 +  "tcPins": "常用节点",
 +  "tcStar": "收藏",
 +  "tcUnstar": "取消收藏",
@@ -5469,7 +5731,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..47a3191650f25703029f7fc4aaec0227
    "rule": "规则",
    "rules": "规则",
    "global": "全局",
-@@ -132,7 +245,7 @@
+@@ -132,7 +256,7 @@
    "sendFromPhoneTip": "用手机相机扫描二维码，在打开的页面里粘贴链接。两台设备需要连在同一个网络。",
    "sendFromPhoneNoNetwork": "这台设备没有连接局域网",
    "sendFromPhonePermissionDenied": "从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。",
@@ -5478,7 +5740,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..47a3191650f25703029f7fc4aaec0227
    "sendFromPhonePageHint": "订阅链接或代理分享链接",
    "send": "发送",
    "sendFromPhonePageSent": "已发送，请在另一台设备上确认导入。",
-@@ -429,7 +542,7 @@
+@@ -429,7 +553,7 @@
    "actionDelayTest": "测试全部延迟",
    "actionUpdateProfiles": "更新全部配置",
    "disclaimer": "免责声明",
@@ -12021,6 +12283,38 @@ index 0000000000000000000000000000000000000000..345e5ce20096036da4a3beda8ddabebf
 +  <rect width="512" height="512" fill="url(#original)"/>
 +  <path fill="#fff" fill-rule="nonzero" d="M256,182.95 C250.199384,182.95 244.398769,183.262236 238.7,184.14 C235.667623,184.607068 232.664084,185.234261 229.65,185.94 C227.515375,186.439816 225.375462,186.979029 223.2,186.99 C221.266193,186.999752 219.304297,186.5921 217.5,185.87 C214.707125,184.75226 212.291859,182.881102 210,180.91 C205.881248,177.367687 202.161061,173.502589 198.4,169.66 C193.060277,164.204528 187.638166,158.794426 181.9,153.72 C178.247527,150.490012 174.467,147.396027 170.4,144.72 C168.461802,143.444694 166.458542,142.264313 164.3,141.37 C162.814283,140.754448 161.255001,140.274421 159.65,140.22 C158.289761,140.173878 156.896683,140.433451 155.67,141.02 C154.297684,141.676184 153.133617,142.74159 152.2,143.95 C150.885329,145.65162 150.027614,147.636801 149.32,149.66 C147.796296,154.016548 146.968561,158.549372 146.32,163.1 C145.430573,169.340669 144.87812,175.614821 144.53,181.9 C144.092104,189.806058 143.977521,197.729564 144.03,205.65 C144.066463,211.153182 144.183575,216.654881 144.45,222.15 C144.688485,227.06886 145.046609,231.982448 145.3,236.9 C145.389225,238.631593 145.465465,240.363678 145.46,242.1 C145.454314,243.906708 145.360165,245.718003 145.08,247.5 C144.76518,249.502424 144.215478,251.467853 143.56,253.39 C142.425028,256.718232 140.972921,259.916697 139.6,263.15 C138.212464,266.417724 136.905809,269.721031 135.87,273.12 C135.109563,275.615344 134.495105,278.162247 134.18,280.75 C133.907757,282.985754 133.858968,285.252 134.02,287.5 C134.184759,289.800021 134.569163,292.080942 135.12,294.32 C135.894209,297.467025 136.997202,300.531353 138.34,303.48 C140.345914,307.884783 142.886961,312.03142 145.68,315.99 C149.331487,321.16526 153.413673,326.019099 157.84,330.54 C163.26432,336.080217 169.205462,341.120438 175.52,345.62 C182.344102,350.482663 189.604297,354.713889 197.12,358.43 C203.940247,361.802245 210.970904,364.750296 218.22,367.04 C224.711327,369.090355 231.377812,370.612807 238.12,371.56 C244.041075,372.391837 250.020538,372.78 256,372.78 C261.979462,372.78 267.958925,372.391837 273.88,371.56 C280.622188,370.612807 287.288673,369.090355 293.78,367.04 C301.029096,364.750296 308.059753,361.802245 314.88,358.43 C322.395703,354.713889 329.655898,350.482663 336.48,345.62 C342.794538,341.120438 348.73568,336.080217 354.16,330.54 C358.586327,326.019099 362.668513,321.16526 366.32,315.99 C369.113039,312.03142 371.654086,307.884783 373.66,303.48 C375.002798,300.531353 376.105791,297.467025 376.88,294.32 C377.430837,292.080942 377.815241,289.800021 377.98,287.5 C378.141032,285.252 378.092243,282.985754 377.82,280.75 C377.504895,278.162247 376.890437,275.615344 376.13,273.12 C375.094191,269.721031 373.787536,266.417724 372.4,263.15 C371.027079,259.916697 369.574972,256.718232 368.44,253.39 C367.784522,251.467853 367.23482,249.502424 366.92,247.5 C366.639835,245.718003 366.545686,243.906708 366.54,242.1 C366.534535,240.363678 366.610775,238.631593 366.7,236.9 C366.953391,231.982448 367.311515,227.06886 367.55,222.15 C367.816425,216.654881 367.933537,211.153182 367.97,205.65 C368.022479,197.729564 367.907896,189.806058 367.47,181.9 C367.12188,175.614821 366.569427,169.340669 365.68,163.1 C365.031439,158.549372 364.203704,154.016548 362.68,149.66 C361.972386,147.636801 361.114671,145.65162 359.8,143.95 C358.866383,142.74159 357.702316,141.676184 356.33,141.02 C355.103317,140.433451 353.710239,140.173878 352.35,140.22 C350.744999,140.274421 349.185717,140.754448 347.7,141.37 C345.541458,142.264313 343.538198,143.444694 341.6,144.72 C337.533,147.396027 333.752473,150.490012 330.1,153.72 C324.361834,158.794426 318.939723,164.204528 313.6,169.66 C309.838939,173.502589 306.118752,177.367687 302,180.91 C299.708141,182.881102 297.292875,184.75226 294.5,185.87 C292.695703,186.5921 290.733807,186.999752 288.8,186.99 C286.624538,186.979029 284.484625,186.439816 282.35,185.94 C279.335916,185.234261 276.332377,184.607068 273.3,184.14 C267.601231,183.262236 261.800616,182.95 256,182.95 Z M194.1,269.44 C197.110486,269.366414 200.104042,269.767139 203,270.53 C206.105513,271.348063 209.098792,272.582567 211.92,274.12 C214.961429,275.777443 217.802875,277.786953 220.33,280.18 C222.602146,282.331596 224.620199,284.793238 225.93,287.63 C226.8695,289.664765 227.444607,291.892528 227.45,294.14 C227.454423,295.983313 227.075611,297.839885 226.25,299.49 C225.384037,301.220767 224.026533,302.724403 222.42,303.78 C220.289157,305.180104 217.720213,305.792001 215.16,306.12 C212.387558,306.475189 209.625354,306.497462 206.9,306.16 C203.713652,305.765457 200.577676,304.879189 197.58,303.63 C194.747399,302.449602 192.038287,300.945153 189.74,298.96 C187.457895,296.988824 185.580851,294.543689 184.06,291.9 C182.616247,289.390329 181.493488,286.701724 180.95,283.88 C180.630653,282.22199 180.511305,280.518019 180.74,278.83 C180.955169,277.241818 181.47843,275.667756 182.39,274.37 C183.409955,272.917942 184.916047,271.8118 186.54,271.04 C188.898465,269.919116 191.50552,269.503417 194.1,269.44 Z M323.08,271.04 C324.703953,271.8118 326.210045,272.917942 327.23,274.37 C328.14157,275.667756 328.664831,277.241818 328.88,278.83 C329.108695,280.518019 328.989347,282.22199 328.67,283.88 C328.126512,286.701724 327.003753,289.390329 325.56,291.9 C324.039149,294.543689 322.162105,296.988824 319.88,298.96 C317.581713,300.945153 314.872601,302.449602 312.04,303.63 C309.042324,304.879189 305.906348,305.765457 302.72,306.16 C299.994646,306.497462 297.232442,306.475189 294.46,306.12 C291.899787,305.792001 289.330843,305.180104 287.2,303.78 C285.593467,302.724403 284.235963,301.220767 283.37,299.49 C282.544389,297.839885 282.165577,295.983313 282.17,294.14 C282.175393,291.892528 282.7505,289.664765 283.69,287.63 C284.999801,284.793238 287.017854,282.331596 289.29,280.18 C291.817125,277.786953 294.658571,275.777443 297.7,274.12 C300.521208,272.582567 303.514487,271.348063 306.62,270.53 C309.515958,269.767139 312.509514,269.366414 315.52,269.44 C318.11448,269.503417 320.721535,269.919116 323.08,271.04 Z M262.17,319.97 C264.310727,320.213063 266.433178,320.560582 268.48,321.42 C269.651683,321.911965 270.798583,322.571674 271.47,323.61 C271.91045,324.291143 272.146283,325.13522 272.13,325.95 C272.107502,327.07579 271.603685,328.145649 270.99,329.11 C269.937253,330.764298 268.561186,332.108109 267.12,333.38 C265.62645,334.698104 264.062963,335.938967 262.37,337 C261.076658,337.810578 259.707752,338.516204 258.25,338.96 C257.122124,339.303369 255.941062,339.49 254.76,339.49 C253.578938,339.49 252.397876,339.303369 251.27,338.96 C249.812248,338.516204 248.443342,337.810578 247.15,337 C245.457037,335.938967 243.89355,334.698104 242.4,333.38 C240.958814,332.108109 239.582747,330.764298 238.53,329.11 C237.916315,328.145649 237.412498,327.07579 237.39,325.95 C237.373717,325.13522 237.60955,324.291143 238.05,323.61 C238.721417,322.571674 239.868317,321.911965 241.04,321.42 C243.086822,320.560582 245.209273,320.213063 247.35,319.97 C249.803989,319.691368 252.281995,319.55 254.76,319.55 C257.238005,319.55 259.716011,319.691368 262.17,319.97 Z"/>
 +</svg>
+diff --git a/lib/application.dart b/lib/application.dart
+index 56dd052221ec8bcafb0ef14d2a08e074c3481131..677c1381052c91e1896c751451c810749b391e74 100644
+--- a/lib/application.dart
++++ b/lib/application.dart
+@@ -3,6 +3,7 @@ import 'dart:io';
+ 
+ import 'package:fl_clash/bootstrap.dart';
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_privacy.dart';
+ import 'package:fl_clash/common/window.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/l10n/l10n.dart';
+@@ -86,15 +87,16 @@ class ApplicationState extends ConsumerState<Application> {
+   void _initLink() {
+     linkManager.initAppLinksListen((url) async {
+       unawaited(window?.show());
+-      final message = currentAppLocalizations.createProfileFromUrlTip(url);
+-      final parts = message.split(url);
++      final origin = tcIncomingLabel(url);
++      final message = currentAppLocalizations.createProfileFromUrlTip(origin);
++      final parts = message.split(origin);
+       final res = await dialogs.showMessage(
+         title: currentAppLocalizations.addProfile,
+         message: TextSpan(
+           children: [
+             TextSpan(text: parts.first),
+             TextSpan(
+-              text: url,
++              text: origin,
+               style: TextStyle(
+                 color: context.colorScheme.primary,
+                 decoration: TextDecoration.underline,
 diff --git a/lib/bootstrap.dart b/lib/bootstrap.dart
 index 509352c018e0834f637201a56fe187d9d5387996..27a3937350d67ab123527ff4173a06eb171d1775 100644
 --- a/lib/bootstrap.dart
@@ -12174,6 +12468,35 @@ index 3b2ec8abac36b433b1f52ff8a874a7e2846e9025..13a4059959c452ce06a30dee86cc0626
  const maxConcurrentImports = 4;
  const maxConcurrentIconLoads = 8;
  
+diff --git a/lib/common/print.dart b/lib/common/print.dart
+index 2511fd12076b2f783d1ef59a0e984c178379211c..89f5d860ccedf507f7df1f2f573c6ec1d29374f8 100644
+--- a/lib/common/print.dart
++++ b/lib/common/print.dart
+@@ -1,5 +1,6 @@
+ import 'package:dio/dio.dart';
+ import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/common/tc_privacy.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:flutter/widgets.dart';
+ 
+@@ -12,7 +13,7 @@ String compactError(Object error) {
+         ? 'DioException(${error.type.name}, HTTP $statusCode)'
+         : 'DioException(${error.type.name})';
+   }
+-  return error.toString();
++  return tcRedact(error.toString());
+ }
+ 
+ class CommonPrint {
+@@ -26,7 +27,7 @@ class CommonPrint {
+   }
+ 
+   void log(String? text, {LogLevel logLevel = LogLevel.info}) {
+-    final payload = '[APP] $text';
++    final payload = tcRedact('[APP] $text');
+     debugPrint(payload);
+     logPort?.call(Log.app(payload).copyWith(logLevel: logLevel));
+   }
 diff --git a/lib/common/request.dart b/lib/common/request.dart
 index d36d3c401dab665bba8b7c1474ce25a93a20490a..1c113dae54e3d1f2d2e3b23066891dd308f01f18 100644
 --- a/lib/common/request.dart
@@ -12353,6 +12676,157 @@ index 0000000000000000000000000000000000000000..a26a22359ec9d7d287ad409d9aab55c3
 +  if (body.isEmpty) throw const FormatException();
 +  return body;
 +}
+diff --git a/lib/common/tc_download_probe.dart b/lib/common/tc_download_probe.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..07ffd955ba428e44ad20bd44eecffe3fdad08b59
+--- /dev/null
++++ b/lib/common/tc_download_probe.dart
+@@ -0,0 +1,78 @@
++import 'dart:async';
++import 'dart:io';
++
++const tcSampleBytes = 1024 * 1024;
++final tcSampleUri = Uri.https('speed.cloudflare.com', '/__down', {
++  'bytes': '$tcSampleBytes',
++});
++
++class TcDownloadSample {
++  const TcDownloadSample(this.first, this.elapsed);
++  final Duration first;
++  final Duration elapsed;
++
++  // Bits per microsecond = decimal megabits per second, including setup.
++  double get mbps => tcSampleBytes * 8 / elapsed.inMicroseconds;
++}
++
++Future<TcDownloadSample> tcReadSample(
++  Stream<List<int>> stream, {
++  required int status,
++  required int size,
++  required String? mime,
++  required String? encoding,
++  required Duration Function() elapsed,
++}) async {
++  if (status != HttpStatus.ok ||
++      (size != -1 && size != tcSampleBytes) ||
++      mime != 'application/octet-stream' ||
++      (encoding != null && encoding.toLowerCase() != 'identity')) {
++    throw const FormatException('Invalid sample headers');
++  }
++  Duration? first;
++  var count = 0;
++  await for (final bytes in stream) {
++    if (bytes.isEmpty) continue;
++    first ??= elapsed();
++    count += bytes.length;
++    if (count > tcSampleBytes) throw const FormatException('Excess data');
++  }
++  final total = elapsed();
++  if (count != tcSampleBytes ||
++      first == null ||
++      first > total ||
++      total <= Duration.zero) {
++    throw const FormatException('Incomplete sample');
++  }
++  return TcDownloadSample(first, total);
++}
++
++/// One manual GET. No per-node tests, files, history or automatic retries.
++Future<TcDownloadSample> tcDownloadProbe(HttpClient client) async {
++  final watch = Stopwatch()..start();
++  Future<TcDownloadSample> measure() async {
++    client.badCertificateCallback = (_, _, _) => false;
++    client.autoUncompress = false;
++    client.connectionTimeout = const Duration(seconds: 6);
++    final request = await client.getUrl(tcSampleUri);
++    request.followRedirects = false;
++    request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
++    request.headers.set(HttpHeaders.cacheControlHeader, 'no-cache, no-store');
++    final response = await request.close();
++    return tcReadSample(
++      response,
++      status: response.statusCode,
++      size: response.contentLength,
++      mime: response.headers.contentType?.mimeType,
++      encoding: response.headers.value(HttpHeaders.contentEncodingHeader),
++      elapsed: () => watch.elapsed,
++    );
++  }
++
++  try {
++    return await measure().timeout(const Duration(seconds: 15));
++  } finally {
++    watch.stop();
++    client.close(force: true);
++  }
++}
+diff --git a/lib/common/tc_imports.dart b/lib/common/tc_imports.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3d0e449a8f35e2c19a3b50d4ace36d7ce1fd871
+--- /dev/null
++++ b/lib/common/tc_imports.dart
+@@ -0,0 +1,61 @@
++import 'package:fl_clash/common/string.dart';
++import 'package:fl_clash/models/models.dart';
++
++/// Never fold paths, query parameters, case-sensitive tokens or URL fragments.
++/// A batch and a QR/clipboard import can overlap while downloads are pending.
++class TcImports {
++  final _pending = <String>{};
++
++  Future<void> run(
++    List<String> links,
++    List<Profile> profiles, {
++    required Future<void> Function(List<String> fresh) add,
++    required Future<void> Function(Profile original) offer,
++    required void Function(int count) skipped,
++    required void Function() busy,
++  }) async {
++    final single = links.length == 1;
++    final existing = <String, List<Profile>>{};
++    for (final p in profiles) {
++      final url = p.url.trim();
++      if (url.isNotEmpty) (existing[url] ??= []).add(p);
++    }
++    final owned = <String>{};
++    final fresh = <String>[];
++    var duplicates = 0;
++    try {
++      for (final raw in links) {
++        final link = raw.trim();
++        if (link.isShareLink) {
++          fresh.add(link);
++          continue;
++        }
++        if (!_pending.add(link)) {
++          if (single) return busy();
++          duplicates++;
++          continue;
++        }
++        owned.add(link);
++        final matches = existing[link];
++        if (matches == null) {
++          fresh.add(link);
++        } else if (single && matches.length == 1) {
++          await offer(matches.single);
++          return;
++        } else {
++          duplicates++;
++        }
++      }
++      if (fresh.isNotEmpty) await add(fresh);
++      if (duplicates > 0) skipped(duplicates);
++    } finally {
++      _pending.removeAll(owned);
++    }
++  }
++}
++
++bool tcSameSubscription(Profile? current, Profile original) =>
++    current != null &&
++    current.id == original.id &&
++    current.url == original.url &&
++    current.ageSecretKey == original.ageSecretKey;
 diff --git a/lib/common/tc_metrics.dart b/lib/common/tc_metrics.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..db2ddc77dd6f6fb844bf99aad7a5d2ec6d482adc
@@ -12536,7 +13010,7 @@ index 0000000000000000000000000000000000000000..3bec3083b8fba71b7f8f133863eb549d
 +}
 diff --git a/lib/common/tc_network.dart b/lib/common/tc_network.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572ecab7eab
+index 0000000000000000000000000000000000000000..5876aeacc9a6defc711daa93919dbcad170c186e
 --- /dev/null
 +++ b/lib/common/tc_network.dart
 @@ -0,0 +1,137 @@
@@ -12567,15 +13041,15 @@ index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572
 +        (m) => String.fromCharCodes(m[0]!.runes.map((r) => r - 0x1F1E6 + 65)),
 +      )
 +      .toSet();
-+  if (flags.isNotEmpty) return flags.length == 1 ? flags.first : null;
-+  final hits = [
++  final hits = <String>{
++    ...flags,
 +    for (final e in _countries.entries)
 +      if (RegExp(
 +        '(?:^|[^a-z])(?:${e.value})(?![a-z])',
 +        caseSensitive: false,
 +      ).hasMatch(label))
 +        e.key,
-+  ];
++  };
 +  return hits.length == 1 ? hits.first : null;
 +}
 +
@@ -12609,7 +13083,7 @@ index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572
 +    group: root.name,
 +    pick: pick,
 +    node: leaf,
-+    country: tcCountry(pick) ?? tcCountry(leaf),
++    country: tcCountry('$pick / $leaf'),
 +  );
 +}
 +
@@ -12676,6 +13150,47 @@ index 0000000000000000000000000000000000000000..ef5155b323028dea60c11b20428e4572
 +  } finally {
 +    client.close(force: true);
 +  }
++}
+diff --git a/lib/common/tc_privacy.dart b/lib/common/tc_privacy.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..7987b6a2e96cb0246905581e6fb275f88784f2f0
+--- /dev/null
++++ b/lib/common/tc_privacy.dart
+@@ -0,0 +1,35 @@
++import 'package:fl_clash/common/string.dart';
++
++/// Show the authority for consent, but never userinfo, tokens or share data.
++String tcIncomingLabel(String link) {
++  final uri = link.webUri;
++  if (uri != null) {
++    return '${Uri(scheme: uri.scheme, host: uri.host, port: uri.hasPort ? uri.port : null)}/…';
++  }
++  if (link.isShareLink) return '${link.split('://').first}://…';
++  return '…';
++}
++
++final _uri = RegExp(
++  r'\b[a-z][a-z0-9+.-]{0,30}(?:://|%3a%2f%2f)\S+',
++  caseSensitive: false,
++);
++final _field = RegExp(
++  r'''(?:^|[\s,"'{?&;])(?:authorization|proxy-authorization|cookie|set-cookie|password|passwd|passphrase|token|access[_-]?token|refresh[_-]?token|secret|private[_-]?key|api[_-]?key|ageSecretKey|uuid)["']?\s*[:=][^\r\n]*''',
++  caseSensitive: false,
++  multiLine: true,
++);
++final _privateKey = RegExp(r'AGE-SECRET-KEY-[A-Z0-9]+', caseSensitive: false);
++
++String tcRedact(String text) {
++  if (!text.contains(':') &&
++      !text.contains('=') &&
++      !text.contains('%') &&
++      !text.contains('-')) {
++    return text;
++  }
++  return text
++      .replaceAll(_uri, '…')
++      .replaceAll(_field, ' […]')
++      .replaceAll(_privateKey, '…');
 +}
 diff --git a/lib/common/tc_probes.dart b/lib/common/tc_probes.dart
 new file mode 100644
@@ -12747,10 +13262,10 @@ index 0000000000000000000000000000000000000000..234ac4554ed4675347f2d3f2ae8fe041
 +}
 diff --git a/lib/common/tc_quick.dart b/lib/common/tc_quick.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..a8079d5fe6593d3b6d203edc7739f86ddfbf0225
+index 0000000000000000000000000000000000000000..c6f734bd95a9418d8db0649f82a57b148d58b387
 --- /dev/null
 +++ b/lib/common/tc_quick.dart
-@@ -0,0 +1,159 @@
+@@ -0,0 +1,163 @@
 +import 'dart:convert';
 +import 'dart:math' as math;
 +
@@ -12860,7 +13375,11 @@ index 0000000000000000000000000000000000000000..a8079d5fe6593d3b6d203edc7739f86d
 +    final info = profile.subscriptionInfo;
 +    if (info == null || profile.type != ProfileType.url) return;
 +    if (info.total > 0 && info.download >= 0 && info.upload >= 0) {
-+      final left = math.max(0, info.total - info.upload - info.download);
++      // Subtract in stages so oversized counters cannot wrap to positive.
++      final left = math.max(
++        0,
++        math.max(0, info.total - info.upload) - info.download,
++      );
 +      remaining = left;
 +      low = left <= info.total ~/ 10;
 +    }
@@ -12912,10 +13431,10 @@ index 0000000000000000000000000000000000000000..a8079d5fe6593d3b6d203edc7739f86d
 +}
 diff --git a/lib/common/tc_release.dart b/lib/common/tc_release.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..f5a030ec3b4a6744bc549a00702c8a9dcc7920e6
+index 0000000000000000000000000000000000000000..91374c19d577abd81d2f93ab188f1fc51bac7643
 --- /dev/null
 +++ b/lib/common/tc_release.dart
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,123 @@
 +import 'dart:convert';
 +
 +import 'package:fl_clash/common/release_version.dart';
@@ -12959,6 +13478,17 @@ index 0000000000000000000000000000000000000000..f5a030ec3b4a6744bc549a00702c8a9d
 +  final String upstream;
 +  final String sha256;
 +  final Uri uri;
++
++  bool matchesArchive(Object? info) => switch (info) {
++    {
++      'package': tcPackage,
++      'version': final String name,
++      'code': final int number,
++      'certificate': tcCertificate,
++    } =>
++      number == build && name == version,
++    _ => false,
++  };
 +
 +  static TcRelease? parse(
 +    Object? data, {
@@ -13311,6 +13841,27 @@ index dd0864e938b80be3aa27d71accc8bbf578b10e12..5cb192b038812b76c3e0f6679eb2d013
    void _reconcileUnsorted(
      List<String> order,
      Set<String> rebuiltMembers,
+diff --git a/lib/core/error_message.dart b/lib/core/error_message.dart
+index 23e32b345a002b4463ed0c27d8e261e2d0f712a4..ac1fd43d17f34a7e1fe9e82c3f2dea62d8c89cad 100644
+--- a/lib/core/error_message.dart
++++ b/lib/core/error_message.dart
+@@ -1,6 +1,7 @@
+ import 'dart:async';
+ 
+ import 'package:fl_clash/common/exception.dart';
++import 'package:fl_clash/common/tc_privacy.dart';
+ import 'package:fl_clash/l10n/l10n.dart';
+ 
+ import 'api/errors.dart';
+@@ -33,7 +34,7 @@ Object _displayError(Object error) => switch (error) {
+ String userFacingErrorMessage(
+   Object error,
+   AppLocalizations appLocalizations,
+-) => _message(_displayError(error), appLocalizations);
++) => tcRedact(_message(_displayError(error), appLocalizations));
+ 
+ String _message(Object error, AppLocalizations appLocalizations) {
+   return networkErrorMessage(error, appLocalizations) ??
 diff --git a/lib/manager/app_manager.dart b/lib/manager/app_manager.dart
 index 22253558b3aa10432dae341e7e6cdfe8de4ae906..3d4625629fdebf6fdd6e6b4706d9c2767b1ae6fc 100644
 --- a/lib/manager/app_manager.dart
@@ -13513,16 +14064,35 @@ index e7a276ef1289dd04b1a745d4b83fc582dc1cf7ee..571249e6c5902ad8626b1c120f202d62
        theme: _theme(Brightness.light),
        darkTheme: _theme(Brightness.dark),
        localizationsDelegates: const [
+diff --git a/lib/plugins/app.dart b/lib/plugins/app.dart
+index e655680dc00ecec4207ba20c2539c0c8d92fcb03..9e32d077f7a75761d46db5caf0577adfe1252966 100644
+--- a/lib/plugins/app.dart
++++ b/lib/plugins/app.dart
+@@ -96,6 +96,13 @@ class App extends AppIconSource {
+     }
+   }
+ 
++  Future<Object?> tcArchive(String path) =>
++      methodChannel.invokeMethod<Object>('tcArchive', path);
++
++  Future<bool> tcCopySubscription(String value) async =>
++      await methodChannel.invokeMethod<bool>('tcCopySubscription', value) ??
++      false;
++
+   Future<bool?> moveTaskToBack() async {
+     return methodChannel.invokeMethod<bool>('moveTaskToBack');
+   }
 diff --git a/lib/providers/action.dart b/lib/providers/action.dart
-index 1123c271e8f14f5a266822f6195742fbdd4053f3..5a30496c167913494f09db9a9f507cc9aa20dbd2 100644
+index 1123c271e8f14f5a266822f6195742fbdd4053f3..bc867ff0722c41063fedabf9c50fc45cf9b42803 100644
 --- a/lib/providers/action.dart
 +++ b/lib/providers/action.dart
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,5 @@
 +import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/common/tc_imports.dart';
  import 'dart:async';
  import 'dart:convert';
  import 'dart:io';
-@@ -11,6 +12,9 @@ import 'package:fl_clash/models/custom_profile_import.dart';
+@@ -11,6 +13,9 @@ import 'package:fl_clash/models/custom_profile_import.dart';
  import 'package:fl_clash/models/custom_proxy_names.dart';
  import 'package:fl_clash/providers/app_data.dart';
  import 'package:fl_clash/common/common.dart';
@@ -13532,6 +14102,14 @@ index 1123c271e8f14f5a266822f6195742fbdd4053f3..5a30496c167913494f09db9a9f507cc9
  import 'package:fl_clash/common/macos_update.dart';
  import 'package:fl_clash/common/mitm_module_file.dart';
  import 'package:fl_clash/common/release_asset.dart';
+@@ -57,6 +62,7 @@ part 'actions/store.dart';
+ part 'actions/theme.dart';
+ part 'actions/proxies.dart';
+ part 'actions/profiles.dart';
++part 'actions/tc_subscription.dart';
+ part 'actions/scripts.dart';
+ part 'actions/mitm_modules.dart';
+ part 'actions/clash_providers.dart';
 diff --git a/lib/providers/actions/backup.dart b/lib/providers/actions/backup.dart
 index 56687589501b4c0a0a9a77fc348f2fcf1d392301..517112818dbfdfabd2721983aa41d22406d57f4c 100644
 --- a/lib/providers/actions/backup.dart
@@ -13618,7 +14196,7 @@ index 56687589501b4c0a0a9a77fc348f2fcf1d392301..517112818dbfdfabd2721983aa41d224
        return true;
      });
 diff --git a/lib/providers/actions/profiles.dart b/lib/providers/actions/profiles.dart
-index ccfd091039758549b093301c0e998625e584daa6..97eca6dd92ded655ea28bd96b233676d178da89e 100644
+index ccfd091039758549b093301c0e998625e584daa6..78d37e4aea9021fd75e2c9c5f1488c4fc832c316 100644
 --- a/lib/providers/actions/profiles.dart
 +++ b/lib/providers/actions/profiles.dart
 @@ -7,6 +7,17 @@ class ProfilesAction extends _$ProfilesAction {
@@ -13648,7 +14226,18 @@ index ccfd091039758549b093301c0e998625e584daa6..97eca6dd92ded655ea28bd96b233676d
        onWrite: () => keys.stopKeys([profile.updatingKey]),
      );
      putProfile(saved);
-@@ -184,7 +195,7 @@ class ProfilesAction extends _$ProfilesAction {
+@@ -178,13 +189,17 @@ class ProfilesAction extends _$ProfilesAction {
+     final keys = ref.read(updatingKeysProvider.notifier);
+     final operation = keys.start(profile.updatingKey);
+     bool isCurrent() =>
+-        ref.read(profilesProvider).getProfile(profile.id)?.url == profile.url &&
++        ref.mounted &&
++        tcSameSubscription(
++          ref.read(profilesProvider).getProfile(profile.id),
++          profile,
++        ) &&
+         keys.isActive(profile.updatingKey, operation);
+     try {
        if (ifMissing && await (await profile.file).exists()) return null;
        if (!isCurrent()) return null;
        final updated = await profile.refresh(
@@ -13657,8 +14246,155 @@ index ccfd091039758549b093301c0e998625e584daa6..97eca6dd92ded655ea28bd96b233676d
          accept: isCurrent,
        );
        final latest = ref.read(profilesProvider).getProfile(profile.id);
+@@ -208,8 +223,11 @@ class ProfilesAction extends _$ProfilesAction {
+   /// [ifMissing] leaves a profile alone that has its config by now.
+   Future<void> updateProfile(Profile profile, {bool ifMissing = false}) async {
+     final newProfile = await _refresh(profile, ifMissing: ifMissing);
+-    if (newProfile == null) return;
+-    if (profile.id == ref.read(currentProfileIdProvider)) {
++    if (newProfile != null) _scheduleUpdated(newProfile);
++  }
++
++  void _scheduleUpdated(Profile newProfile) {
++    if (newProfile.id == ref.read(currentProfileIdProvider)) {
+       ref
+           .read(setupActionProvider.notifier)
+           .applyProfileDebounce(silence: true);
+@@ -410,12 +428,40 @@ class ProfilesAction extends _$ProfilesAction {
+     ref.read(currentPageLabelProvider.notifier).value = PageLabel.profiles;
+   }
+ 
++  Future<bool> tcRefreshPicks(Profile profile, bool Function() visible) =>
++      _tcRefreshPicks(this, ref, profile, visible);
++
++  final _tcImports = TcImports();
++
++  Future<void> _tcImport(
++    List<String> links,
++    String key,
++    Future<void> Function(List<String>) add,
++  ) {
++    final l = currentAppLocalizations;
++    return _tcImports.run(
++      links,
++      ref.read(profilesProvider),
++      add: (items) {
++        _showProfiles();
++        return add(items);
++      },
++      offer: (p) {
++        _showProfiles();
++        return _tcOfferRefresh(this, ref, p, key);
++      },
++      skipped: (count) =>
++          dialogs.showBanner('${l.tcDuplicatesSkipped} · $count'),
++      busy: () => dialogs.showBanner(l.tcWait),
++    );
++  }
++
+   Future<void> addProfileFromLink(
+     String link, {
+     String? label,
+     String ageSecretKey = '',
+-  }) async {
+-    _showProfiles();
++  }) => _tcImport([link], ageSecretKey, (fresh) async {
++    final link = fresh.single;
+     final profile = await globalState.loadingRun(
+       tag: LoadingTag.profiles,
+       () => link.isShareLink
+@@ -432,33 +478,40 @@ class ProfilesAction extends _$ProfilesAction {
+     if (profile != null) {
+       putProfile(profile);
+     }
+-  }
++  });
+ 
+   /// Ids are taken up front so the list keeps the order of [links]; the share
+   /// links among them make up one profile, in the place of the first.
+-  Future<void> addProfilesFromLinks(List<String> links) async {
+-    _showProfiles();
+-    final shareLinks = [
+-      for (final link in links)
+-        if (link.isShareLink) link,
+-    ];
+-    await globalState.batchRun(
+-      [
++  Future<void> addProfilesFromLinks(List<String> links) => _tcImport(
++    links,
++    '',
++    (links) async {
++      final shareLinks = [
+         for (final link in links)
+-          if (!link.isShareLink)
+-            (profile: Profile.normal(url: link), shareLinks: const <String>[])
+-          else if (link == shareLinks.first)
+-            (profile: Profile.normal(), shareLinks: shareLinks),
+-      ],
+-      (item) async => putProfile(
+-        await (item.shareLinks.isEmpty
+-            ? _download(item.profile)
+-            : _fromShareLinks(item.profile, item.shareLinks)),
+-      ),
+-      concurrency: maxConcurrentImports,
+-      tag: LoadingTag.profiles,
+-    );
+-  }
++          if (link.isShareLink) link,
++      ];
++      var addedShares = false;
++      final batch = <({Profile profile, List<String> shareLinks})>[];
++      for (final link in links) {
++        if (!link.isShareLink) {
++          batch.add((profile: Profile.normal(url: link), shareLinks: const []));
++        } else if (!addedShares) {
++          addedShares = true;
++          batch.add((profile: Profile.normal(), shareLinks: shareLinks));
++        }
++      }
++      await globalState.batchRun(
++        batch,
++        (item) async => putProfile(
++          await (item.shareLinks.isEmpty
++              ? _download(item.profile)
++              : _fromShareLinks(item.profile, item.shareLinks)),
++        ),
++        concurrency: maxConcurrentImports,
++        tag: LoadingTag.profiles,
++      );
++    },
++  );
+ 
+   Future<Profile> _download(Profile profile) =>
+       profile.update(validate: _validateProfile);
+@@ -480,7 +533,15 @@ class ProfilesAction extends _$ProfilesAction {
+ 
+   Future<Profile> _fromShareLinks(Profile profile, List<String> links) async {
+     final appLocalizations = currentAppLocalizations;
+-    final decoded = await _core.decodeShareLinks(links);
++    final List<List<Map<String, dynamic>>> decoded;
++    try {
++      decoded = await _core.decodeShareLinks(links);
++    } catch (_) {
++      throw MessageException(appLocalizations.shareLinksInvalid);
++    }
++    if (decoded.isEmpty || decoded.length != links.length) {
++      throw MessageException(appLocalizations.shareLinksInvalid);
++    }
+     final taken = {...reservedCustomProxyNames};
+     final proxies = <Map<String, dynamic>>[];
+     for (final (index, definitions) in decoded.indexed) {
+@@ -488,7 +549,7 @@ class ProfilesAction extends _$ProfilesAction {
+         throw MessageException(
+           links.length == 1
+               ? appLocalizations.shareLinksInvalid
+-              : appLocalizations.shareLinkUnreadable(links[index]),
++              : appLocalizations.shareLinkUnreadable('#${index + 1}'),
+         );
+       }
+       for (final definition in definitions) {
 diff --git a/lib/providers/actions/proxies.dart b/lib/providers/actions/proxies.dart
-index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb637daf0ec0 100644
+index aa8f3c985858383a46d59ddb5fa21be07eab97d2..b7db42ff03d62f5fa5b6f9373f843d4acd82f172 100644
 --- a/lib/providers/actions/proxies.dart
 +++ b/lib/providers/actions/proxies.dart
 @@ -12,8 +12,6 @@ class _DelayTestTarget {
@@ -13670,7 +14406,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
  /// The tests queued or running, shared by every request until all have settled.
  class _DelayWindow {
    final TaskPool pool = TaskPool(maxConcurrentDelayTests);
-@@ -26,6 +24,34 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -26,6 +24,38 @@ class ProxiesAction extends _$ProxiesAction {
    CoreController get _core => ref.read(coreHandlerProvider);
  
    _DelayWindow? _delayWindow;
@@ -13678,10 +14414,12 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
 +  final tcRecent = ValueNotifier<List<TcPick>>(const []);
 +  void tcClearRecent() => tcRecent.value = const [];
 +
-+  Future<void> tcTestSaved() async {
-+    if (tcMetrics.busy || _manualBatch != null) return;
++  bool get tcIsTesting => tcMetrics.busy || _manualBatch != null;
++
++  Future<bool> tcTestSaved() async {
++    if (tcIsTesting) return false;
 +    final id = ref.read(currentProfileIdProvider);
-+    if (id == null) return;
++    if (id == null) return false;
 +    final stars = ref
 +        .read(proxiesStyleSettingProvider)
 +        .tcStars
@@ -13691,13 +14429,15 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
 +    final batches = tcSavedBatches(tcResolve(stars, id, groups).values, groups);
 +    if (batches.isEmpty) {
 +      dialogs.showBanner(currentAppLocalizations.tcNoProbe);
-+      return;
++      return false;
 +    }
 +    final run = _runDelayTests(batches);
 +    _manualBatch = run;
 +    try {
 +      await run;
-+      if (ref.mounted) ref.read(sortNumProvider.notifier).add();
++      if (!ref.mounted || !identical(run, _manualBatch)) return false;
++      ref.read(sortNumProvider.notifier).add();
++      return true;
 +    } finally {
 +      if (identical(run, _manualBatch)) _manualBatch = null;
 +    }
@@ -13705,7 +14445,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
  
    final Map<String, String> _pendingSelectedRollback = {};
  
-@@ -40,6 +66,15 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -40,6 +70,15 @@ class ProxiesAction extends _$ProxiesAction {
  
    @override
    void build() {
@@ -13721,7 +14461,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      ref.onDispose(() => _delayWindow?.cancelled.complete());
      ref.onDispose(closeGroupsFeed);
      ref.listen(coreStatusProvider, (_, next) {
-@@ -50,6 +85,8 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -50,6 +89,8 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    void cancelDelayTests() {
@@ -13730,7 +14470,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      final window = _delayWindow;
      _delayWindow = null;
      window?.cancelled.complete();
-@@ -147,6 +184,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -147,6 +188,7 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    void changeProxyDebounce(String groupName, String proxyName) {
@@ -13738,7 +14478,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      _pendingSelectedRollback.putIfAbsent(
        groupName,
        () => _currentSelectedName(groupName),
-@@ -158,13 +196,19 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -158,13 +200,19 @@ class ProxiesAction extends _$ProxiesAction {
        String groupName,
        String proxyName,
      ) async {
@@ -13759,7 +14499,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
    }
  
    /// One build at a time; a call ends with the first build begun after it.
-@@ -244,9 +288,13 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -244,9 +292,13 @@ class ProxiesAction extends _$ProxiesAction {
      required String proxyName,
    }) async {
      final profilesAction = ref.read(profilesActionProvider.notifier);
@@ -13773,7 +14513,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      profilesAction.updateCurrentSelectedMap(groupName, proxyName);
      final sync = ref.read(coreStateSyncProvider);
      final bool changed;
-@@ -268,6 +316,18 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -268,6 +320,18 @@ class ProxiesAction extends _$ProxiesAction {
        );
        return;
      }
@@ -13792,7 +14532,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      if (!changed) {
        return;
      }
-@@ -372,8 +432,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -372,8 +436,7 @@ class ProxiesAction extends _$ProxiesAction {
      dialogs.showBanner(appLocalizations.addedToLocalProxies(name));
    }
  
@@ -13802,7 +14542,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      return _runDelayTests([
        (proxies: [proxy], testUrl: testUrl),
      ], queued: false);
-@@ -384,41 +443,75 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -384,41 +447,75 @@ class ProxiesAction extends _$ProxiesAction {
      ref.read(sortNumProvider.notifier).add();
    }
  
@@ -13903,7 +14643,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      final groups = ref.read(groupsProvider);
      final selectedMap = ref.read(
        currentProfileProvider.select((state) => state?.selectedMap ?? {}),
-@@ -428,12 +521,13 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -428,12 +525,13 @@ class ProxiesAction extends _$ProxiesAction {
      for (final batch in batches) {
        final fallbackTestUrl = ref.read(realTestUrlProvider(batch.testUrl));
        for (final proxy in batch.proxies) {
@@ -13919,13 +14659,13 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
            continue;
          }
          final currentTestUrl = state.testUrl.takeFirstValid([fallbackTestUrl]);
-@@ -454,13 +548,54 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -454,13 +552,54 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    Future<void> _runDelayTests(
 -    List<_DelayTestBatch> batches, {
 +    List<TcProbeBatch> batches, {
-     bool queued = true,
++    bool queued = true,
 +    bool full = false,
 +  }) => _runTargets(
 +    _resolveDelayTestTargets(batches),
@@ -13965,7 +14705,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
 +
 +  Future<void> _runTargets(
 +    List<_DelayTestTarget> targets, {
-+    bool queued = true,
+     bool queued = true,
 +    bool full = false,
    }) async {
 -    final targets = _resolveDelayTestTargets(batches);
@@ -13976,7 +14716,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
      final window = _delayWindow ??= _DelayWindow();
      final pending = ref.read(pendingDelayTestsProvider.notifier);
      final timeout = ref.read(appSettingProvider).delayTestTimeout;
-@@ -480,6 +615,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -480,6 +619,7 @@ class ProxiesAction extends _$ProxiesAction {
          pending.finish(target.key);
          if (window.probes.isEmpty) {
            _delayWindow = null;
@@ -13984,7 +14724,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
          }
        });
      }
-@@ -498,13 +634,27 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -498,13 +638,27 @@ class ProxiesAction extends _$ProxiesAction {
      }
      ref.read(pendingDelayTestsProvider.notifier).start(target.key);
      try {
@@ -14013,7 +14753,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb63
          ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(result));
        }
      } catch (error) {
-@@ -517,6 +667,14 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -517,6 +671,14 @@ class ProxiesAction extends _$ProxiesAction {
        );
        if (error is CoreMethodException && error.isCoreUnavailable) {
          cancelDelayTests();
@@ -14043,6 +14783,130 @@ index 3e4b673a760ab115b97abf0192805bae910c0416..2657343f8632ac6541d2ea6989fa2ba2
      final saved = await database.transaction(() async {
        if (create) {
          await database.into(database.scripts).insert(script.toCompanion());
+diff --git a/lib/providers/actions/system.dart b/lib/providers/actions/system.dart
+index 4a387014424a297e31507e6655762b537c6c6c52..d5af44ead80565dcdc68ea8a0a318751c40b2e12 100644
+--- a/lib/providers/actions/system.dart
++++ b/lib/providers/actions/system.dart
+@@ -9,6 +9,20 @@ class SystemAction extends _$SystemAction {
+   @override
+   void build() {}
+ 
++  Future<Object?> tcArchive(String path) async => app?.tcArchive(path);
++
++  Future<bool> tcCopySubscription(String url) async {
++    try {
++      if (app case final native?) return await native.tcCopySubscription(url);
++      await Clipboard.setData(ClipboardData(text: url));
++      return true;
++    } on PlatformException {
++      return false;
++    } on MissingPluginException {
++      return false;
++    }
++  }
++
+   Future<List<Package>> getPackages() async {
+     final packages = await app?.getPackages() ?? [];
+     if (!listEquals(packages, ref.read(packagesProvider))) {
+diff --git a/lib/providers/actions/tc_subscription.dart b/lib/providers/actions/tc_subscription.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..15048ede040cea0dbc2db375d269b551be708377
+--- /dev/null
++++ b/lib/providers/actions/tc_subscription.dart
+@@ -0,0 +1,93 @@
++part of '../action.dart';
++
++/// Keep the existing id, script and selections. Untrusted link text, labels
++/// and secrets never become part of this confirmation.
++Future<void> _tcOfferRefresh(
++  ProfilesAction action,
++  Ref ref,
++  Profile original,
++  String supplied,
++) async {
++  final l = currentAppLocalizations;
++  if (supplied.isNotEmpty && supplied != original.ageSecretKey) {
++    dialogs.showBanner(l.tcKeyMismatch);
++    return;
++  }
++  final accept = await dialogs.showMessage(
++    title: l.tcAlreadyAdded,
++    message: TextSpan(text: l.tcReuseOriginal),
++    confirmText: l.update,
++  );
++  if (accept != true || !ref.mounted) return;
++  final now = ref.read(profilesProvider).getProfile(original.id);
++  if (now == null || !tcSameSubscription(now, original)) {
++    dialogs.showBanner(l.tcChanged);
++    return;
++  }
++  if (ref.read(updatingKeysProvider).contains(now.updatingKey)) {
++    dialogs.showBanner(l.tcWait);
++    return;
++  }
++  await globalState.safeRun(() => action.updateProfile(now), silence: false);
++}
++
++/// Only entered from an explicit tap. Setup waits for the fresh proxy list.
++Future<bool> _tcRefreshPicks(
++  ProfilesAction action,
++  Ref ref,
++  Profile profile,
++  bool Function() visible,
++) async {
++  final l = currentAppLocalizations;
++  final id = profile.id;
++  var changed = false;
++  final tests = ref.read(proxiesActionProvider.notifier);
++  bool connected() =>
++      ref.read(isStartProvider) &&
++      !ref.read(servicePausedProvider) &&
++      ref.read(coreStatusProvider) == CoreStatus.connected;
++  bool relevant() =>
++      ref.mounted &&
++      !changed &&
++      visible() &&
++      tcSameSubscription(ref.read(currentProfileProvider), profile);
++  if (!relevant()) return false;
++  if (!connected()) {
++    dialogs.showBanner(l.tcConnect);
++    return false;
++  }
++  bool busy() =>
++      ref.read(updatingKeysProvider).contains(profile.updatingKey) ||
++      tests.tcIsTesting;
++  if (busy()) {
++    dialogs.showBanner(l.tcWait);
++    return false;
++  }
++  final watcher = ref.listen(currentProfileIdProvider, (_, next) {
++    if (next != id) changed = true;
++  });
++  try {
++    final saved = await action._refresh(profile);
++    if (saved == null || !ref.mounted) return false;
++    if (!relevant() || !connected()) {
++      action._scheduleUpdated(saved);
++      return false;
++    }
++    final ok = await ref
++        .read(setupActionProvider.notifier)
++        .applyProfile(silence: true);
++    if (!relevant()) return false;
++    if (!ok ||
++        !connected() ||
++        busy() ||
++        ref.read(profilesProvider).getProfile(id)?.lastUpdateDate !=
++            saved.lastUpdateDate) {
++      dialogs.showBanner(l.tcProbeSkipped);
++      return false;
++    }
++    final done = await tests.tcTestSaved();
++    return done && relevant() && connected();
++  } finally {
++    watcher.close();
++  }
++}
 diff --git a/lib/providers/actions/update.dart b/lib/providers/actions/update.dart
 index f968db882ce0ef6deec66eb850f42008aa11050a..b589c6c7a8db5bfef3c202bf2768eafa6c036a02 100644
 --- a/lib/providers/actions/update.dart
@@ -14357,6 +15221,27 @@ index 572ccbc98a2731d03889836aa05fdbb009d9ae69..3ea2e0c58ffd6cfbeabbac484fa84880
          ListItem(
            title: Text(appLocalizations.liveStatusTest),
            onTap: () => showLiveStatusPreview(context),
+diff --git a/lib/views/logs.dart b/lib/views/logs.dart
+index b90905a2a41c4c61f46a4360497f5c5f36bc6227..a1bc34d28702924a541bf3dc7c8f69a75a868301 100644
+--- a/lib/views/logs.dart
++++ b/lib/views/logs.dart
+@@ -1,6 +1,7 @@
+ import 'dart:async';
+ 
+ import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_privacy.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/features/features.dart';
+ import 'package:fl_clash/l10n/l10n.dart';
+@@ -674,7 +675,7 @@ class _LogContent extends StatelessWidget {
+ }
+ 
+ String _copyText(Log log) =>
+-    '${log.dateTime} [${log.logLevel.name}] ${log.payload}';
++    '${log.dateTime} [${log.logLevel.name}] ${tcRedact(log.payload)}';
+ 
+ Future<void> _showLogDetail(BuildContext context, Log log) {
+   final appLocalizations = context.appLocalizations;
 diff --git a/lib/views/profiles/add.dart b/lib/views/profiles/add.dart
 index d3f131d51be926ba07f3c4811cb77599621f9e5c..b4070d0a3eabf19a13a4b60fca8ae78195480692 100644
 --- a/lib/views/profiles/add.dart
@@ -14379,6 +15264,39 @@ index d3f131d51be926ba07f3c4811cb77599621f9e5c..b4070d0a3eabf19a13a4b60fca8ae781
            PopupMenuItem(
              glyph: AppGlyphs.importFile,
              label: appLocalizations.file,
+diff --git a/lib/views/profiles/profiles.dart b/lib/views/profiles/profiles.dart
+index e7e8352f76e85e3191f68c785ebc52a0354e9fdd..e732e9a7a3f3edbd63d086f47d96f425742c0ee0 100644
+--- a/lib/views/profiles/profiles.dart
++++ b/lib/views/profiles/profiles.dart
+@@ -388,12 +388,15 @@ class ProfileItem extends ConsumerWidget {
+     );
+   }
+ 
+-  Future<void> _handleCopyLink(BuildContext context) async {
+-    await Clipboard.setData(ClipboardData(text: profile.url));
++  Future<void> _handleCopyLink(BuildContext context, WidgetRef ref) async {
++    final ok = await ref
++        .read(systemActionProvider.notifier)
++        .tcCopySubscription(profile.url);
+     if (context.mounted) {
++      final l = context.appLocalizations;
+       dialogs.showBanner(
+-        context.appLocalizations.copySuccess,
+-        level: BannerLevel.success,
++        ok ? l.copySuccess : l.clipboardWriteFailed,
++        level: ok ? BannerLevel.success : BannerLevel.error,
+       );
+     }
+   }
+@@ -489,7 +492,7 @@ class ProfileItem extends ConsumerWidget {
+                 glyph: AppGlyphs.copy,
+                 label: appLocalizations.copyLink,
+                 onPressed: () {
+-                  _handleCopyLink(context);
++                  _handleCopyLink(context, ref);
+                 },
+               ),
+             if (isUrl)
 diff --git a/lib/views/proxies/card.dart b/lib/views/proxies/card.dart
 index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..2c4a613d5e46f585f2362fb45ad5bb2ec8f76362 100644
 --- a/lib/views/proxies/card.dart
@@ -16004,10 +16922,10 @@ index 0000000000000000000000000000000000000000..9c27b1107cb4f85c7c4498866f97248b
 +}
 diff --git a/lib/views/tc_network.dart b/lib/views/tc_network.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..466c6f6d731ef2161c4f2bd31a0c6e89a10b5ea9
+index 0000000000000000000000000000000000000000..c27fca73e8a4c03d085ea3671fecd0a190fc730f
 --- /dev/null
 +++ b/lib/views/tc_network.dart
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,227 @@
 +import 'dart:io';
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_network.dart';
@@ -16017,6 +16935,7 @@ index 0000000000000000000000000000000000000000..466c6f6d731ef2161c4f2bd31a0c6e89
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/tc_throughput.dart';
 +import 'package:fl_clash/widgets/tc_summary.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
@@ -16185,7 +17104,7 @@ index 0000000000000000000000000000000000000000..466c6f6d731ef2161c4f2bd31a0c6e89
 +      ref.watch(patchClashConfigProvider.select((s) => s.mode)),
 +      profile?.currentGroupName,
 +    );
-+    final names = {
++    final names = <String>{
 +      choice.group,
 +      choice.pick,
 +      choice.node,
@@ -16220,6 +17139,10 @@ index 0000000000000000000000000000000000000000..466c6f6d731ef2161c4f2bd31a0c6e89
 +                    : const GlyphIcon(AppGlyphs.sync),
 +              ),
 +            ],
++          ),
++          TcThroughput(
++            key: ValueKey((route, profile?.id, choice)),
++            blocked: _busy,
 +          ),
 +          if (stale)
 +            generateSection(items: [ListItem(title: Text(l.tcChanged))])
@@ -16845,19 +17768,21 @@ index 0000000000000000000000000000000000000000..c9446faab16646becc85bb44d69dd760
 +}
 diff --git a/lib/views/tc_shortcuts.dart b/lib/views/tc_shortcuts.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..3341c9dc06233dd4cf68286eed5332daba2fe828
+index 0000000000000000000000000000000000000000..8931f227864f3ca8074a1176eb6814bdf7eacba5
 --- /dev/null
 +++ b/lib/views/tc_shortcuts.dart
-@@ -0,0 +1,229 @@
+@@ -0,0 +1,274 @@
 +import 'package:clock/clock.dart';
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_quick.dart';
 +import 'package:fl_clash/models/models.dart';
 +import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/views/profiles/profiles.dart' show syncProfile;
 +import 'package:fl_clash/views/tc_looks.dart';
 +import 'package:fl_clash/views/tc_picks.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16982,13 +17907,35 @@ index 0000000000000000000000000000000000000000..3341c9dc06233dd4cf68286eed5332da
 +
 +class _QuotaCardState extends ConsumerState<_QuotaCard> {
 +  bool _updating = false;
-+  Future<void> _sync(Profile p) async {
++  bool _probing = false;
++  Future<void> _sync(Profile p, {bool probe = false}) async {
 +    if (_updating) return;
-+    setState(() => _updating = true);
++    setState(() {
++      _updating = true;
++      _probing = probe;
++    });
 +    try {
-+      await syncProfile(ref, p);
++      if (!probe) {
++        await syncProfile(ref, p);
++        return;
++      }
++      bool visible() => mounted && (ModalRoute.of(context)?.isCurrent ?? true);
++      final done = await globalState.safeRun(
++        () => ref
++            .read(profilesActionProvider.notifier)
++            .tcRefreshPicks(p, visible),
++        silence: false,
++      );
++      if (mounted && visible() && done == true) {
++        await BaseNavigator.push(context, const TcPicks());
++      }
 +    } finally {
-+      if (mounted) setState(() => _updating = false);
++      if (mounted) {
++        setState(() {
++          _updating = false;
++          _probing = false;
++        });
++      }
 +    }
 +  }
 +
@@ -16998,6 +17945,13 @@ index 0000000000000000000000000000000000000000..3341c9dc06233dd4cf68286eed5332da
 +    final p = q.profile;
 +    final l = context.appLocalizations;
 +    final current = ref.watch(currentProfileIdProvider) == p.id;
++    final starred =
++        current &&
++        ref.watch(
++          proxiesStyleSettingProvider.select(
++            (s) => s.tcStars.any((e) => tcParsePick(e, p.id) != null),
++          ),
++        );
 +    final left = q.remaining;
 +    final expiry = q.expiry;
 +    final stamp = p.lastUpdateDate;
@@ -17074,16 +18028,30 @@ index 0000000000000000000000000000000000000000..3341c9dc06233dd4cf68286eed5332da
 +                  ),
 +                ),
 +        ),
++        if (current)
++          ListItem(
++            leading: const GlyphIcon(AppGlyphs.speed),
++            title: Text(l.tcRefreshPicks),
++            subtitle: Text(starred ? l.tcRefreshHint : l.tcStarHint),
++            trailing: _probing
++                ? const TcDelayIndicator(size: 22, otherPage: true)
++                : const GlyphIcon(AppGlyphs.chevronForward),
++            onTap: _updating
++                ? null
++                : starred
++                ? () => _sync(p, probe: true)
++                : () => BaseNavigator.push(context, const TcPicks()),
++          ),
 +      ],
 +    );
 +  }
 +}
 diff --git a/lib/views/tc_update.dart b/lib/views/tc_update.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..e6bf4909fd7b99e7ecf0a26c9f3a044059b7f97c
+index 0000000000000000000000000000000000000000..5ec3107a3faf6b4a2041e15790907f9639f48cc2
 --- /dev/null
 +++ b/lib/views/tc_update.dart
-@@ -0,0 +1,199 @@
+@@ -0,0 +1,208 @@
 +import 'dart:io';
 +
 +import 'package:dio/dio.dart' show CancelToken;
@@ -17187,6 +18155,15 @@ index 0000000000000000000000000000000000000000..e6bf4909fd7b99e7ecf0a26c9f3a0440
 +        if (percent != _percent) setState(() => _percent = percent);
 +      });
 +      if (!mounted || token.isCancelled) return;
++      if (system.isAndroid) {
++        final details = await ref
++            .read(systemActionProvider.notifier)
++            .tcArchive(file.path);
++        if (!mounted || token.isCancelled) return;
++        if (!update.matchesArchive(details)) {
++          throw ReleaseNotVerifiedException(name);
++        }
++      }
 +      await ref.read(backupActionProvider.notifier).protect(TcReason.upgrade);
 +      if (!mounted || token.isCancelled) return;
 +      final saved = await picker.saveFileWithPath(name, file.path);
@@ -17864,6 +18841,153 @@ index 0000000000000000000000000000000000000000..a44af86da6e63770632ebaf026102019
 +    );
 +  }
 +}
+diff --git a/lib/widgets/tc_throughput.dart b/lib/widgets/tc_throughput.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..574603e96e9dc52e2164f37dd3dee7f9c09e02b7
+--- /dev/null
++++ b/lib/widgets/tc_throughput.dart
+@@ -0,0 +1,120 @@
++import 'dart:io';
++
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_download_probe.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++
++class TcThroughput extends StatefulWidget {
++  const TcThroughput({super.key, required this.blocked});
++  final bool blocked;
++
++  @override
++  State<TcThroughput> createState() => _TcThroughputState();
++}
++
++class _TcThroughputState extends State<TcThroughput> {
++  HttpClient? _request;
++  TcDownloadSample? _result;
++  bool _failed = false;
++  late final AppLifecycleListener _life;
++
++  @override
++  void initState() {
++    super.initState();
++    _life = AppLifecycleListener(onHide: _cancel);
++  }
++
++  @override
++  void didUpdateWidget(TcThroughput oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    if (widget.blocked) _close();
++  }
++
++  void _close() {
++    final request = _request;
++    _request = null;
++    request?.close(force: true);
++  }
++
++  void _cancel() {
++    if (_request != null && mounted) setState(_close);
++  }
++
++  @override
++  void dispose() {
++    _life.dispose();
++    _close();
++    super.dispose();
++  }
++
++  Future<void> _run() async {
++    if (_request != null || widget.blocked) return;
++    final client = HttpClient();
++    setState(() {
++      _request = client;
++      _failed = false;
++      _result = null;
++    });
++    TcDownloadSample? result;
++    try {
++      result = await tcDownloadProbe(client);
++    } catch (_) {
++      // Ignore partial measurements. Never display transport exception text.
++    }
++    if (!mounted || !identical(_request, client)) return;
++    setState(() {
++      _request = null;
++      _result = result;
++      _failed = result == null;
++    });
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final busy = _request != null;
++    final sample = _result;
++    return generateSection(
++      items: [
++        ListItem(
++          leading: busy
++              ? const TcDelayIndicator(size: 22, otherPage: true)
++              : const GlyphIcon(AppGlyphs.cloudDownload),
++          title: Text(busy ? l.stopDownload : l.tcLightTest),
++          subtitle: Text(l.tcLightHint),
++          trailing: GlyphIcon(busy ? AppGlyphs.close : AppGlyphs.speed),
++          onTap: widget.blocked
++              ? null
++              : busy
++              ? _cancel
++              : _run,
++        ),
++        if (_failed)
++          ListItem(
++            leading: GlyphIcon(
++              AppGlyphs.info,
++              color: context.colorScheme.error,
++            ),
++            title: Text(l.serviceFailed),
++            trailing: Text(l.retry),
++            onTap: widget.blocked ? null : _run,
++          ),
++        if (sample != null)
++          ListItem(
++            leading: GlyphIcon(
++              AppGlyphs.checkCircle,
++              color: context.colorScheme.primary,
++            ),
++            title: Text('${sample.mbps.toStringAsFixed(2)} Mbps'),
++            subtitle: Text(
++              '${l.tcFirstByte}  ${sample.first.inMilliseconds} ms  ·  '
++              '${l.tcElapsed}  ${sample.elapsed.inMilliseconds} ms',
++            ),
++          ),
++      ],
++    );
++  }
++}
+diff --git a/test/android/backup_rules_test.dart b/test/android/backup_rules_test.dart
+index d2b96a858f6fac6a3911730127422200e95bf3d0..f30f3f2c3228d78fcd9e258141de9aeeb24554d4 100644
+--- a/test/android/backup_rules_test.dart
++++ b/test/android/backup_rules_test.dart
+@@ -42,12 +42,11 @@ void main() {
+       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+     );
+ 
+-    expect(
+-      excluded(read('res/xml/backup_rules.xml'), 'full-backup-content'),
+-      files,
+-    );
++    expect(excluded(read('res/xml/backup_rules.xml'), 'full-backup-content'), {
++      '.',
++    });
+     final extraction = read('res/xml/data_extraction_rules.xml');
+-    expect(excluded(extraction, 'cloud-backup'), files);
++    expect(excluded(extraction, 'cloud-backup'), {'.'});
+     expect(excluded(extraction, 'device-transfer'), files);
+   });
+ }
 diff --git a/test/android_tv_launcher_icon_test.dart b/test/android_tv_launcher_icon_test.dart
 index 5e9f4921881bed1b14a2bdd201656c77e25d7723..96a7be60a33d02295bef9a8132648f76de544dda 100644
 --- a/test/android_tv_launcher_icon_test.dart
@@ -18215,6 +19339,48 @@ index 16c0b9352660051c99cf1a6cb51a189993ad4efd..6936b32d7e059c366834790bf6bffa47
      });
    });
  
+diff --git a/test/providers/profiles_action_test.dart b/test/providers/profiles_action_test.dart
+index 0a4f524dbc1e62c7d444238928a8b8906d990e95..a4762bda893f3ca9b27da0e25b45aacc6c007e58 100644
+--- a/test/providers/profiles_action_test.dart
++++ b/test/providers/profiles_action_test.dart
+@@ -205,6 +205,10 @@ void main() {
+       await tester.pumpAndSettle();
+ 
+       expect(logs.join(), contains('#1'));
++      for (final secret in ['user:pass', 'first-secret', 'second-secret']) {
++        expect(logs.join(), isNot(contains(secret)));
++        expect(find.textContaining(secret), findsNothing);
++      }
+     }
+ 
+     testWidgets(
+@@ -232,12 +236,15 @@ void main() {
+       expect(find.textContaining('FormatException'), findsOne);
+     });
+ 
+-    testWidgets('a decoder failure reports its reason', (tester) async {
++    testWidgets('a decoder failure omits the raw credentials', (tester) async {
+       when(
+         () => mocks.api.decodeLinks(links),
+       ).thenThrow(StateError('user:pass token=first-secret'));
+       await expectBatchFailure(tester, links);
+-      expect(find.textContaining('user:pass token=first-secret'), findsOne);
++      expect(
++        find.textContaining(currentAppLocalizations.shareLinksInvalid),
++        findsOne,
++      );
+     });
+ 
+     testWidgets('names the unreadable link inside a numbered batch', (
+@@ -258,7 +265,7 @@ void main() {
+       await expectBatchFailure(tester, links);
+       final l10n = currentAppLocalizations;
+       expect(
+-        find.text(l10n.failedItem('#1', l10n.shareLinkUnreadable(links[1]))),
++        find.text(l10n.failedItem('#1', l10n.shareLinkUnreadable('#2'))),
+         findsOne,
+       );
+       expect(container.read(profilesProvider), isEmpty);
 diff --git a/test/providers/proxies_action_test.dart b/test/providers/proxies_action_test.dart
 index 1d43767d80f2ec8ed5b16e63be9b840ac0fe3089..e85d568cd17f8f42d8b80b55b1fb849bdeb1ca27 100644
 --- a/test/providers/proxies_action_test.dart
@@ -18349,6 +19515,107 @@ index 1d43767d80f2ec8ed5b16e63be9b840ac0fe3089..e85d568cd17f8f42d8b80b55b1fb849b
  
          expect([for (final probe in probes) probe.name], ['HK-01', 'JP-01']);
        },
+diff --git a/test/tc/light_download_test.dart b/test/tc/light_download_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4ea48e75d1332367c79766c2f3c30982871ce67
+--- /dev/null
++++ b/test/tc/light_download_test.dart
+@@ -0,0 +1,95 @@
++import 'dart:async';
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:fl_clash/common/tc_download_probe.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mocktail/mocktail.dart';
++
++class _Client extends Mock implements HttpClient {}
++
++void main() {
++  final block = Uint8List(tcSampleBytes);
++  Future<TcDownloadSample> sample(
++    List<List<int>> data, {
++    int status = 200,
++    int length = tcSampleBytes,
++    String type = 'application/octet-stream',
++    String? encoding,
++  }) {
++    var ticks = 0;
++    return tcReadSample(
++      Stream.fromIterable(data),
++      status: status,
++      size: length,
++      mime: type,
++      encoding: encoding,
++      elapsed: () => Duration(milliseconds: ++ticks == 1 ? 100 : 500),
++    );
++  }
++
++  test(
++    'one HTTPS sample measures end-to-end Mbps and the first byte',
++    () async {
++      expect(
++        tcSampleUri.toString(),
++        'https://speed.cloudflare.com/__down?bytes=1048576',
++      );
++      final result = await sample([
++        [],
++        block.sublist(0, 55),
++        block.sublist(55),
++      ], length: -1);
++      expect(result.first.inMilliseconds, 100);
++      expect(result.elapsed.inMilliseconds, 500);
++      expect(result.mbps, closeTo(16.777216, .000001));
++    },
++  );
++
++  test(
++    'partial, compressed, redirected and oversized downloads never count',
++    () async {
++      await expectLater(sample([]), throwsFormatException);
++      await expectLater(
++        sample([
++          block,
++          [1],
++        ], length: -1),
++        throwsFormatException,
++      );
++      await expectLater(sample([block], length: 64), throwsFormatException);
++      await expectLater(sample([block], status: 302), throwsFormatException);
++      await expectLater(sample([block], status: 206), throwsFormatException);
++      await expectLater(
++        sample([block], type: 'text/html'),
++        throwsFormatException,
++      );
++      await expectLater(
++        sample([block], encoding: 'gzip'),
++        throwsFormatException,
++      );
++      await expectLater(
++        sample([
++          [0, 1, 2],
++        ]),
++        throwsFormatException,
++      );
++    },
++  );
++
++  testWidgets('stalled downloads time out and forcibly release the socket', (
++    tester,
++  ) async {
++    final client = _Client();
++    final hold = Completer<HttpClientRequest>();
++    when(() => client.getUrl(tcSampleUri)).thenAnswer((_) => hold.future);
++    final check = expectLater(
++      tcDownloadProbe(client),
++      throwsA(isA<TimeoutException>()),
++    );
++    await tester.pump(const Duration(seconds: 16));
++    await check;
++    verify(() => client.close(force: true)).called(1);
++    verify(() => client.getUrl(tcSampleUri)).called(1);
++  });
++}
 diff --git a/test/tc/motion_test.dart b/test/tc/motion_test.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..27a2436f0c4a4454aa554d057f403bfee6448450
@@ -18847,6 +20114,200 @@ index 0000000000000000000000000000000000000000..11f08ec0a920f981e4e82183b782dc46
 +      expect(
 +        await root.list().where((f) => f.path.endsWith('.pending')).isEmpty,
 +        isTrue,
++      );
++    },
++  );
++}
+diff --git a/test/tc/privacy_and_import_test.dart b/test/tc/privacy_and_import_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..635a358e4da7d209382e5be2887a4127e8266b64
+--- /dev/null
++++ b/test/tc/privacy_and_import_test.dart
+@@ -0,0 +1,188 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:fl_clash/common/tc_imports.dart';
++import 'package:fl_clash/common/tc_network.dart';
++import 'package:fl_clash/common/tc_privacy.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/common/tc_release.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++const _url = 'https://user:secret@host.test:8443/profile/123?token=abc#name';
++
++void main() {
++  test('only the authority is visible on an incoming subscription', () {
++    expect(tcIncomingLabel(_url), 'https://host.test:8443/…');
++    expect(tcIncomingLabel('vless://private@server.test#id'), 'vless://…');
++    expect(tcIncomingLabel('not a link'), '…');
++    expect(
++      tcIncomingLabel('https://[::1]:8443/config'),
++      'https://[::1]:8443/…',
++    );
++  });
++
++  test('mask URL and credential fields in error and clipboard text', () {
++    for (final s in [
++      _url,
++      'GET https://example.org/sub/secret',
++      'ss://secret',
++      'broken https://[secret',
++      'Authorization: Bearer secret',
++      'https%3A%2F%2Fhost.test%2Fsecret',
++      'api-key=secret',
++      '{"password":"secret"}',
++      'AGE-SECRET-KEY-00123',
++    ]) {
++      expect(tcRedact('#2 $s').toLowerCase(), isNot(contains('secret')));
++      expect(tcRedact('#2 $s'), startsWith('#2'));
++    }
++    expect(tcRedact('HTTP 403'), 'HTTP 403');
++  });
++
++  test(
++    'exact duplicate uses the original without clearing overrides',
++    () async {
++      final p = Profile.normal(
++        label: 'same',
++        url: _url,
++      ).copyWith(scriptId: 9, selectedMap: {'A': 'TW'}, ageSecretKey: 'local');
++      final offered = <Profile>[];
++      await TcImports().run(
++        ['  $_url  '],
++        [p],
++        add: (_) async => fail('a duplicate must not be created'),
++        offer: (old) async => offered.add(old),
++        skipped: (_) => fail('prompt missing'),
++        busy: () => fail('unexpected busy state'),
++      );
++      expect(offered.single, same(p));
++      expect(tcSameSubscription(p.copyWith(label: 'B'), p), isTrue);
++      expect(
++        tcSameSubscription(p.copyWith(ageSecretKey: 'changed'), p),
++        isFalse,
++      );
++      expect(tcSameSubscription(p.copyWith(url: '$_url/'), p), isFalse);
++      expect(tcSameSubscription(null, p), isFalse);
++    },
++  );
++
++  test(
++    'different tokens survive, repeats and ambiguous matches are skipped',
++    () async {
++      final imports = TcImports();
++      final old = Profile.normal(label: 'same', url: _url);
++      final other = _url.replaceFirst('abc', 'ABC');
++      const share = 'trojan://demo@node.test:443';
++      final added = <String>[];
++      var skips = 0;
++      Future<void> run(List<String> links) => imports.run(
++        links,
++        [old, old.copyWith(id: old.id + 1)],
++        add: (urls) async => added.addAll(urls),
++        offer: (_) async => fail('ambiguous'),
++        skipped: (n) => skips += n,
++        busy: () => fail('unexpected busy state'),
++      );
++      await run([_url]);
++      await run([_url, other, share, other]);
++      expect(added, [other, share]);
++      expect(skips, 3);
++    },
++  );
++
++  test(
++    'in-flight reservations are released on failure, never by a second tap',
++    () async {
++      final imports = TcImports();
++      final gate = Completer<void>();
++      var busy = 0;
++      var started = 0;
++      Future<void> run() => imports.run(
++        [_url],
++        const [],
++        add: (_) async {
++          if (++started == 1) await gate.future;
++        },
++        offer: (_) async => fail('unexpected offer'),
++        skipped: (_) => fail('unexpected skip'),
++        busy: () => busy++,
++      );
++      final failed = expectLater(run(), throwsStateError);
++      await run();
++      await run();
++      expect(busy, 2);
++      gate.completeError(StateError('interrupted'));
++      await failed;
++      await run();
++      expect(started, 2);
++    },
++  );
++
++  test(
++    'oversized counters clamp to zero, ambiguous countries stay unknown',
++    () {
++      final p = Profile.normal(url: _url).copyWith(
++        subscriptionInfo: const SubscriptionInfo(
++          total: 8,
++          upload: 0x7fffffffffffffff,
++          download: 0x7fffffffffffffff,
++        ),
++      );
++      final q = TcQuota(p, DateTime(2026));
++      expect(q.remaining, 0);
++      expect(q.low, isTrue);
++      expect(tcCountry('🇭🇰 台湾 01'), isNull);
++      expect(tcCountry('🇹🇼 台湾 / HONG KONG 01'), isNull);
++      expect(tcCountry('🇹🇼 台湾 / Taipei 02'), 'TW');
++    },
++  );
++
++  test('the archive must agree with all identity fields before export', () {
++    final release = TcRelease('1.2.7', 2026124107, 'v0.9.7', 'x', Uri());
++    final apk = <Object?, Object?>{
++      'package': tcPackage,
++      'version': release.version,
++      'code': release.build,
++      'certificate': tcCertificate,
++    };
++    expect(release.matchesArchive(apk), isTrue);
++    expect(release.matchesArchive(null), isFalse);
++    for (final k in apk.keys) {
++      expect(release.matchesArchive({...apk, k: 'wrong'}), isFalse);
++      expect(release.matchesArchive({...apk}..remove(k)), isFalse);
++    }
++    expect(release.matchesArchive({...apk, 'code': 2026124106}), isFalse);
++  });
++
++  test(
++    'private data excluded from cloud and explicit local transfer preserved',
++    () {
++      String rules(String name) =>
++          File('android/app/src/main/res/xml/$name.xml').readAsStringSync();
++      final current = rules('data_extraction_rules');
++      for (final cloud in [
++        rules('backup_rules'),
++        current.split('</cloud-backup>').first,
++      ]) {
++        for (final d in [
++          'root',
++          'file',
++          'database',
++          'sharedpref',
++          'external',
++          'device_root',
++          'device_file',
++          'device_database',
++          'device_sharedpref',
++        ]) {
++          expect(cloud, contains('<exclude domain="$d" path="."'));
++        }
++      }
++      expect(
++        current.split('<device-transfer>').last,
++        isNot(contains('path="."')),
 +      );
 +    },
 +  );
@@ -19856,10 +21317,11 @@ index 0000000000000000000000000000000000000000..1e59714f4f8640012af0d466daa683aa
 +}
 diff --git a/test/tc/quick_views_test.dart b/test/tc/quick_views_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..a204bc21d13ca3947752fd55e993aad79dd63510
+index 0000000000000000000000000000000000000000..c05fd9d9fa0c8ea5ae8ca00527f1a324e78e982c
 --- /dev/null
 +++ b/test/tc/quick_views_test.dart
-@@ -0,0 +1,182 @@
+@@ -0,0 +1,221 @@
++import 'package:fl_clash/views/tc_network.dart';
 +import 'package:fl_clash/common/tc_quick.dart';
 +import 'package:fl_clash/views/tc_looks.dart';
 +import 'package:fl_clash/views/tc_picks.dart';
@@ -20041,6 +21503,211 @@ index 0000000000000000000000000000000000000000..a204bc21d13ca3947752fd55e993aad7
 +    expect(c.read(proxiesStyleSettingProvider).tcStars, isEmpty);
 +    expect(tester.takeException(), isNull);
 +  });
++  testWidgets(
++    'a repeated subscription offers reuse without exposing credentials',
++    (tester) async {
++      final p = Profile.normal(
++        label: 'Demo',
++        url: 'https://example.org/path?token=private-data',
++      ).copyWith(scriptId: 9);
++      c.read(profilesProvider.notifier).put(p);
++      c.read(currentProfileIdProvider.notifier).value = p.id;
++      await pump(tester, const TcSubscriptions());
++      await tester.pumpAndSettle();
++      expect(find.text('更新并仅测收藏').hitTestable(), findsOneWidget);
++      final pending = c
++          .read(profilesActionProvider.notifier)
++          .addProfileFromLink(p.url);
++      await tester.pumpAndSettle();
++      expect(find.text('这个订阅已添加'), findsOneWidget);
++      expect(find.textContaining('private-data'), findsNothing);
++      await tester.tap(find.text('取消').last);
++      await tester.pumpAndSettle();
++      await pending;
++      expect(c.read(profilesProvider), [p]);
++      expect(c.read(currentProfileIdProvider), p.id);
++      expect(tester.takeException(), isNull);
++    },
++  );
++
++  testWidgets(
++    'download is opt-in with a visible data cost on a narrow display',
++    (tester) async {
++      await pump(tester, const TcNetwork());
++      await tester.pumpAndSettle();
++      expect(find.text('轻量下载实测').hitTestable(), findsOneWidget);
++      expect(find.textContaining('1 MiB'), findsOneWidget);
++      expect(find.textContaining('Mbps'), findsNothing);
++      expect(tester.takeException(), isNull);
++    },
++  );
++}
+diff --git a/test/tc/refresh_flow_test.dart b/test/tc/refresh_flow_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..7a228004844af2675e4a43e62ea79772a74c3965
+--- /dev/null
++++ b/test/tc/refresh_flow_test.dart
+@@ -0,0 +1,161 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/core/core.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mocktail/mocktail.dart';
++import 'package:package_info_plus/package_info_plus.dart';
++
++import '../helpers/app_paths.dart';
++import '../helpers/core_mocks.dart';
++import '../helpers/test_profiles.dart';
++
++class _Setup extends SetupAction {
++  final applied = Completer<void>();
++  final resume = Completer<bool>();
++  var ordinary = 0;
++  @override
++  Future<bool> applyProfile({bool silence = false, bool force = false}) {
++    applied.complete();
++    return resume.future;
++  }
++
++  @override
++  void applyProfileDebounce({bool silence = false, bool force = false}) {
++    ordinary++;
++  }
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  setUpAll(() {
++    loadAppLocalizations(const Locale('en'));
++    globalState.packageInfo = PackageInfo(
++      appName: 'TC',
++      packageName: 'com.follow.clash.tcnext',
++      version: '1.2.7',
++      buildNumber: '2026124107',
++    );
++  });
++  for (final scenario in ['ordinary', 'active', 'switched', 'left', 'failed']) {
++    test('post-refresh favorites stay scoped ($scenario)', () async {
++      final overrides = HttpOverrides.current;
++      HttpOverrides.global = null;
++      addTearDown(() => HttpOverrides.global = overrides);
++      final home = await Directory.systemTemp.createTemp('tc-refresh');
++      addTearDown(() => home.delete(recursive: true));
++      await useAppPaths(home);
++      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++      addTearDown(() => server.close(force: true));
++      var downloads = 0;
++      server.listen((r) async {
++        downloads++;
++        r.response.write('proxies: []\n');
++        await r.response.close();
++      });
++      final p = Profile.normal(
++        url: 'http://127.0.0.1:${server.port}/demo',
++        label: 'primary',
++      ).copyWith(id: 17, scriptId: 5, selectedMap: {'TW': 'B'});
++      final setup = _Setup();
++      final mocks = coreMocks();
++      final c = ProviderContainer(
++        overrides: [
++          profilesProvider.overrideWith(
++            () => TestProfiles([p, p.copyWith(id: 19)]),
++          ),
++          currentProfileIdProvider.overrideWithBuild((_, _) => p.id),
++          coreHandlerProvider.overrideWithValue(mocks.controller),
++          setupActionProvider.overrideWith(() => setup),
++          isStartProvider.overrideWithValue(true),
++          servicePausedProvider.overrideWithValue(false),
++          viewModeProvider.overrideWithValue(ViewMode.mobile),
++          currentGroupsStateProvider.overrideWith(
++            (ref) => GroupsState(value: ref.watch(groupsProvider)),
++          ),
++        ],
++      );
++      addTearDown(c.dispose);
++      globalState.container = c;
++      // AppManager keeps config alive across subscription I/O.
++      c.listen(configProvider, (_, _) {});
++      c.read(coreStatusProvider.notifier).value = CoreStatus.connected;
++      c
++          .read(proxiesStyleSettingProvider.notifier)
++          .update(
++            (s) => s.copyWith(
++              tcStars: [
++                for (final n in ['A', 'gone'])
++                  tcPickKey((profile: 17, group: 'TW', node: n)),
++                tcPickKey((profile: 19, group: 'TW', node: 'B')),
++              ],
++            ),
++          );
++      final tested = <String>[];
++      when(
++        () => mocks.api.testDelay(
++          any(),
++          url: any(named: 'url'),
++          timeout: any(named: 'timeout'),
++          abort: any(named: 'abort'),
++        ),
++      ).thenAnswer((inv) async {
++        final name = inv.positionalArguments.first as String;
++        tested.add(name);
++        return DelayResult(
++          name: name,
++          url: inv.namedArguments[#url] as String,
++          value: 23,
++        );
++      });
++      Group group(List<String> names) => Group(
++        type: GroupType.Selector,
++        name: 'TW',
++        all: [for (final n in names) Proxy(name: n, type: 'ss')],
++      );
++      c.read(groupsProvider.notifier).value = [
++        group(['gone', 'B']),
++      ];
++      final action = c.read(profilesActionProvider.notifier);
++      if (scenario == 'ordinary') {
++        await action.updateProfile(p);
++        expect(setup.ordinary, 1);
++        expect(setup.applied.isCompleted, isFalse);
++      } else {
++        var visible = true;
++        final task = action.tcRefreshPicks(p, () => visible);
++        await setup.applied.future.timeout(const Duration(seconds: 5));
++        expect(tested, isEmpty);
++        if (scenario == 'switched') {
++          c.read(currentProfileIdProvider.notifier).value = 19;
++        }
++        if (scenario == 'left') visible = false;
++        c.read(groupsProvider.notifier).value = [
++          group(['A', 'B']),
++        ];
++        setup.resume.complete(scenario != 'failed');
++        expect(await task, scenario == 'active');
++      }
++      expect(tested, scenario == 'active' ? ['A'] : isEmpty);
++      expect(downloads, 1);
++      final saved = c.read(profilesProvider).firstWhere((e) => e.id == p.id);
++      expect(saved.selectedMap, {'TW': 'B'});
++      expect(saved.scriptId, 5);
++      expect(saved.lastUpdateDate, isNotNull);
++      expect(saved.label, 'primary');
++      expect(
++        c.read(currentProfileIdProvider),
++        scenario == 'switched' ? 19 : 17,
++      );
++      verifyNever(() => mocks.api.selectProxy(any(), any()));
++    });
++  }
 +}
 diff --git a/test/tc/shortcuts_test.dart b/test/tc/shortcuts_test.dart
 new file mode 100644
