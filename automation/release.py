@@ -41,6 +41,9 @@ def serial(version):
     return code
 
 
+TC_FOXES = ('aurora', 'window', 'rose', 'amber', 'silver', 'jade', 'ocean', 'indigo', 'mist', 'teal')
+
+
 def verify(path, version, prior_code, signed=True):
     code = serial(version)
     require(code == prior_code + 1 and prior_code >= BASE, "Unexpected version sequence")
@@ -61,6 +64,12 @@ def verify(path, version, prior_code, signed=True):
                 "Unexpected architecture in APK")
         require(hashlib.sha256(z.read("assets/flutter_assets/assets/images/icon.png")).hexdigest() == ICON,
                 "TC cat icon changed")
+        if code >= BASE + 8:
+            assets = json.loads(Path(__file__).with_name("locks.json").read_text())
+            for icon in TC_FOXES:
+                rel = "assets/images/tc_fox_" + icon + ".webp"
+                require(hashlib.sha256(z.read("assets/flutter_assets/" + rel)).hexdigest() == assets[rel],
+                        "TC app icon changed: " + icon)
         for lib in ("app", "flutter", "concord", "core_jni", "concord_tsnet", "native", "sqlite3"):
             require(z.getinfo(f"lib/arm64-v8a/lib{lib}.so").file_size > 1024, f"Missing library {lib}")
     if signed:
@@ -82,14 +91,16 @@ TC_HOOKS = {
     'lib/application.dart': ['tcIncomingLabel(url)'],
     'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'tcRedact(error.toString())', "tcRedact('[APP] $text')"],
     'lib/core/error_message.dart': ['tcRedact(_message('],
-    'lib/plugins/app.dart': ["'tcArchive'", "'tcCopySubscription'"],
+    'android/app/src/main/AndroidManifest.xml': [
+        'android:name="${applicationId}.launcher.' + icon + '"' for icon in ('classic', *TC_FOXES)],
+    'lib/plugins/app.dart': ["'tcGetIcon'", "'tcSetIcon'", "'tcArchive'", "'tcCopySubscription'"],
     'lib/providers/action.dart': ["part 'actions/tc_subscription.dart';"],
     'lib/views/logs.dart': ['tcRedact(log.payload)'],
-    'lib/providers/actions/system.dart': ['native.tcCopySubscription(url)', 'app?.tcArchive(path)'],
+    'lib/providers/actions/system.dart': ['native.tcGetIcon', 'native.tcSetIcon', 'native.tcCopySubscription(url)', 'app?.tcArchive(path)'],
     'lib/views/profiles/profiles.dart': ['.tcCopySubscription(profile.url)'],
     'android/app/src/main/kotlin/com/follow/clash/MainActivity.kt': ['setRecentsScreenshotEnabled(false)'],
     'android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt': [
-        'ClipDescription.EXTRA_IS_SENSITIVE', 'tcArchive(GlobalState.application, path)', 'tcCopySubscription'],
+        'TcLauncher.current(', 'TcLauncher.apply(', 'ClipDescription.EXTRA_IS_SENSITIVE', 'tcArchive(GlobalState.application, path)', 'tcCopySubscription'],
     'lib/views/tools.dart': ['const TcQuickRow()', 'widget: const TcResults()', 'widget: const TcNetwork()',
                              'widget: const TcBackups()', 'widget: const TcCenter()', 'const TcMotionItem()'],
     'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,',
@@ -108,8 +119,8 @@ TC_HOOKS = {
                                       'onPressed: () => showTcMotion(context, ref)',
                                       'tooltip: context.appLocalizations.tcResults',
                                        'onPressed: _results', 'builder: (_) => const TcResults()'],
-    'lib/views/about.dart': ['widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
-    'lib/views/theme.dart': ['TcAppearanceItem('],
+    'lib/views/about.dart': ['tcIconAsset(ref.watch(tcCurrentIconProvider).value)', 'widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
+    'lib/views/theme.dart': ['TcAppearanceItem(', 'TcIconSwitchItem('],
     'lib/views/backup_and_restore.dart': ['widget: const TcBackups()', '_localSnapshots(),'],
     'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check(', '.tcArchive(file.path)', 'update.matchesArchive('],
     'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
@@ -123,7 +134,9 @@ TC_HOOKS = {
     'lib/providers/actions/backup.dart': ['TcSnapshots(', 'safetyCopy: true', 'await capture(TcReason.restore)'],
 }
 TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
-TC_LABELS = ('tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
+TC_LABELS = ('tcIconSwitch', 'tcIconNames', 'tcIconPreview', 'tcIconGroup', 'tcIconCount',
+             'tcIconActive', 'tcIconReset', 'tcIconApply', 'tcIconInUse', 'tcIconFail', 'tcIconRetry',
+             'tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
              'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree',
              'tcAnimation', 'tcSyncMotion', 'tcMotionNames',
              'tcPins', 'tcStar', 'tcUnstar', 'tcStarHint', 'tcStarTest', 'tcRecent',
