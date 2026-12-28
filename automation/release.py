@@ -75,15 +75,22 @@ def verify(path, version, prior_code, signed=True):
 # TC-owned files are locked byte for byte. Shared upstream files must keep
 # these connections even after a successful three-way merge.
 TC_HOOKS = {
-    'lib/views/tools.dart': ['widget: const TcResults()', 'widget: const TcNetwork()',
+    'lib/views/tools.dart': ['const TcQuickRow()', 'widget: const TcResults()', 'widget: const TcNetwork()',
                              'widget: const TcBackups()', 'widget: const TcCenter()', 'const TcMotionItem()'],
-    'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,'],
-    'lib/views/proxies/card.dart': ['DelayTestPhase.running => TcDelayIndicator(size: slot)'],
+    'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,',
+                               'List<String> tcStars,', 'List<String> tcLooks,', 'bool tcRetryOnce,'],
+    'lib/views/proxies/card.dart': ['DelayTestPhase.running => TcDelayIndicator(size: slot)',
+                                    'tcStars: tcToggle(s.tcStars, starKey)', 'tcParsePick(starKey, id)'],
     'lib/views/proxies/list.dart': ['const TcDelayIndicator(size: 24)'],
-    'lib/views/tc_results.dart': ['TcDelayIndicator(size: 22, otherPage: true)'],
-    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)'],
+    'lib/views/tc_shortcuts.dart': ['const TcPicks()', 'const TcLooks()', 'const TcSubscriptions()', 'tcQuotas('],
+    'lib/views/tc_picks.dart': ['action.tcTestSaved', 'context.appLocalizations.tcReturnPick', 'action.tcClearRecent'],
+    'lib/views/tc_looks.dart': ['l.tcSaveLook', 'l.tcUndoLook', 'l.tcPickLook', 'TcMotionPreview('],
+    'lib/views/tc_results.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'l.tcRetryOnce',
+                                 'TcOrder.steady:', 'metrics.summary()', 'l.tcFast', '_Trend('],
+    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'TcSummary('],
     'lib/views/dashboard/widgets/service_status.dart': ['TcDelayIndicator(size: 18, otherPage: true)'],
-    'lib/views/proxies/proxies.dart': ['onPressed: () => showTcMotion(context, ref)',
+    'lib/views/proxies/proxies.dart': ['BaseNavigator.push(context, const TcPicks())',
+                                      'onPressed: () => showTcMotion(context, ref)',
                                       'tooltip: context.appLocalizations.tcResults',
                                        'onPressed: _results', 'builder: (_) => const TcResults()'],
     'lib/views/about.dart': ['widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
@@ -93,6 +100,7 @@ TC_HOOKS = {
     'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
     'lib/providers/actions/proxies.dart': [
         'tcMetrics.record(', 'tcMetrics.finish()', 'tcProbeBatches(', '_manualTest(groups, page: page)',
+        'tcRecent.value = tcRecordPick(', 'tcSavedBatches(', 'result.value == -1', '.tcRetryOnce)',
         'unawaited(tcRetryFailed())', 'await _runDelayTests(batches, full: true)'],
     'lib/providers/actions/profiles.dart': ['protect(TcReason.profile)', 'validate: _guarded(profile)'],
     'lib/providers/actions/scripts.dart': ['protect(TcReason.script)'],
@@ -101,7 +109,13 @@ TC_HOOKS = {
 TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
 TC_LABELS = ('tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
              'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree',
-             'tcAnimation', 'tcSyncMotion', 'tcMotionNames')
+             'tcAnimation', 'tcSyncMotion', 'tcMotionNames',
+             'tcPins', 'tcStar', 'tcUnstar', 'tcStarHint', 'tcStarTest', 'tcRecent',
+             'tcClearRecent', 'tcUnavailable', 'tcReturnPick', 'tcSubs', 'tcSubsHint',
+             'tcLow', 'tcSoon', 'tcEnded', 'tcLeft', 'tcNoInfo', 'tcBudget',
+             'tcLooks', 'tcSaveLook', 'tcPickLook', 'tcApplyLook', 'tcSavedLooks', 'tcUndoLook',
+             'tcRetryOnce', 'tcRetryHint', 'tcFast', 'tcSteady', 'tcDelta', 'tcSpread', 'tcMedian',
+             'tcPrivateCopy', 'tcPrivacyHint', 'tcTrend', 'tcOnlyBad', 'tcOnlyGood', 'tcShortcuts')
 
 
 def require_tc_features(read):

@@ -4508,11 +4508,47 @@ index cda69cf8587536ba8d63ed23cdd410adbae97acd..85e418e284d3ac27f74da091dd4c2fdc
  android.newDsl=true
 +force-version-code-ignoring-abi=true
 diff --git a/arb/intl_en.arb b/arb/intl_en.arb
-index 8996180152e27dd1dd8aeadae70dbd6776426515..ea325c995d88639572f1a230f2b4140ad10220d4 100644
+index 8996180152e27dd1dd8aeadae70dbd6776426515..7e69875707a5e8d3b3eaaa5fbc5f1c27b2cf100d 100644
 --- a/arb/intl_en.arb
 +++ b/arb/intl_en.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "Quick picks",
++  "tcStar": "Favorite",
++  "tcUnstar": "Unfavorite",
++  "tcStarHint": "Long-press a proxy card to save it. Only manual groups allow switching here.",
++  "tcStarTest": "Test favorites only",
++  "tcRecent": "Recent picks",
++  "tcClearRecent": "Clear recent picks",
++  "tcUnavailable": "Unavailable in this group",
++  "tcReturnPick": "Switch back",
++  "tcSubs": "Plan alerts",
++  "tcSubsHint": "In-app alert at 10% data left or 7 days to expiry, based on the last update.",
++  "tcLow": "Low data",
++  "tcSoon": "Expiring soon",
++  "tcEnded": "Expired",
++  "tcLeft": "Data left",
++  "tcNoInfo": "No data provided",
++  "tcBudget": "Per day until expiry",
++  "tcLooks": "My looks",
++  "tcSaveLook": "Save this pair",
++  "tcPickLook": "Shuffle preview",
++  "tcApplyLook": "Apply both",
++  "tcSavedLooks": "Saved pairs",
++  "tcUndoLook": "Restore last look",
++  "tcRetryOnce": "Retry timeouts once",
++  "tcRetryHint": "Manual tests only. May add one timeout period.",
++  "tcFast": "Fastest first",
++  "tcSteady": "Stability first",
++  "tcDelta": "Change",
++  "tcSpread": "Latency range",
++  "tcMedian": "Median",
++  "tcPrivateCopy": "Copy private summary",
++  "tcPrivacyHint": "No IP, node names, subscription or test URLs.",
++  "tcTrend": "Latency trend",
++  "tcOnlyBad": "Failed only",
++  "tcOnlyGood": "Available only",
++  "tcShortcuts": "Shortcuts",
 +  "tcAnimation": "Delay animation",
 +  "tcSyncMotion": "Use on other pages",
 +  "tcMotionNames": "Default|Spinning disc|Pulse|Spiral|Three stars|Jumping beads|Orbit|Fading ring|Four corners|Waves|Double bounce|Twin stars|Nine squares|Dancing squares|Twin arcs|Fading tiles|Fading grid|Folding cube|Turning hourglass|Piano keys|Falling sand|Crystal timer|Pulsing grid|Heartbeat|Halo|Ripples|Flipping tile|Flipping disc|Circle to square|Wandering cubes|Overlapping waves",
@@ -4593,7 +4629,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..ea325c995d88639572f1a230f2b4140a
    "rule": "Rule",
    "rules": "Rules",
    "global": "Global",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "Scan the code with your phone's camera and paste the link on the page that opens. Both devices need to be on the same network.",
    "sendFromPhoneNoNetwork": "This device is not connected to a local network",
    "sendFromPhonePermissionDenied": "Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app's settings.",
@@ -4602,7 +4638,7 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..ea325c995d88639572f1a230f2b4140a
    "sendFromPhonePageHint": "Subscription link or proxy share link",
    "send": "Send",
    "sendFromPhonePageSent": "Sent. Confirm the import on the other device.",
-@@ -478,7 +555,7 @@
+@@ -478,7 +591,7 @@
    "actionDelayTest": "Test all delays",
    "actionUpdateProfiles": "Update profiles",
    "disclaimer": "Disclaimer",
@@ -4612,11 +4648,47 @@ index 8996180152e27dd1dd8aeadae70dbd6776426515..ea325c995d88639572f1a230f2b4140a
    "disclaimerSoftwareContent": "The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.",
    "disclaimerNoServiceStatement": "The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.",
 diff --git a/arb/intl_es.arb b/arb/intl_es.arb
-index 77265b800dbb1471d5ff9f7c22bf761eb881594f..d3c8e0bd481cf239e873435a1a5d0acc8c7dfa98 100644
+index 77265b800dbb1471d5ff9f7c22bf761eb881594f..2f40488055f6499f58bce42aa240b45dfb86b10a 100644
 --- a/arb/intl_es.arb
 +++ b/arb/intl_es.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "Favoritos",
++  "tcStar": "Favorito",
++  "tcUnstar": "Quitar de favoritos",
++  "tcStarHint": "Mantén pulsada una tarjeta para guardarla. Solo se cambia dentro de grupos manuales.",
++  "tcStarTest": "Probar favoritos",
++  "tcRecent": "Selecciones recientes",
++  "tcClearRecent": "Borrar historial",
++  "tcUnavailable": "No disponible en el grupo",
++  "tcReturnPick": "Volver al anterior",
++  "tcSubs": "Suscripciones",
++  "tcSubsHint": "Avisos aquí al quedar un 10 % de datos o 7 días de vigencia, según la última actualización.",
++  "tcLow": "Pocos datos",
++  "tcSoon": "Caduca pronto",
++  "tcEnded": "Caducada",
++  "tcLeft": "Datos restantes",
++  "tcNoInfo": "Sin datos",
++  "tcBudget": "Por día hasta caducar",
++  "tcLooks": "Mis estilos",
++  "tcSaveLook": "Guardar combinación",
++  "tcPickLook": "Vista aleatoria",
++  "tcApplyLook": "Aplicar ambos",
++  "tcSavedLooks": "Combinaciones guardadas",
++  "tcUndoLook": "Restaurar estilo anterior",
++  "tcRetryOnce": "Reintentar una vez si se agota el tiempo",
++  "tcRetryHint": "Solo pruebas manuales. Puede tardar el doble.",
++  "tcFast": "Menor latencia",
++  "tcSteady": "Estabilidad",
++  "tcDelta": "Cambio",
++  "tcSpread": "Variación",
++  "tcMedian": "Mediana",
++  "tcPrivateCopy": "Copiar resumen anónimo",
++  "tcPrivacyHint": "Sin IP, nombres de nodo ni URL de suscripción o prueba.",
++  "tcTrend": "Evolución de la latencia",
++  "tcOnlyBad": "Solo fallos",
++  "tcOnlyGood": "Solo disponibles",
++  "tcShortcuts": "Atajos",
 +  "tcAnimation": "Animación de latencia",
 +  "tcSyncMotion": "Usar en otras páginas",
 +  "tcMotionNames": "Predeterminada|Disco giratorio|Pulso|Espiral|Tres estrellas|Cuentas|Órbita|Anillo tenue|Cuatro esquinas|Ondas|Doble rebote|Estrellas gemelas|Nueve cuadros|Cuadros danzantes|Arcos gemelos|Mosaico tenue|Cuadrícula tenue|Cubo plegable|Reloj giratorio|Teclas de piano|Arena en caída|Reloj de cristal|Matriz pulsante|Latido|Halo|Ondulaciones|Placa giratoria|Disco abatible|Círculo y cuadrado|Cubos viajeros|Olas superpuestas",
@@ -4697,7 +4769,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..d3c8e0bd481cf239e873435a1a5d0acc
    "rule": "Regla",
    "rules": "Reglas",
    "global": "Global",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
    "sendFromPhoneNoNetwork": "Este dispositivo no está conectado a una red local",
    "sendFromPhonePermissionDenied": "Para recibir un enlace desde el teléfono, FlClash necesita el permiso Dispositivos cercanos, que le da acceso a la red local. Actívalo en los ajustes de la aplicación.",
@@ -4706,7 +4778,7 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..d3c8e0bd481cf239e873435a1a5d0acc
    "sendFromPhonePageHint": "Enlace de suscripción o enlace para compartir un proxy",
    "send": "Enviar",
    "sendFromPhonePageSent": "Enviado. Confirma la importación en el otro dispositivo.",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "Probar la latencia de todos",
    "actionUpdateProfiles": "Actualizar perfiles",
    "disclaimer": "Aviso legal",
@@ -4716,11 +4788,47 @@ index 77265b800dbb1471d5ff9f7c22bf761eb881594f..d3c8e0bd481cf239e873435a1a5d0acc
    "disclaimerSoftwareContent": "El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.",
    "disclaimerNoServiceStatement": "El Software en sí no proporciona ningún servidor proxy, nodo, suscripción ni servicio de acceso a la red, y no mantiene ninguna relación de asociación, representación ni garantía con ningún proveedor de dichos servicios.",
 diff --git a/arb/intl_fr.arb b/arb/intl_fr.arb
-index 9457035395a0021fbfc460e8c4e80b951d33a4b3..43336d7beb860f649a1035b2d68fa72af6c4b1da 100644
+index 9457035395a0021fbfc460e8c4e80b951d33a4b3..020490a0c88dbf7921a9b51c5db37b7587b9cdfb 100644
 --- a/arb/intl_fr.arb
 +++ b/arb/intl_fr.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "Accès rapide",
++  "tcStar": "Favori",
++  "tcUnstar": "Retirer des favoris",
++  "tcStarHint": "Appui long sur une carte pour la garder. Changement dans les groupes manuels uniquement.",
++  "tcStarTest": "Tester les favoris",
++  "tcRecent": "Choix récents",
++  "tcClearRecent": "Effacer l’historique",
++  "tcUnavailable": "Indisponible dans ce groupe",
++  "tcReturnPick": "Revenir au choix précédent",
++  "tcSubs": "Abonnements",
++  "tcSubsHint": "Alerte ici à 10 % de données restantes ou à 7 jours de l’échéance, selon la dernière mise à jour.",
++  "tcLow": "Peu de données",
++  "tcSoon": "Expire bientôt",
++  "tcEnded": "Expiré",
++  "tcLeft": "Données restantes",
++  "tcNoInfo": "Données indisponibles",
++  "tcBudget": "Par jour avant échéance",
++  "tcLooks": "Mes styles",
++  "tcSaveLook": "Garder ce duo",
++  "tcPickLook": "Aperçu aléatoire",
++  "tcApplyLook": "Appliquer le duo",
++  "tcSavedLooks": "Duos enregistrés",
++  "tcUndoLook": "Style précédent",
++  "tcRetryOnce": "Réessayer une fois si le délai est dépassé",
++  "tcRetryHint": "Tests manuels uniquement. Le délai peut doubler.",
++  "tcFast": "Latence croissante",
++  "tcSteady": "Stabilité",
++  "tcDelta": "Écart",
++  "tcSpread": "Amplitude",
++  "tcMedian": "Médiane",
++  "tcPrivateCopy": "Copier un résumé anonymisé",
++  "tcPrivacyHint": "Sans IP, noms de nœuds ni URL d’abonnement ou de test.",
++  "tcTrend": "Évolution de la latence",
++  "tcOnlyBad": "Échecs seuls",
++  "tcOnlyGood": "Disponibles",
++  "tcShortcuts": "Raccourcis",
 +  "tcAnimation": "Animation de latence",
 +  "tcSyncMotion": "Utiliser sur les autres pages",
 +  "tcMotionNames": "Par défaut|Disque tournant|Pulsation|Spirale|Trois étoiles|Perles|Orbite|Anneau fondu|Quatre coins|Vagues|Double rebond|Étoiles jumelles|Neuf carrés|Carrés dansants|Arcs jumeaux|Tuiles en fondu|Grille en fondu|Cube pliant|Sablier tournant|Touches de piano|Sable fin|Sablier en verre|Grille pulsée|Battement de cœur|Halo|Ondulations|Plaque basculante|Disque basculant|Cercle et carré|Cubes mobiles|Vagues croisées",
@@ -4801,7 +4909,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..43336d7beb860f649a1035b2d68fa72a
    "rule": "Règle",
    "rules": "Règles",
    "global": "Global",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "Scannez le code avec l'appareil photo du téléphone, puis collez le lien dans la page qui s'ouvre. Les deux appareils doivent être sur le même réseau.",
    "sendFromPhoneNoNetwork": "Cet appareil n'est connecté à aucun réseau local",
    "sendFromPhonePermissionDenied": "Pour recevoir un lien depuis le téléphone, FlClash a besoin de l'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l'application.",
@@ -4810,7 +4918,7 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..43336d7beb860f649a1035b2d68fa72a
    "sendFromPhonePageHint": "Lien d'abonnement ou lien de partage de proxy",
    "send": "Envoyer",
    "sendFromPhonePageSent": "Envoyé. Confirmez l'importation sur l'autre appareil.",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "Tester tous les délais",
    "actionUpdateProfiles": "Mettre à jour les profils",
    "disclaimer": "Avertissement",
@@ -4820,11 +4928,47 @@ index 9457035395a0021fbfc460e8c4e80b951d33a4b3..43336d7beb860f649a1035b2d68fa72a
    "disclaimerSoftwareContent": "Le Logiciel est un client proxy réseau open source construit sur le cœur Concord. Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.",
    "disclaimerNoServiceStatement": "Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.",
 diff --git a/arb/intl_ja.arb b/arb/intl_ja.arb
-index 64c0b05acff37893442ce80ea6303c093bd67a7d..f9c7bfca96658869b9ff65520bdd18172a0dd8cc 100644
+index 64c0b05acff37893442ce80ea6303c093bd67a7d..f812296c70636229cf880a9c237a306c856d5ab5 100644
 --- a/arb/intl_ja.arb
 +++ b/arb/intl_ja.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "よく使うノード",
++  "tcStar": "お気に入り",
++  "tcUnstar": "お気に入りを解除",
++  "tcStarHint": "ノードを長押しして保存。ここで切り替えられるのは手動グループだけです。",
++  "tcStarTest": "お気に入りだけテスト",
++  "tcRecent": "最近の手動選択",
++  "tcClearRecent": "履歴を消去",
++  "tcUnavailable": "このグループで利用不可",
++  "tcReturnPick": "前の選択に戻す",
++  "tcSubs": "契約の通知",
++  "tcSubsHint": "最終更新時の情報で残量が10%以下、または期限まで7日以内ならここに表示します。",
++  "tcLow": "残量わずか",
++  "tcSoon": "まもなく期限切れ",
++  "tcEnded": "期限切れ",
++  "tcLeft": "残りの通信量",
++  "tcNoInfo": "情報なし",
++  "tcBudget": "期限までの1日分",
++  "tcLooks": "マイスタイル",
++  "tcSaveLook": "この組合せを保存",
++  "tcPickLook": "別の組合せを試す",
++  "tcApplyLook": "両方を適用",
++  "tcSavedLooks": "保存した組合せ",
++  "tcUndoLook": "元のスタイルに戻す",
++  "tcRetryOnce": "タイムアウト時に1回再試行",
++  "tcRetryHint": "手動テストのみ。待ち時間が1回分増える場合があります。",
++  "tcFast": "低遅延順",
++  "tcSteady": "安定順",
++  "tcDelta": "前回比",
++  "tcSpread": "遅延の幅",
++  "tcMedian": "中央値",
++  "tcPrivateCopy": "匿名の要約をコピー",
++  "tcPrivacyHint": "IP、ノード名、購読・テストURLを除外。",
++  "tcTrend": "遅延の推移",
++  "tcOnlyBad": "失敗のみ",
++  "tcOnlyGood": "利用可能のみ",
++  "tcShortcuts": "ショートカット",
 +  "tcAnimation": "遅延テストのアニメーション",
 +  "tcSyncMotion": "他のページにも適用",
 +  "tcMotionNames": "デフォルト|回転ディスク|パルス|光のらせん|三つ星|弾むビーズ|軌道|消えるリング|四隅の光|波形|二重の鼓動|双子星|九つのタイル|踊る四角|二つの弧|揺らぐタイル|点滅グリッド|折り畳むキューブ|回る砂時計|ピアノの鍵盤|落ちる砂|ガラスの砂時計|脈打つ格子|ハート|光輪|波紋|反転する板|反転する円|円と四角|巡るキューブ|重なる波",
@@ -4905,7 +5049,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f9c7bfca96658869b9ff65520bdd1817
    "rule": "ルール",
    "rules": "ルール",
    "global": "グローバル",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
    "sendFromPhoneNoNetwork": "このデバイスはローカルネットワークに接続されていません",
    "sendFromPhonePermissionDenied": "スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。",
@@ -4914,7 +5058,7 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f9c7bfca96658869b9ff65520bdd1817
    "sendFromPhonePageHint": "サブスクリプションリンクまたはプロキシ共有リンク",
    "send": "送信",
    "sendFromPhonePageSent": "送信しました。もう一方のデバイスでインポートを確認してください。",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "すべての遅延をテスト",
    "actionUpdateProfiles": "プロファイルを更新",
    "disclaimer": "免責事項",
@@ -4924,11 +5068,47 @@ index 64c0b05acff37893442ce80ea6303c093bd67a7d..f9c7bfca96658869b9ff65520bdd1817
    "disclaimerSoftwareContent": "本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。",
    "disclaimerNoServiceStatement": "本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。",
 diff --git a/arb/intl_ko.arb b/arb/intl_ko.arb
-index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..f5d7e25b89f3379478b9a52833361fd382677dcb 100644
+index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..84d15859282bc163aebff067ce3908fdcfb36b4e 100644
 --- a/arb/intl_ko.arb
 +++ b/arb/intl_ko.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "자주 쓰는 노드",
++  "tcStar": "즐겨찾기",
++  "tcUnstar": "즐겨찾기 해제",
++  "tcStarHint": "노드 카드를 길게 눌러 저장하세요. 여기서는 수동 그룹만 전환할 수 있습니다.",
++  "tcStarTest": "즐겨찾기만 테스트",
++  "tcRecent": "최근 선택",
++  "tcClearRecent": "기록 지우기",
++  "tcUnavailable": "그룹에서 사용 불가",
++  "tcReturnPick": "이전 선택으로",
++  "tcSubs": "구독 알림",
++  "tcSubsHint": "최근 갱신 기준으로 잔여량이 10% 이하이거나 7일 이내 만료되면 여기에 표시합니다.",
++  "tcLow": "잔여량 부족",
++  "tcSoon": "곧 만료",
++  "tcEnded": "만료됨",
++  "tcLeft": "잔여 데이터",
++  "tcNoInfo": "정보 없음",
++  "tcBudget": "만료일까지 하루당",
++  "tcLooks": "내 스타일",
++  "tcSaveLook": "이 조합 저장",
++  "tcPickLook": "다른 조합 미리보기",
++  "tcApplyLook": "둘 다 적용",
++  "tcSavedLooks": "저장한 조합",
++  "tcUndoLook": "이전 스타일로",
++  "tcRetryOnce": "시간 초과 시 한 번 재시도",
++  "tcRetryHint": "수동 테스트만 적용되며 대기 시간이 늘어날 수 있습니다.",
++  "tcFast": "낮은 지연순",
++  "tcSteady": "안정성순",
++  "tcDelta": "변화",
++  "tcSpread": "지연 범위",
++  "tcMedian": "중앙값",
++  "tcPrivateCopy": "익명 요약 복사",
++  "tcPrivacyHint": "IP, 노드 이름, 구독 및 테스트 URL은 제외합니다.",
++  "tcTrend": "지연 추이",
++  "tcOnlyBad": "실패만",
++  "tcOnlyGood": "사용 가능만",
++  "tcShortcuts": "바로가기",
 +  "tcAnimation": "지연 시간 애니메이션",
 +  "tcSyncMotion": "다른 페이지에도 적용",
 +  "tcMotionNames": "기본값|회전 원판|맥동|나선|세 별|구슬|궤도|사라지는 고리|네 모서리|파도|이중 반동|쌍둥이별|아홉 사각형|춤추는 사각형|두 개의 호|빛나는 타일|점멸 격자|접히는 큐브|회전 모래시계|피아노 건반|흐르는 모래|유리 모래시계|맥동 격자|심장 박동|후광|잔물결|뒤집히는 판|뒤집히는 원판|원과 사각형|도는 큐브|겹치는 물결",
@@ -5009,7 +5189,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..f5d7e25b89f3379478b9a52833361fd3
    "rule": "규칙",
    "rules": "규칙",
    "global": "전역",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
    "sendFromPhoneNoNetwork": "이 기기는 로컬 네트워크에 연결되어 있지 않습니다",
    "sendFromPhonePermissionDenied": "휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 '근처 기기' 권한이 필요합니다. 앱 설정에서 켜 주세요.",
@@ -5018,7 +5198,7 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..f5d7e25b89f3379478b9a52833361fd3
    "sendFromPhonePageHint": "구독 링크 또는 프록시 공유 링크",
    "send": "보내기",
    "sendFromPhonePageSent": "보냈습니다. 다른 기기에서 가져오기를 확인하세요.",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "모든 지연 테스트",
    "actionUpdateProfiles": "프로필 업데이트",
    "disclaimer": "면책 조항",
@@ -5028,11 +5208,47 @@ index 8b7c0a7be156ca81023d6afdf2992a83019c7e05..f5d7e25b89f3379478b9a52833361fd3
    "disclaimerSoftwareContent": "본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.",
    "disclaimerNoServiceStatement": "본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.",
 diff --git a/arb/intl_ru.arb b/arb/intl_ru.arb
-index a4e52165d8ebf5a0e276e99640e9ba21708be962..e44b32481a4168682125d23f82e63b636cd492ac 100644
+index a4e52165d8ebf5a0e276e99640e9ba21708be962..89780f98bc069464b4ef569c25a95c1fb8250d0a 100644
 --- a/arb/intl_ru.arb
 +++ b/arb/intl_ru.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "Быстрый выбор",
++  "tcStar": "В избранное",
++  "tcUnstar": "Убрать из избранного",
++  "tcStarHint": "Удерживайте карточку для сохранения. Переключение возможно только в ручных группах.",
++  "tcStarTest": "Тест избранных",
++  "tcRecent": "Недавний выбор",
++  "tcClearRecent": "Очистить историю",
++  "tcUnavailable": "Нет в этой группе",
++  "tcReturnPick": "Вернуться к прошлому",
++  "tcSubs": "Подписки",
++  "tcSubsHint": "Здесь появится предупреждение, если осталось до 10 % трафика или до 7 дней. Данные на момент обновления.",
++  "tcLow": "Мало трафика",
++  "tcSoon": "Скоро истечёт",
++  "tcEnded": "Истекла",
++  "tcLeft": "Остаток",
++  "tcNoInfo": "Данных нет",
++  "tcBudget": "В день до истечения",
++  "tcLooks": "Мои стили",
++  "tcSaveLook": "Сохранить набор",
++  "tcPickLook": "Другой вариант",
++  "tcApplyLook": "Применить набор",
++  "tcSavedLooks": "Сохранённые наборы",
++  "tcUndoLook": "Вернуть прошлый стиль",
++  "tcRetryOnce": "Повторить один раз при тайм-ауте",
++  "tcRetryHint": "Только для ручных тестов. Ожидание может удвоиться.",
++  "tcFast": "По задержке",
++  "tcSteady": "По стабильности",
++  "tcDelta": "Изменение",
++  "tcSpread": "Разброс",
++  "tcMedian": "Медиана",
++  "tcPrivateCopy": "Скопировать без личных данных",
++  "tcPrivacyHint": "Без IP, имён узлов и ссылок на подписки или тесты.",
++  "tcTrend": "История задержки",
++  "tcOnlyBad": "Только ошибки",
++  "tcOnlyGood": "Только доступные",
++  "tcShortcuts": "Быстрый доступ",
 +  "tcAnimation": "Анимация задержки",
 +  "tcSyncMotion": "Применять на других страницах",
 +  "tcMotionNames": "По умолчанию|Вращение диска|Пульс|Спираль|Три звезды|Бусины|Орбита|Затухающее кольцо|Четыре угла|Волны|Двойной отскок|Две звезды|Девять плиток|Танец квадратов|Две дуги|Мерцание плиток|Мерцание сетки|Складной куб|Поворот часов|Клавиши|Песок|Песочные часы|Пульсация сетки|Сердцебиение|Ореол|Рябь|Переворот плитки|Переворот диска|Круг и квадрат|Два кубика|Наложение волн",
@@ -5113,7 +5329,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e44b32481a4168682125d23f82e63b63
    "rule": "Правило",
    "rules": "Правила",
    "global": "Глобальный",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
    "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
    "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
@@ -5122,7 +5338,7 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e44b32481a4168682125d23f82e63b63
    "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
    "send": "Отправить",
    "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "Проверить все задержки",
    "actionUpdateProfiles": "Обновить профили",
    "disclaimer": "Отказ от ответственности",
@@ -5132,11 +5348,47 @@ index a4e52165d8ebf5a0e276e99640e9ba21708be962..e44b32481a4168682125d23f82e63b63
    "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
    "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
 diff --git a/arb/intl_zh.arb b/arb/intl_zh.arb
-index 478c2d571184c8f63ad6761dde6e29af6614f3f0..ab51b85c3e5814953e23a48a7147825c2e2b5b5b 100644
+index 478c2d571184c8f63ad6761dde6e29af6614f3f0..47a3191650f25703029f7fc4aaec0227b280e810 100644
 --- a/arb/intl_zh.arb
 +++ b/arb/intl_zh.arb
-@@ -1,4 +1,81 @@
+@@ -1,4 +1,117 @@
  {
++  "tcPins": "常用节点",
++  "tcStar": "收藏",
++  "tcUnstar": "取消收藏",
++  "tcStarHint": "长按代理卡片即可收藏。自动组仅测速，手选组可在原组内切换。",
++  "tcStarTest": "仅测收藏节点",
++  "tcRecent": "最近手选",
++  "tcClearRecent": "清空本次记录",
++  "tcUnavailable": "当前分组中不可用",
++  "tcReturnPick": "切回上次选择",
++  "tcSubs": "订阅提醒",
++  "tcSubsHint": "按订阅上次更新的数据，剩余流量不超过 10% 或 7 天内到期时在这里提醒。",
++  "tcLow": "流量不足",
++  "tcSoon": "即将到期",
++  "tcEnded": "已到期",
++  "tcLeft": "剩余流量",
++  "tcNoInfo": "订阅未提供数据",
++  "tcBudget": "按到期日均分",
++  "tcLooks": "我的搭配",
++  "tcSaveLook": "收藏这套搭配",
++  "tcPickLook": "换一组预览",
++  "tcApplyLook": "应用这套搭配",
++  "tcSavedLooks": "已收藏的搭配",
++  "tcUndoLook": "恢复上套搭配",
++  "tcRetryOnce": "超时自动再测一次",
++  "tcRetryHint": "仅用于手动测速，可能多等一个超时时间。",
++  "tcFast": "低延迟优先",
++  "tcSteady": "稳定优先",
++  "tcDelta": "较上次",
++  "tcSpread": "延迟波动",
++  "tcMedian": "中位数",
++  "tcPrivateCopy": "复制脱敏摘要",
++  "tcPrivacyHint": "不含 IP、节点名、订阅和测试地址。",
++  "tcTrend": "延迟趋势",
++  "tcOnlyBad": "只看失败",
++  "tcOnlyGood": "只看可用",
++  "tcShortcuts": "快捷入口",
 +  "tcAnimation": "延迟动画",
 +  "tcSyncMotion": "同步动画到其他页面",
 +  "tcMotionNames": "默认|单圆自转|脉冲律动|流光旋绕|三星舒合|灵珠跃动|圆环流转|环影隐渐|四方烁动|波浪起伏|双重弹奏|双星追逐|九宫烁影|方块起舞|双环回旋|方影微漾|栅格隐现|魔方翻折|沙漏翻转|琴键律动|流沙倾注|玉漏凝光|矩阵脉动|怦然心动|光环流转|水波荡漾|灵板翻转|圆盘翻转|方圆化境|双角巡游|波澜叠转",
@@ -5217,7 +5469,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..ab51b85c3e5814953e23a48a7147825c
    "rule": "规则",
    "rules": "规则",
    "global": "全局",
-@@ -132,7 +209,7 @@
+@@ -132,7 +245,7 @@
    "sendFromPhoneTip": "用手机相机扫描二维码，在打开的页面里粘贴链接。两台设备需要连在同一个网络。",
    "sendFromPhoneNoNetwork": "这台设备没有连接局域网",
    "sendFromPhonePermissionDenied": "从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。",
@@ -5226,7 +5478,7 @@ index 478c2d571184c8f63ad6761dde6e29af6614f3f0..ab51b85c3e5814953e23a48a7147825c
    "sendFromPhonePageHint": "订阅链接或代理分享链接",
    "send": "发送",
    "sendFromPhonePageSent": "已发送，请在另一台设备上确认导入。",
-@@ -429,7 +506,7 @@
+@@ -429,7 +542,7 @@
    "actionDelayTest": "测试全部延迟",
    "actionUpdateProfiles": "更新全部配置",
    "disclaimer": "免责声明",
@@ -12103,11 +12355,13 @@ index 0000000000000000000000000000000000000000..a26a22359ec9d7d287ad409d9aab55c3
 +}
 diff --git a/lib/common/tc_metrics.dart b/lib/common/tc_metrics.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..4c05bf6783b870dbdb3a680657018adb0a4f9955
+index 0000000000000000000000000000000000000000..db2ddc77dd6f6fb844bf99aad7a5d2ec6d482adc
 --- /dev/null
 +++ b/lib/common/tc_metrics.dart
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,132 @@
 +import 'package:flutter/foundation.dart';
++
++enum TcOrder { all, failed, good, fast, steady }
 +
 +class TcMeasurement {
 +  TcMeasurement(this.proxyName, this.testUrl);
@@ -12118,28 +12372,93 @@ index 0000000000000000000000000000000000000000..4c05bf6783b870dbdb3a680657018adb
 +  List<int> get samples => List.unmodifiable(_values);
 +  int? get value => _values.lastOrNull;
 +  bool get failed => value != null && value! <= 0;
-+  int get good => _values.where((v) => v > 0).length;
++  int good = 0;
++  int? spread;
++  int? median;
++  int? delta;
 +  int get rate => _values.isEmpty ? 0 : (100 * good / _values.length).round();
 +
 +  void add(int ms, DateTime date) {
 +    at = date;
++    final last = value;
++    delta = last != null && last > 0 && ms > 0 ? ms - last : null;
 +    if (_values.length == 20) _values.removeAt(0);
 +    _values.add(ms);
++    final times = _values.where((e) => e > 0).toList()..sort();
++    good = times.length;
++    spread = good < 2 ? null : times.last - times.first;
++    median = good == 0
++        ? null
++        : ((times[(good - 1) ~/ 2] + times[good ~/ 2]) / 2).round();
 +  }
++}
++
++int _compare(TcMeasurement a, TcMeasurement b, TcOrder order) {
++  if (a.failed != b.failed) {
++    final first = order == TcOrder.all;
++    return a.failed == first ? -1 : 1;
++  }
++  if (!a.failed) {
++    if (order == TcOrder.steady) {
++      if ((a.good >= 3) != (b.good >= 3)) return a.good >= 3 ? -1 : 1;
++      final rate = b.rate.compareTo(a.rate);
++      if (rate != 0) return rate;
++      final diff = (a.spread ?? 0x7fffffff).compareTo(b.spread ?? 0x7fffffff);
++      if (diff != 0) return diff;
++      final typical = a.median!.compareTo(b.median!);
++      if (typical != 0) return typical;
++    }
++    if (order == TcOrder.fast) {
++      final diff = a.value!.compareTo(b.value!);
++      if (diff != 0) return diff;
++    }
++  }
++  final date = b.at!.compareTo(a.at!);
++  return date != 0 ? date : a.proxyName.compareTo(b.proxyName);
 +}
 +
 +class TcMetrics extends ChangeNotifier {
 +  final _data = <String, TcMeasurement>{};
++  final _active = <String>{};
++  final progress = ValueNotifier<(int, int)>((0, 0));
 +  bool busy = false;
 +  Iterable<TcMeasurement> get measured =>
 +      _data.values.where((m) => m.at != null);
 +  Iterable<TcMeasurement> get failed => measured.where((m) => m.failed);
 +
++  List<TcMeasurement> ordered(TcOrder order) =>
++      measured
++          .where(
++            (m) => switch (order) {
++              TcOrder.failed => m.failed,
++              TcOrder.good => !m.failed,
++              _ => true,
++            },
++          )
++          .toList()
++        ..sort((a, b) => _compare(a, b, order));
++
++  String summary() {
++    final times = [
++      for (final m in measured)
++        if (!m.failed) m.value!,
++    ]..sort();
++    final ok = times.length;
++    final median = ok == 0
++        ? '—'
++        : '${((times[(ok - 1) ~/ 2] + times[ok ~/ 2]) / 2).round()} ms';
++    return 'TC · OK $ok/${measured.length} · P50 $median';
++  }
++
 +  void begin(Iterable<String> keys, {required bool full}) {
-+    if (full) {
-+      final active = keys.toSet();
-+      _data.removeWhere((key, _) => !active.contains(key));
-+    }
++    final batch = keys.toSet();
++    if (full) _data.removeWhere((key, _) => !batch.contains(key));
++    if (!busy) _active.clear();
++    final added = batch.difference(_active);
++    _active.addAll(added);
++    final old = busy ? progress.value.$2 : 0;
++    final total = old + added.length;
++    progress.value = (total - _active.length, total);
 +    if (!busy) {
 +      busy = true;
 +      notifyListeners();
@@ -12148,16 +12467,28 @@ index 0000000000000000000000000000000000000000..4c05bf6783b870dbdb3a680657018adb
 +
 +  void record(String key, String name, String url, int value, DateTime at) {
 +    (_data[key] ??= TcMeasurement(name, url)).add(value, at);
++    if (_active.remove(key)) {
++      final total = progress.value.$2;
++      progress.value = (total - _active.length, total);
++    }
 +  }
 +
 +  void finish() {
 +    busy = false;
++    _active.clear();
 +    notifyListeners();
 +  }
 +
 +  void clear() {
 +    _data.clear();
++    progress.value = (0, 0);
 +    finish();
++  }
++
++  @override
++  void dispose() {
++    progress.dispose();
++    super.dispose();
 +  }
 +}
 diff --git a/lib/common/tc_motion.dart b/lib/common/tc_motion.dart
@@ -12413,6 +12744,171 @@ index 0000000000000000000000000000000000000000..234ac4554ed4675347f2d3f2ae8fe041
 +    ));
 +  }
 +  return result;
++}
+diff --git a/lib/common/tc_quick.dart b/lib/common/tc_quick.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a8079d5fe6593d3b6d203edc7739f86ddfbf0225
+--- /dev/null
++++ b/lib/common/tc_quick.dart
+@@ -0,0 +1,159 @@
++import 'dart:convert';
++import 'dart:math' as math;
++
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++
++import 'tc_motion.dart';
++import 'tc_probes.dart';
++
++typedef TcPick = ({int profile, String group, String node});
++typedef TcLook = ({int theme, TcMotion motion});
++
++String tcPickKey(TcPick item) =>
++    jsonEncode([item.profile, item.group, item.node]);
++
++TcPick? tcParsePick(String raw, int profile) {
++  try {
++    if (jsonDecode(raw) case [
++      final int id,
++      final String group,
++      final String name,
++    ]) {
++      if (id == profile && group.isNotEmpty && tcTestableName(name)) {
++        return (profile: id, group: group, node: name);
++      }
++    }
++  } on FormatException {
++    return null;
++  }
++  return null;
++}
++
++List<String> tcToggle(List<String> items, String key) => items.contains(key)
++    ? [
++        for (final e in items)
++          if (e != key) e,
++      ]
++    : [key, ...items];
++
++List<TcPick> tcRecordPick(List<TcPick> before, TcPick item, String previous) {
++  if (item.node.isEmpty || item.node == previous) return before;
++  final picks = <TcPick>{
++    if (tcTestableName(item.node)) item,
++    if (tcTestableName(previous))
++      (profile: item.profile, group: item.group, node: previous),
++    ...before.where((p) => p.profile == item.profile),
++  };
++  return picks.take(12).toList(growable: false);
++}
++
++typedef TcResolved = ({Group group, Proxy proxy});
++Map<TcPick, TcResolved> tcResolve(
++  Iterable<TcPick> picks,
++  int profile,
++  List<Group> groups,
++) {
++  final wants = <String, Set<String>>{};
++  for (final pick in picks) {
++    if (pick.profile == profile) {
++      (wants[pick.group] ??= <String>{}).add(pick.node);
++    }
++  }
++  final result = <TcPick, TcResolved>{};
++  for (final entry in wants.entries) {
++    final group = groups.getGroup(entry.key);
++    if (group == null || group.hidden == true) continue;
++    for (final p in group.all) {
++      if (!entry.value.contains(p.name) || !tcTestableName(p.name)) continue;
++      result[(profile: profile, group: group.name, node: p.name)] = (
++        group: group,
++        proxy: p,
++      );
++    }
++  }
++  return result;
++}
++
++List<TcProbeBatch> tcSavedBatches(
++  Iterable<TcResolved> rows,
++  List<Group> groups,
++) {
++  final batches = <String?, Map<String, Proxy>>{};
++  for (final row in rows) {
++    if (tcProbeNode(row.proxy, groups) ||
++        groups.getGroup(row.proxy.name) != null) {
++      (batches[row.group.testUrl] ??= {})[row.proxy.name] = row.proxy;
++    }
++  }
++  return [
++    for (final r in batches.entries)
++      (testUrl: r.key, proxies: r.value.values.toList()),
++  ];
++}
++
++String tcLookKey(TcLook look) => '${look.theme}:${look.motion.name}';
++TcLook? tcParseLook(String text, int count) {
++  final parts = text.split(':');
++  if (parts.length != 2) return null;
++  final n = int.tryParse(parts.first);
++  if (n == null || n < 0 || n >= count) return null;
++  final motion = TcMotion.values.where((e) => e.name == parts.last).firstOrNull;
++  return motion == null ? null : (theme: n, motion: motion);
++}
++
++class TcQuota {
++  TcQuota(this.profile, DateTime now) {
++    final info = profile.subscriptionInfo;
++    if (info == null || profile.type != ProfileType.url) return;
++    if (info.total > 0 && info.download >= 0 && info.upload >= 0) {
++      final left = math.max(0, info.total - info.upload - info.download);
++      remaining = left;
++      low = left <= info.total ~/ 10;
++    }
++    if (info.expire > 0 && info.expire <= 253402300799) {
++      expiry = info.expireDate;
++      final diff = expiry!.difference(now);
++      expired = diff <= Duration.zero;
++      soon = !expired && diff <= const Duration(days: 7);
++      if (!expired) {
++        days = (diff.inMicroseconds / Duration.microsecondsPerDay).ceil();
++      }
++    }
++  }
++  final Profile profile;
++  int? remaining;
++  DateTime? expiry;
++  int? days;
++  bool low = false;
++  bool expired = false;
++  bool soon = false;
++  bool get warn => low || soon || expired;
++  int? get budget =>
++      remaining != null && days != null ? remaining! ~/ days! : null;
++}
++
++List<TcQuota> tcQuotas(List<Profile> profiles, DateTime now) {
++  final rows = [
++    for (final p in profiles)
++      if (p.type == ProfileType.url) TcQuota(p, now),
++  ];
++  rows.sort((a, b) {
++    if (a.warn != b.warn) return a.warn ? -1 : 1;
++    if (a.expired != b.expired) return a.expired ? -1 : 1;
++    final d = (a.days ?? 0x7fffffff).compareTo(b.days ?? 0x7fffffff);
++    return d != 0 ? d : a.profile.label.compareTo(b.profile.label);
++  });
++  return rows;
++}
++
++String tcBytes(int bytes) {
++  const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'];
++  var n = bytes.toDouble();
++  var i = 0;
++  while (n >= 1024 && i < units.length - 1) {
++    n /= 1024;
++    i++;
++  }
++  return '${n.toStringAsFixed(i == 0 || n >= 100 ? 0 : 2)} ${units[i]}';
 +}
 diff --git a/lib/common/tc_release.dart b/lib/common/tc_release.dart
 new file mode 100644
@@ -12938,7 +13434,7 @@ index 883a3802e96b74a5a52e67a1d4a4d36475a1d10a..cf3be5bf0f56bdfdcafe26fd9231e018
        name: _generalOverrideKeysJsonKey,
        fromJson: _generalOverrideKeysFromJson,
 diff --git a/lib/models/config.dart b/lib/models/config.dart
-index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..d4652bffcee8109fe781e776c86d7c975d5c2c1a 100644
+index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..9ec4b1f7ea99c9e18917f57f081cca1dee3149e8 100644
 --- a/lib/models/config.dart
 +++ b/lib/models/config.dart
 @@ -1,4 +1,5 @@
@@ -12977,7 +13473,20 @@ index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..d4652bffcee8109fe781e776c86d7c97
      @Default('') String inet4Address,
      @Default('') String inet6Address,
      @Default(defaultAccessControlProps) AccessControlProps accessControlProps,
-@@ -555,6 +556,10 @@ abstract class ProxiesStyleProps with _$ProxiesStyleProps {
+@@ -542,6 +543,12 @@ ProxyCardType proxyCardTypeSafeFromJson(Object? cardType) {
+   };
+ }
+ 
++List<String> _tcStrings(Object? value) => value is List
++    ? value.whereType<String>().where((s) => s.length <= 4096).toSet().toList()
++    : const [];
++
++bool _tcFlag(Object? value) => value == true;
++
+ @freezed
+ abstract class ProxiesStyleProps with _$ProxiesStyleProps {
+   const factory ProxiesStyleProps({
+@@ -555,6 +562,13 @@ abstract class ProxiesStyleProps with _$ProxiesStyleProps {
      @JsonKey(fromJson: proxyCardTypeSafeFromJson)
      ProxyCardType cardType,
      @Default(false) bool hideTimeoutProxies,
@@ -12985,6 +13494,9 @@ index a1c4e18ec8dfd503cb4bd1bc0bf407858a7ea31e..d4652bffcee8109fe781e776c86d7c97
 +    @JsonKey(unknownEnumValue: TcMotion.standard)
 +    TcMotion tcDelayStyle,
 +    @Default(true) bool tcSyncDelay,
++    @Default(<String>[]) @JsonKey(fromJson: _tcStrings) List<String> tcStars,
++    @Default(<String>[]) @JsonKey(fromJson: _tcStrings) List<String> tcLooks,
++    @Default(false) @JsonKey(fromJson: _tcFlag) bool tcRetryOnce,
    }) = _ProxiesStyleProps;
  
    factory ProxiesStyleProps.fromJson(Map<String, Object?>? json) => json == null
@@ -13002,10 +13514,15 @@ index e7a276ef1289dd04b1a745d4b83fc582dc1cf7ee..571249e6c5902ad8626b1c120f202d62
        darkTheme: _theme(Brightness.dark),
        localizationsDelegates: const [
 diff --git a/lib/providers/action.dart b/lib/providers/action.dart
-index 1123c271e8f14f5a266822f6195742fbdd4053f3..bc5bc3b741079f5e9e112e6692fd289754da1e0c 100644
+index 1123c271e8f14f5a266822f6195742fbdd4053f3..5a30496c167913494f09db9a9f507cc9aa20dbd2 100644
 --- a/lib/providers/action.dart
 +++ b/lib/providers/action.dart
-@@ -11,6 +11,9 @@ import 'package:fl_clash/models/custom_profile_import.dart';
+@@ -1,3 +1,4 @@
++import 'package:fl_clash/common/tc_quick.dart';
+ import 'dart:async';
+ import 'dart:convert';
+ import 'dart:io';
+@@ -11,6 +12,9 @@ import 'package:fl_clash/models/custom_profile_import.dart';
  import 'package:fl_clash/models/custom_proxy_names.dart';
  import 'package:fl_clash/providers/app_data.dart';
  import 'package:fl_clash/common/common.dart';
@@ -13141,7 +13658,7 @@ index ccfd091039758549b093301c0e998625e584daa6..97eca6dd92ded655ea28bd96b233676d
        );
        final latest = ref.read(profilesProvider).getProfile(profile.id);
 diff --git a/lib/providers/actions/proxies.dart b/lib/providers/actions/proxies.dart
-index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771059530a0 100644
+index aa8f3c985858383a46d59ddb5fa21be07eab97d2..f3733b7c0c1ee590b309a9f6f27dfb637daf0ec0 100644
 --- a/lib/providers/actions/proxies.dart
 +++ b/lib/providers/actions/proxies.dart
 @@ -12,8 +12,6 @@ class _DelayTestTarget {
@@ -13153,23 +13670,58 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
  /// The tests queued or running, shared by every request until all have settled.
  class _DelayWindow {
    final TaskPool pool = TaskPool(maxConcurrentDelayTests);
-@@ -26,6 +24,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -26,6 +24,34 @@ class ProxiesAction extends _$ProxiesAction {
    CoreController get _core => ref.read(coreHandlerProvider);
  
    _DelayWindow? _delayWindow;
 +  final tcMetrics = TcMetrics();
++  final tcRecent = ValueNotifier<List<TcPick>>(const []);
++  void tcClearRecent() => tcRecent.value = const [];
++
++  Future<void> tcTestSaved() async {
++    if (tcMetrics.busy || _manualBatch != null) return;
++    final id = ref.read(currentProfileIdProvider);
++    if (id == null) return;
++    final stars = ref
++        .read(proxiesStyleSettingProvider)
++        .tcStars
++        .map((s) => tcParsePick(s, id))
++        .whereType<TcPick>();
++    final groups = ref.read(groupsProvider);
++    final batches = tcSavedBatches(tcResolve(stars, id, groups).values, groups);
++    if (batches.isEmpty) {
++      dialogs.showBanner(currentAppLocalizations.tcNoProbe);
++      return;
++    }
++    final run = _runDelayTests(batches);
++    _manualBatch = run;
++    try {
++      await run;
++      if (ref.mounted) ref.read(sortNumProvider.notifier).add();
++    } finally {
++      if (identical(run, _manualBatch)) _manualBatch = null;
++    }
++  }
  
    final Map<String, String> _pendingSelectedRollback = {};
  
-@@ -40,6 +39,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -40,6 +66,15 @@ class ProxiesAction extends _$ProxiesAction {
  
    @override
    void build() {
 +    ref.onDispose(tcMetrics.dispose);
++    ref.onDispose(() => tcRecent.dispose());
++    ref.listen(currentProfileIdProvider, (before, after) {
++      if (before != after) {
++        _pendingSelectedRollback.clear();
++        tcClearRecent();
++        cancelDelayTests();
++      }
++    });
      ref.onDispose(() => _delayWindow?.cancelled.complete());
      ref.onDispose(closeGroupsFeed);
      ref.listen(coreStatusProvider, (_, next) {
-@@ -50,6 +50,8 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -50,6 +85,8 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    void cancelDelayTests() {
@@ -13178,7 +13730,40 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
      final window = _delayWindow;
      _delayWindow = null;
      window?.cancelled.complete();
-@@ -247,6 +249,9 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -147,6 +184,7 @@ class ProxiesAction extends _$ProxiesAction {
+   }
+ 
+   void changeProxyDebounce(String groupName, String proxyName) {
++    final profile = ref.read(currentProfileIdProvider);
+     _pendingSelectedRollback.putIfAbsent(
+       groupName,
+       () => _currentSelectedName(groupName),
+@@ -158,13 +196,19 @@ class ProxiesAction extends _$ProxiesAction {
+       String groupName,
+       String proxyName,
+     ) async {
++      if (!ref.mounted || ref.read(currentProfileIdProvider) != profile) return;
+       await changeProxy(groupName: groupName, proxyName: proxyName);
+       updateGroupsDebounce();
+     }, args: [groupName, proxyName]);
+   }
+ 
+   String _currentSelectedName(String groupName) {
+-    return ref.read(currentProfileProvider)?.selectedMap[groupName] ?? '';
++    final saved =
++        ref.read(currentProfileProvider)?.selectedMap[groupName] ?? '';
++    final group = ref.read(groupsProvider).getGroup(groupName);
++    return group == null || group.realNow.isEmpty
++        ? saved
++        : group.getCurrentSelectedName(saved);
+   }
+ 
+   /// One build at a time; a call ends with the first build begun after it.
+@@ -244,9 +288,13 @@ class ProxiesAction extends _$ProxiesAction {
+     required String proxyName,
+   }) async {
+     final profilesAction = ref.read(profilesActionProvider.notifier);
++    final tcProfile = ref.read(currentProfileIdProvider);
      final rollbackName =
          _pendingSelectedRollback.remove(groupName) ??
          _currentSelectedName(groupName);
@@ -13188,7 +13773,26 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
      profilesAction.updateCurrentSelectedMap(groupName, proxyName);
      final sync = ref.read(coreStateSyncProvider);
      final bool changed;
-@@ -372,8 +377,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -268,6 +316,18 @@ class ProxiesAction extends _$ProxiesAction {
+       );
+       return;
+     }
++    if (changed &&
++        ref.mounted &&
++        tcProfile != null &&
++        ref.read(currentProfileIdProvider) == tcProfile &&
++        ref.read(groupsProvider).getGroup(groupName)?.type ==
++            GroupType.Selector) {
++      tcRecent.value = tcRecordPick(tcRecent.value, (
++        profile: tcProfile,
++        group: groupName,
++        node: proxyName,
++      ), rollbackName);
++    }
+     if (!changed) {
+       return;
+     }
+@@ -372,8 +432,7 @@ class ProxiesAction extends _$ProxiesAction {
      dialogs.showBanner(appLocalizations.addedToLocalProxies(name));
    }
  
@@ -13198,7 +13802,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
      return _runDelayTests([
        (proxies: [proxy], testUrl: testUrl),
      ], queued: false);
-@@ -384,41 +388,75 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -384,41 +443,75 @@ class ProxiesAction extends _$ProxiesAction {
      ref.read(sortNumProvider.notifier).add();
    }
  
@@ -13299,7 +13903,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
      final groups = ref.read(groupsProvider);
      final selectedMap = ref.read(
        currentProfileProvider.select((state) => state?.selectedMap ?? {}),
-@@ -428,12 +466,13 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -428,12 +521,13 @@ class ProxiesAction extends _$ProxiesAction {
      for (final batch in batches) {
        final fallbackTestUrl = ref.read(realTestUrlProvider(batch.testUrl));
        for (final proxy in batch.proxies) {
@@ -13315,13 +13919,13 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
            continue;
          }
          final currentTestUrl = state.testUrl.takeFirstValid([fallbackTestUrl]);
-@@ -454,13 +493,54 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -454,13 +548,54 @@ class ProxiesAction extends _$ProxiesAction {
    }
  
    Future<void> _runDelayTests(
 -    List<_DelayTestBatch> batches, {
 +    List<TcProbeBatch> batches, {
-+    bool queued = true,
+     bool queued = true,
 +    bool full = false,
 +  }) => _runTargets(
 +    _resolveDelayTestTargets(batches),
@@ -13361,7 +13965,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
 +
 +  Future<void> _runTargets(
 +    List<_DelayTestTarget> targets, {
-     bool queued = true,
++    bool queued = true,
 +    bool full = false,
    }) async {
 -    final targets = _resolveDelayTestTargets(batches);
@@ -13372,7 +13976,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
      final window = _delayWindow ??= _DelayWindow();
      final pending = ref.read(pendingDelayTestsProvider.notifier);
      final timeout = ref.read(appSettingProvider).delayTestTimeout;
-@@ -480,6 +560,7 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -480,6 +615,7 @@ class ProxiesAction extends _$ProxiesAction {
          pending.finish(target.key);
          if (window.probes.isEmpty) {
            _delayWindow = null;
@@ -13380,9 +13984,24 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
          }
        });
      }
-@@ -505,6 +586,13 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -498,13 +634,27 @@ class ProxiesAction extends _$ProxiesAction {
+     }
+     ref.read(pendingDelayTestsProvider.notifier).start(target.key);
+     try {
+-      final result = await _core.api.testDelay(
++      Future<DelayResult> measure() => _core.api.testDelay(
+         target.proxyName,
+         url: target.testUrl,
+         timeout: timeout,
          abort: window.cancelled.future,
        );
++      var result = await measure();
++      if (!window.cancelled.isCompleted &&
++          result.value == -1 &&
++          ref.mounted &&
++          ref.read(proxiesStyleSettingProvider).tcRetryOnce) {
++        result = await measure();
++      }
        if (!window.cancelled.isCompleted) {
 +        tcMetrics.record(
 +          target.key,
@@ -13394,7 +14013,7 @@ index aa8f3c985858383a46d59ddb5fa21be07eab97d2..8c102c24965a9751ad8f2c019cb37771
          ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(result));
        }
      } catch (error) {
-@@ -517,6 +605,14 @@ class ProxiesAction extends _$ProxiesAction {
+@@ -517,6 +667,14 @@ class ProxiesAction extends _$ProxiesAction {
        );
        if (error is CoreMethodException && error.isCoreUnavailable) {
          cancelDelayTests();
@@ -13761,10 +14380,16 @@ index d3f131d51be926ba07f3c4811cb77599621f9e5c..b4070d0a3eabf19a13a4b60fca8ae781
              glyph: AppGlyphs.importFile,
              label: appLocalizations.file,
 diff --git a/lib/views/proxies/card.dart b/lib/views/proxies/card.dart
-index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d452e7051d 100644
+index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..2c4a613d5e46f585f2362fb45ad5bb2ec8f76362 100644
 --- a/lib/views/proxies/card.dart
 +++ b/lib/views/proxies/card.dart
-@@ -5,6 +5,7 @@ import 'package:fl_clash/models/models.dart';
+@@ -1,3 +1,5 @@
++import 'package:fl_clash/common/tc_probes.dart';
++import 'package:fl_clash/common/tc_quick.dart';
+ import 'package:fl_clash/common/common.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/custom_proxy_names.dart';
+@@ -5,6 +7,7 @@ import 'package:fl_clash/models/models.dart';
  import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/state.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
@@ -13772,7 +14397,38 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d4
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
-@@ -134,6 +135,7 @@ class ProxyCard extends ConsumerWidget {
+@@ -103,6 +106,8 @@ class ProxyCard extends ConsumerWidget {
+     required bool inUse,
+     required bool pinned,
+     required bool addable,
++    required String? starKey,
++    required bool saved,
+   }) {
+     final appLocalizations = context.appLocalizations;
+     return [
+@@ -120,6 +125,21 @@ class ProxyCard extends ConsumerWidget {
+           checked: pinned,
+           onPressed: () => _handleSelect(ref),
+         ),
++      if (starKey != null)
++        PopupMenuItem(
++          glyph: AppGlyphs.star,
++          label: saved ? appLocalizations.tcUnstar : appLocalizations.tcStar,
++          onPressed: () {
++            if (!context.mounted) return;
++            final id = ref.read(currentProfileIdProvider);
++            if (id == null || tcParsePick(starKey, id) == null) return;
++            ref
++                .read(proxiesStyleSettingProvider.notifier)
++                .update(
++                  (s) => s.copyWith(tcStars: tcToggle(s.tcStars, starKey)),
++                );
++          },
++        ),
+       if (addable)
+         PopupMenuItem(
+           glyph: AppGlyphs.listAdd,
+@@ -134,6 +154,7 @@ class ProxyCard extends ConsumerWidget {
      final measure = globalState.measure;
      final isLoose = type == ProxyCardType.loose;
      final delayText = _DelayText(
@@ -13780,7 +14436,45 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d4
        proxy: proxy,
        testUrl: testUrl,
        alignment: isLoose ? Alignment.centerLeft : Alignment.centerRight,
-@@ -258,11 +260,13 @@ class _ProxyDesc extends ConsumerWidget {
+@@ -190,11 +211,24 @@ class ProxyCard extends ConsumerWidget {
+             (profile) => profile?.type == ProfileType.custom,
+           ),
+         );
++        final id = ref.watch(currentProfileIdProvider);
++        final starKey = id != null && tcTestableName(proxy.name)
++            ? tcPickKey((profile: id, group: groupName, node: proxy.name))
++            : null;
++        final saved =
++            starKey != null &&
++            ref.watch(
++              proxiesStyleSettingProvider.select(
++                (s) => s.tcStars.contains(starKey),
++              ),
++            );
+         return ContextMenuRegion(
+           menuItems: _menuItems(
+             context,
+             ref,
+             inUse: inUse,
++            starKey: starKey,
++            saved: saved,
+             pinned: pinned,
+             addable: _isAddableToLocal(proxy, isCustomProfile: isCustomProfile),
+           ),
+@@ -213,6 +247,12 @@ class ProxyCard extends ConsumerWidget {
+                   crossAxisAlignment: CrossAxisAlignment.start,
+                   spacing: 4,
+                   children: [
++                    if (saved)
++                      GlyphIcon(
++                        AppGlyphs.star,
++                        size: 14,
++                        color: context.colorScheme.primary,
++                      ),
+                     Expanded(child: proxyNameText),
+                     if (pinned)
+                       SelectionBadge(glyph: Glyphs.pin, tonal: !inUse)
+@@ -258,11 +298,13 @@ class _ProxyDesc extends ConsumerWidget {
  
  class _DelayText extends ConsumerStatefulWidget {
    const _DelayText({
@@ -13794,7 +14488,7 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d4
    final Proxy proxy;
    final String? testUrl;
    final Alignment alignment;
-@@ -301,7 +305,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
+@@ -301,7 +343,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
    void _handleTestCurrentDelay() {
      ref
          .read(proxiesActionProvider.notifier)
@@ -13803,7 +14497,7 @@ index 86e048b45b8364ffb96900341f2a2c4ba33f9f39..6eab71f0f5d8225d356d040fc63449d4
    }
  
    Widget _withFocusRing(BuildContext context, Widget child) {
-@@ -363,7 +367,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
+@@ -363,7 +405,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
                      height: slot,
                      width: slot,
                      child: _withFocusRing(context, switch (phase) {
@@ -13848,10 +14542,14 @@ index dfbcd42246a9ec36d07fb16490c90b0ea6378b7f..d4dcc5c6310d87e541e0f825692e5ef0
                  ),
                ],
 diff --git a/lib/views/proxies/proxies.dart b/lib/views/proxies/proxies.dart
-index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905719a32c4 100644
+index 74c2c0f44540455418af92f318e4f536aec8f591..1f44aa01dab65fd7bdf9ecb8aaa28fe6bdf9ca02 100644
 --- a/lib/views/proxies/proxies.dart
 +++ b/lib/views/proxies/proxies.dart
-@@ -4,10 +4,12 @@ import 'package:fl_clash/models/models.dart';
+@@ -1,13 +1,16 @@
++import 'package:fl_clash/views/tc_picks.dart';
+ import 'package:fl_clash/common/common.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/models.dart';
  import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
  import 'package:fl_clash/views/proxies/list.dart';
@@ -13864,10 +14562,15 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905
  import 'tab.dart';
  
  class ProxiesView extends ConsumerStatefulWidget {
-@@ -41,6 +43,17 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -41,6 +44,22 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
    ) {
      final appLocalizations = context.appLocalizations;
      return [
++      PopupMenuItem(
++        glyph: AppGlyphs.star,
++        label: appLocalizations.tcPins,
++        onPressed: () => BaseNavigator.push(context, const TcPicks()),
++      ),
 +      if (!ViewScope.isMobileOf(context))
 +        PopupMenuItem(
 +          glyph: AppGlyphs.speed,
@@ -13882,7 +14585,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905
        _optionsMenuItem(
          glyph: AppGlyphs.appsList,
          label: appLocalizations.style,
-@@ -113,6 +126,14 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -113,6 +132,14 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
      ];
    }
  
@@ -13897,7 +14600,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905
    IconButtonData _delayAction() {
      final isDelayTesting = ref.watch(currentGroupDelayTestingProvider);
      return IconButtonData(
-@@ -120,7 +141,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -120,7 +147,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
        onPressed: () {
          _proxiesTabKey.currentState?.delayTestCurrentGroup();
        },
@@ -13906,7 +14609,7 @@ index 74c2c0f44540455418af92f318e4f536aec8f591..4018e85f839b23c917bbd255fe1f6905
        isLoading: isDelayTesting,
      );
    }
-@@ -169,7 +190,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
+@@ -169,7 +196,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
        isLoading: isLoading || !isInit,
        resizeToAvoidBottomInset: false,
        searchActions: [if (_isTab) delay ?? locate],
@@ -14754,6 +15457,314 @@ index 0000000000000000000000000000000000000000..feeb3f06f2b452f0fb975e2d1dbe1515
 +    );
 +  }
 +}
+diff --git a/lib/views/tc_looks.dart b/lib/views/tc_looks.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..b29d730d0b5b58934a8572a7105ebfcfa9a5922c
+--- /dev/null
++++ b/lib/views/tc_looks.dart
+@@ -0,0 +1,302 @@
++import 'dart:math';
++
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/views/tc_palette.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++class TcLooks extends ConsumerStatefulWidget {
++  const TcLooks({super.key});
++  @override
++  ConsumerState<TcLooks> createState() => _TcLooksState();
++}
++
++class _TcLooksState extends ConsumerState<TcLooks> {
++  final _random = Random();
++  late TcLook _choice;
++  ({ThemeProps theme, TcMotion motion})? _undo;
++
++  @override
++  void initState() {
++    super.initState();
++    final current = ref.read(themeSettingProvider);
++    final n = tcPalettes.indexWhere((e) => e.matches(current));
++    _choice = (
++      theme: n < 0 ? 0 : n,
++      motion: ref.read(proxiesStyleSettingProvider).tcDelayStyle,
++    );
++  }
++
++  void _apply(TcLook pair) {
++    final theme = ref.read(themeSettingProvider);
++    final motion = ref.read(proxiesStyleSettingProvider).tcDelayStyle;
++    final next = tcPalettes[pair.theme].apply(theme);
++    if (next != theme || pair.motion != motion) {
++      _undo = (theme: theme, motion: motion);
++      ref.read(themeSettingProvider.notifier).update((_) => next);
++      ref
++          .read(proxiesStyleSettingProvider.notifier)
++          .update((s) => s.copyWith(tcDelayStyle: pair.motion));
++    }
++    setState(() => _choice = pair);
++  }
++
++  void _revert() {
++    final saved = _undo;
++    if (saved == null) return;
++    ref
++        .read(themeSettingProvider.notifier)
++        .update(
++          (state) => state.copyWith(
++            primaryColor: saved.theme.primaryColor,
++            colorStyle: saved.theme.colorStyle,
++            themeMode: saved.theme.themeMode,
++            pureBlack: saved.theme.pureBlack,
++          ),
++        );
++    ref
++        .read(proxiesStyleSettingProvider.notifier)
++        .update((s) => s.copyWith(tcDelayStyle: saved.motion));
++    final n = tcPalettes.indexWhere((e) => e.matches(saved.theme));
++    setState(() {
++      _choice = (theme: n < 0 ? 0 : n, motion: saved.motion);
++      _undo = null;
++    });
++  }
++
++  void _shuffle() {
++    final n =
++        (_choice.theme + 1 + _random.nextInt(tcPalettes.length - 1)) %
++        tcPalettes.length;
++    final m =
++        (_choice.motion.index +
++            1 +
++            _random.nextInt(TcMotion.values.length - 1)) %
++        TcMotion.values.length;
++    setState(() => _choice = (theme: n, motion: TcMotion.values[m]));
++  }
++
++  void _star(TcLook pair) {
++    ref
++        .read(proxiesStyleSettingProvider.notifier)
++        .update(
++          (s) => s.copyWith(tcLooks: tcToggle(s.tcLooks, tcLookKey(pair))),
++        );
++  }
++
++  Widget _step(
++    String label,
++    String value,
++    int i,
++    int n,
++    ValueChanged<int> change,
++  ) {
++    final back = (i - 1) % n;
++    final next = (i + 1) % n;
++    return ListItem(
++      leading: IconButton(
++        tooltip: '$label  ${back + 1}/$n',
++        icon: const GlyphIcon(AppGlyphs.chevronBack),
++        onPressed: () => change(back),
++      ),
++      title: Text(value, textAlign: TextAlign.center),
++      subtitle: Text('$label  ·  ${i + 1}/$n', textAlign: TextAlign.center),
++      trailing: IconButton(
++        tooltip: '$label  ${next + 1}/$n',
++        icon: const GlyphIcon(AppGlyphs.chevronForward),
++        onPressed: () => change(next),
++      ),
++    );
++  }
++
++  Widget _preview(
++    List<String> tones,
++    List<String> names,
++    bool saved,
++    bool current,
++  ) {
++    final l = context.appLocalizations;
++    return generateSection(
++      items: [
++        _swatch(tones),
++        _step(
++          l.tcAppearance,
++          tones[_choice.theme],
++          _choice.theme,
++          tones.length,
++          (n) => setState(() => _choice = (theme: n, motion: _choice.motion)),
++        ),
++        _step(
++          l.tcAnimation,
++          names[_choice.motion.index],
++          _choice.motion.index,
++          names.length,
++          (n) => setState(
++            () => _choice = (theme: _choice.theme, motion: TcMotion.values[n]),
++          ),
++        ),
++        ListItem(
++          leading: const GlyphIcon(AppGlyphs.shuffle),
++          title: Text(l.tcPickLook),
++          onTap: _shuffle,
++        ),
++        ListItem(
++          leading: const GlyphIcon(AppGlyphs.star),
++          title: Text(saved ? l.tcUnstar : l.tcSaveLook),
++          onTap: () => _star(_choice),
++        ),
++        ListItem(
++          leading: GlyphIcon(
++            current ? AppGlyphs.checkCircle : AppGlyphs.palette,
++            color: context.colorScheme.primary,
++          ),
++          title: Text(
++            l.tcApplyLook,
++            style: AppTextStyle.headline
++                .of(context)
++                .copyWith(color: context.colorScheme.primary),
++          ),
++          onTap: current ? null : () => _apply(_choice),
++        ),
++        if (_undo != null)
++          ListItem(
++            leading: const GlyphIcon(AppGlyphs.undo),
++            title: Text(l.tcUndoLook),
++            onTap: _revert,
++          ),
++      ],
++    );
++  }
++
++  Widget _swatch(List<String> tones) {
++    final palette = tcPalettes[_choice.theme];
++    final color = Color(palette.seed);
++    final end = Color(palette.end);
++    final dark = palette.dark;
++    final canvas = Color.alphaBlend(
++      color.withValues(alpha: .12),
++      dark ? const Color(0xff101114) : const Color(0xffffffff),
++    );
++    final ink = Color.alphaBlend(
++      color.withValues(alpha: .76),
++      dark ? const Color(0xffffffff) : const Color(0xff141516),
++    );
++    return Padding(
++      padding: const EdgeInsets.all(12),
++      child: DecoratedBox(
++        decoration: ShapeDecoration(shape: AppShape.md, color: canvas),
++        child: Padding(
++          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 17),
++          child: Row(
++            children: [
++              TcMotionPreview(
++                motion: _choice.motion,
++                size: 38,
++                previewColor: ink,
++              ),
++              const SizedBox(width: 14),
++              Expanded(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    Text(
++                      tones[_choice.theme],
++                      maxLines: 2,
++                      overflow: TextOverflow.ellipsis,
++                      style: AppTextStyle.headline
++                          .of(context)
++                          .copyWith(
++                            color: dark
++                                ? const Color(0xfffafafa)
++                                : const Color(0xff151515),
++                          ),
++                    ),
++                    const SizedBox(height: 7),
++                    Row(
++                      spacing: 5,
++                      children: [
++                        for (final c in [color, end, ink])
++                          Expanded(
++                            child: SizedBox(
++                              height: 7,
++                              child: DecoratedBox(
++                                decoration: ShapeDecoration(
++                                  shape: AppShape.full,
++                                  color: c,
++                                ),
++                              ),
++                            ),
++                          ),
++                      ],
++                    ),
++                  ],
++                ),
++              ),
++              const SizedBox(width: 10),
++              GlyphIcon(
++                dark ? AppGlyphs.pureBlack : AppGlyphs.sun,
++                color: ink,
++                size: 19,
++              ),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final theme = ref.watch(themeSettingProvider);
++    final style = ref.watch(proxiesStyleSettingProvider);
++    final tones = l.tcTones.split('|');
++    final names = l.tcMotionNames.split('|');
++    final pairs = style.tcLooks
++        .map((key) => tcParseLook(key, tcPalettes.length))
++        .whereType<TcLook>()
++        .toList();
++    bool current(TcLook pair) =>
++        tcPalettes[pair.theme].matches(theme) &&
++        pair.motion == style.tcDelayStyle;
++    return Scaffold(
++      title: l.tcLooks,
++      body: SectionsView.builder(
++        itemCount: pairs.isEmpty ? 1 : pairs.length + 2,
++        itemBuilder: (context, i) {
++          if (i == 0) {
++            return _preview(
++              tones,
++              names,
++              pairs.contains(_choice),
++              current(_choice),
++            );
++          }
++          if (i == 1) return ListItem(title: Text(l.tcSavedLooks));
++          final pair = pairs[i - 2];
++          return ListItem(
++            leading: GlyphIcon(
++              current(pair) ? AppGlyphs.checkCircle : AppGlyphs.palette,
++              color: Color(tcPalettes[pair.theme].seed),
++            ),
++            title: Text(tones[pair.theme]),
++            subtitle: Text(names[pair.motion.index]),
++            trailing: IconButton(
++              tooltip: l.tcUnstar,
++              onPressed: () => _star(pair),
++              icon: const GlyphIcon(AppGlyphs.star),
++            ),
++            onTap: () => _apply(pair),
++          );
++        },
++      ),
++    );
++  }
++}
 diff --git a/lib/views/tc_motion.dart b/lib/views/tc_motion.dart
 new file mode 100644
 index 0000000000000000000000000000000000000000..9c27b1107cb4f85c7c4498866f97248be622bc30
@@ -14993,10 +16004,10 @@ index 0000000000000000000000000000000000000000..9c27b1107cb4f85c7c4498866f97248b
 +}
 diff --git a/lib/views/tc_network.dart b/lib/views/tc_network.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..3461584119b10d65ff3c68e49975baff14f397fd
+index 0000000000000000000000000000000000000000..466c6f6d731ef2161c4f2bd31a0c6e89a10b5ea9
 --- /dev/null
 +++ b/lib/views/tc_network.dart
-@@ -0,0 +1,212 @@
+@@ -0,0 +1,222 @@
 +import 'dart:io';
 +import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/common/tc_network.dart';
@@ -15006,6 +16017,7 @@ index 0000000000000000000000000000000000000000..3461584119b10d65ff3c68e49975baff
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/tc_summary.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15149,6 +16161,15 @@ index 0000000000000000000000000000000000000000..3461584119b10d65ff3c68e49975baff
 +        _check(l.tcDns, _dns == null ? null : '$_dns ms'),
 +        _check('HTTPS', _link?.httpsMs == null ? null : '${_link!.httpsMs} ms'),
 +        _check(l.tcFile, _link?.bytes == null ? null : '${_link!.bytes} B'),
++        TcSummary(
++          text: [
++            'TC · ${l.tcNetwork}',
++            label,
++            'DNS  ${_dns == null ? l.tcBad : '$_dns ms'}',
++            'HTTPS  ${_link?.httpsMs == null ? l.tcBad : '${_link!.httpsMs} ms'}',
++            '${l.tcFile}  ${_link?.bytes == null ? l.tcBad : '${_link!.bytes} B'}',
++          ].join('\n'),
++        ),
 +      ],
 +    );
 +  }
@@ -15335,90 +16356,95 @@ index 0000000000000000000000000000000000000000..9f999d91e6447a9b12fbedbd53d70a97
 +  TcPalette(8, 0xFF9DBFDA, 0xFF9DBFDA, ThemeMode.dark, ColorStyle.soft),
 +  TcPalette(8, 0xFFD5A06E, 0xFFD5A06E, ThemeMode.dark, ColorStyle.soft),
 +];
-diff --git a/lib/views/tc_results.dart b/lib/views/tc_results.dart
+diff --git a/lib/views/tc_picks.dart b/lib/views/tc_picks.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..924544e0149c9b961b4d836c653eda91c25b2585
+index 0000000000000000000000000000000000000000..36fb5e201a3e5d1fe148f15a3989bc055379dd94
 --- /dev/null
-+++ b/lib/views/tc_results.dart
-@@ -0,0 +1,135 @@
++++ b/lib/views/tc_picks.dart
+@@ -0,0 +1,200 @@
 +import 'package:fl_clash/common/common.dart';
-+import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/enum/enum.dart';
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/ui/icons/icons.dart';
 +import 'package:fl_clash/widgets/tc_motion.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
-+import 'package:intl/intl.dart';
 +
-+class TcResults extends ConsumerWidget {
-+  const TcResults({super.key});
++class TcPicks extends ConsumerWidget {
++  const TcPicks({super.key});
 +
 +  @override
 +  Widget build(BuildContext context, WidgetRef ref) {
 +    final l = context.appLocalizations;
++    final id = ref.watch(currentProfileIdProvider);
++    final groups = ref.watch(groupsProvider);
++    final stars = ref.watch(
++      proxiesStyleSettingProvider.select((s) => s.tcStars),
++    );
++    final saved = id == null
++        ? <TcPick>[]
++        : stars.map((e) => tcParsePick(e, id)).whereType<TcPick>().toList();
 +    final action = ref.watch(proxiesActionProvider.notifier);
-+    final metrics = action.tcMetrics;
 +    return Scaffold(
-+      title: l.tcResults,
-+      body: ListenableBuilder(
-+        listenable: metrics,
-+        builder: (context, _) {
-+          final rows = metrics.measured.toList()
-+            ..sort((a, b) {
-+              if (a.failed != b.failed) return a.failed ? -1 : 1;
-+              return b.at!.compareTo(a.at!);
-+            });
-+          final bad = metrics.failed.length;
-+          final byName = <String, int>{};
-+          for (final m in rows) {
-+            byName[m.proxyName] = (byName[m.proxyName] ?? 0) + 1;
-+          }
-+          return SectionsView.builder(
-+            itemCount: rows.length + 1,
-+            itemBuilder: (context, i) {
-+              if (i != 0) {
-+                final m = rows[i - 1];
-+                return _ResultRow(m, showHost: byName[m.proxyName]! > 1);
-+              }
-+              return generateSection(
-+                title: l.tcSession,
-+                items: [
-+                  ListItem(
-+                    leading: const GlyphIcon(AppGlyphs.speed),
-+                    title: Text(
-+                      '${l.tcTested} ${rows.length}  ·  ${l.tcOk} ${rows.length - bad}  ·  ${l.tcBad} $bad',
-+                    ),
-+                    subtitle: Text(
-+                      metrics.busy ? l.testingDelay : l.tcSessionHint,
-+                    ),
-+                    trailing: metrics.busy
-+                        ? const TcDelayIndicator(size: 22, otherPage: true)
++      title: l.tcPins,
++      body: ValueListenableBuilder(
++        valueListenable: action.tcRecent,
++        builder: (context, history, _) {
++          final recent = history.where((e) => e.profile == id).toList();
++          final found = tcResolve([...saved, ...recent], id ?? -1, groups);
++          final reverse = recent.length > 1 ? recent[1] : null;
++          final previous =
++              reverse != null &&
++                  found[reverse]?.group.type == GroupType.Selector &&
++                  recent.first.group == reverse.group
++              ? reverse
++              : null;
++          final header = generateSection(
++            items: [
++              ListItem(
++                leading: const GlyphIcon(AppGlyphs.star),
++                title: Text('${l.tcStar}  ·  ${saved.length}'),
++                subtitle: Text(l.tcStarHint),
++              ),
++              if (saved.isNotEmpty)
++                ListenableBuilder(
++                  listenable: action.tcMetrics,
++                  builder: (context, _) => ListItem(
++                    leading: const GlyphIcon(AppGlyphs.bolt),
++                    title: Text(l.tcStarTest),
++                    onTap: action.tcMetrics.busy ? null : action.tcTestSaved,
++                    trailing: action.tcMetrics.busy
++                        ? const TcDelayIndicator(size: 19, otherPage: true)
 +                        : null,
 +                  ),
-+                  if (bad > 0)
-+                    ListItem(
-+                      leading: GlyphIcon(
-+                        AppGlyphs.sync,
-+                        color: context.colorScheme.primary,
-+                      ),
-+                      title: Text(
-+                        '${l.tcRetry} ($bad)',
-+                        style: AppTextStyle.headline
-+                            .of(context)
-+                            .copyWith(color: context.colorScheme.primary),
-+                      ),
-+                      onTap: metrics.busy ? null : action.tcRetryFailed,
-+                    ),
-+                  ListItem(
-+                    leading: const GlyphIcon(AppGlyphs.bolt),
-+                    title: Text(l.tcTestAll),
-+                    onTap: metrics.busy
-+                        ? null
-+                        : () =>
-+                              action.delayTestGroups(ref.read(groupsProvider)),
++                ),
++              if (previous != null) _ReturnPick(item: previous),
++            ],
++          );
++          return SectionsView.builder(
++            itemCount:
++                1 + saved.length + (recent.isEmpty ? 0 : 1 + recent.length),
++            itemBuilder: (context, i) {
++              if (i == 0) return header;
++              if (i == saved.length + 1) {
++                return ListItem(
++                  title: Text(l.tcRecent),
++                  trailing: IconButton(
++                    tooltip: l.tcClearRecent,
++                    onPressed: action.tcClearRecent,
++                    icon: const GlyphIcon(AppGlyphs.clearAll),
 +                  ),
-+                ],
++                );
++              }
++              final p = i <= saved.length
++                  ? saved[i - 1]
++                  : recent[i - saved.length - 2];
++              return _PickRow(
++                item: p,
++                row: found[p],
++                saved: stars.contains(tcPickKey(p)),
 +              );
 +            },
 +          );
@@ -15428,10 +16454,292 @@ index 0000000000000000000000000000000000000000..924544e0149c9b961b4d836c653eda91
 +  }
 +}
 +
++void _switch(WidgetRef ref, TcPick item) {
++  final id = ref.read(currentProfileIdProvider);
++  if (id != item.profile) return;
++  final current = tcResolve(
++    [item],
++    item.profile,
++    ref.read(groupsProvider),
++  )[item];
++  if (current == null || current.group.type != GroupType.Selector) {
++    dialogs.showBanner(currentAppLocalizations.tcUnavailable);
++    return;
++  }
++  if (ref.read(selectedProxyNameProvider(item.group)) == item.node) return;
++  ref
++      .read(proxiesActionProvider.notifier)
++      .changeProxyDebounce(item.group, item.node);
++}
++
++class _ReturnPick extends ConsumerWidget {
++  const _ReturnPick({required this.item});
++  final TcPick item;
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final selected = ref.watch(selectedProxyNameProvider(item.group));
++    if (selected == item.node) return const SizedBox.shrink();
++    return ListItem(
++      leading: const GlyphIcon(AppGlyphs.undo),
++      title: Text(context.appLocalizations.tcReturnPick),
++      subtitle: Text(
++        '${item.group}  ›  ${item.node}',
++        maxLines: 2,
++        overflow: TextOverflow.ellipsis,
++      ),
++      onTap: () => _switch(ref, item),
++    );
++  }
++}
++
++class _PickRow extends ConsumerWidget {
++  const _PickRow({required this.item, required this.row, required this.saved});
++  final TcPick item;
++  final TcResolved? row;
++  final bool saved;
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final l = context.appLocalizations;
++    final active = row;
++    final edit = active?.group.type == GroupType.Selector;
++    final selected =
++        active != null &&
++        ref.watch(selectedProxyNameProvider(item.group)) == item.node;
++    final delay = active == null
++        ? null
++        : ref.watch(
++            delayProvider(proxyName: item.node, testUrl: active.group.testUrl),
++          );
++    final running =
++        active != null &&
++        ref.watch(
++              delayTestPhaseProvider(
++                proxyName: item.node,
++                testUrl: active.group.testUrl,
++              ),
++            ) ==
++            DelayTestPhase.running;
++    final color = context.colorScheme.primary;
++    return ListItem(
++      leading: IconButton(
++        icon: GlyphIcon(
++          saved ? AppGlyphs.star : AppGlyphs.add,
++          color: saved ? color : null,
++        ),
++        tooltip: saved ? l.tcUnstar : l.tcStar,
++        onPressed: !saved && active == null
++            ? null
++            : () {
++                if (ref.read(currentProfileIdProvider) != item.profile) return;
++                ref
++                    .read(proxiesStyleSettingProvider.notifier)
++                    .update(
++                      (s) => s.copyWith(
++                        tcStars: tcToggle(s.tcStars, tcPickKey(item)),
++                      ),
++                    );
++              },
++      ),
++      title: Text(item.node, maxLines: 2, overflow: TextOverflow.ellipsis),
++      subtitle: Text(
++        [
++          item.group,
++          if (active == null) l.tcUnavailable,
++          if (delay != null)
++            delay > 0 ? '$delay ms' : delayFailureText(delay, l),
++        ].join('  ·  '),
++        maxLines: 2,
++        overflow: TextOverflow.ellipsis,
++      ),
++      trailing: running
++          ? const TcDelayIndicator(size: 18, otherPage: true)
++          : selected
++          ? GlyphIcon(AppGlyphs.checkCircle, color: color)
++          : edit
++          ? const GlyphIcon(AppGlyphs.swap)
++          : null,
++      onTap: edit && !selected ? () => _switch(ref, item) : null,
++    );
++  }
++}
+diff --git a/lib/views/tc_results.dart b/lib/views/tc_results.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..c9446faab16646becc85bb44d69dd7601406a4b3
+--- /dev/null
++++ b/lib/views/tc_results.dart
+@@ -0,0 +1,275 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/tc_motion.dart';
++import 'package:fl_clash/widgets/tc_summary.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:intl/intl.dart';
++
++class TcResults extends ConsumerStatefulWidget {
++  const TcResults({super.key});
++  @override
++  ConsumerState<TcResults> createState() => _TcResultsState();
++}
++
++class _TcResultsState extends ConsumerState<TcResults> {
++  TcOrder _order = TcOrder.all;
++
++  Widget _filters() {
++    final l = context.appLocalizations;
++    final colors = context.colorScheme;
++    final entries = {
++      TcOrder.all: l.tcAll,
++      TcOrder.failed: l.tcOnlyBad,
++      TcOrder.good: l.tcOnlyGood,
++      TcOrder.fast: l.tcFast,
++      TcOrder.steady: l.tcSteady,
++    };
++    return SingleChildScrollView(
++      scrollDirection: Axis.horizontal,
++      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
++      child: Row(
++        spacing: 6,
++        children: [
++          for (final item in entries.entries)
++            PressSurface(
++              fill: item.key == _order
++                  ? colors.primary
++                  : colors.surfaceContainerHigh,
++              shape: AppShape.full,
++              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
++              onPressed: () => setState(() => _order = item.key),
++              child: Semantics(
++                selected: item.key == _order,
++                child: Text(
++                  item.value,
++                  style: AppTextStyle.footnote
++                      .of(context, emphasized: true)
++                      .copyWith(
++                        color: item.key == _order
++                            ? colors.onPrimary
++                            : colors.onSurface,
++                      ),
++                ),
++              ),
++            ),
++        ],
++      ),
++    );
++  }
++
++  Widget _header(TcMetrics metrics, int n) {
++    final l = context.appLocalizations;
++    final action = ref.read(proxiesActionProvider.notifier);
++    final total = metrics.measured.length;
++    final bad = metrics.failed.length;
++    return generateSection(
++      title: l.tcSession,
++      items: [
++        ListItem(
++          leading: const GlyphIcon(AppGlyphs.speed),
++          title: Text(
++            '${l.tcTested} $total  ·  ${l.tcOk} ${total - bad}  ·  ${l.tcBad} $bad',
++          ),
++          subtitle: metrics.busy
++              ? ValueListenableBuilder(
++                  valueListenable: metrics.progress,
++                  builder: (context, p, _) =>
++                      Text('${l.testingDelay}  ${p.$1} / ${p.$2}'),
++                )
++              : Text(l.tcSessionHint),
++          trailing: metrics.busy
++              ? const TcDelayIndicator(size: 22, otherPage: true)
++              : null,
++        ),
++        if (bad > 0)
++          ListItem(
++            leading: GlyphIcon(
++              AppGlyphs.sync,
++              color: context.colorScheme.primary,
++            ),
++            title: Text(
++              '${l.tcRetry} ($bad)',
++              style: AppTextStyle.headline
++                  .of(context)
++                  .copyWith(color: context.colorScheme.primary),
++            ),
++            onTap: metrics.busy ? null : action.tcRetryFailed,
++          ),
++        ListItem(
++          leading: const GlyphIcon(AppGlyphs.bolt),
++          title: Text(l.tcTestAll),
++          onTap: metrics.busy
++              ? null
++              : () => action.delayTestGroups(ref.read(groupsProvider)),
++        ),
++        Consumer(
++          builder: (context, ref, _) => ListItem.toggle(
++            leading: const GlyphIcon(AppGlyphs.clock),
++            title: Text(l.tcRetryOnce),
++            subtitle: Text(l.tcRetryHint),
++            value: ref.watch(
++              proxiesStyleSettingProvider.select((s) => s.tcRetryOnce),
++            ),
++            onChanged: metrics.busy
++                ? null
++                : (value) => ref
++                      .read(proxiesStyleSettingProvider.notifier)
++                      .update((s) => s.copyWith(tcRetryOnce: value)),
++          ),
++        ),
++        if (total > 0) _filters(),
++        if (total > 0 && n == 0)
++          ListItem(title: Text('${l.tcTested}  0 / $total')),
++      ],
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    final metrics = ref.watch(proxiesActionProvider.notifier).tcMetrics;
++    return Scaffold(
++      title: l.tcResults,
++      body: ListenableBuilder(
++        listenable: metrics,
++        builder: (context, _) {
++          final rows = metrics.ordered(_order);
++          final byName = <String, int>{};
++          for (final m in rows) {
++            byName[m.proxyName] = (byName[m.proxyName] ?? 0) + 1;
++          }
++          final summary = metrics.measured.isNotEmpty && !metrics.busy;
++          return SectionsView.builder(
++            itemCount: rows.length + 1 + (summary ? 1 : 0),
++            itemBuilder: (context, i) {
++              if (i == 0) return _header(metrics, rows.length);
++              if (i > rows.length) return TcSummary(text: metrics.summary());
++              final m = rows[i - 1];
++              return _ResultRow(m, showHost: byName[m.proxyName]! > 1);
++            },
++          );
++        },
++      ),
++      iconActions: [
++        IconButtonData(
++          glyph: AppGlyphs.copy,
++          tooltip: l.tcPrivateCopy,
++          onPressed: () => tcCopy(context, metrics.summary()),
++        ),
++      ],
++    );
++  }
++}
++
 +class _ResultRow extends StatelessWidget {
 +  const _ResultRow(this.entry, {required this.showHost});
 +  final TcMeasurement entry;
 +  final bool showHost;
++
 +  @override
 +  Widget build(BuildContext context) {
 +    final l = context.appLocalizations;
@@ -15441,38 +16749,332 @@ index 0000000000000000000000000000000000000000..924544e0149c9b961b4d836c653eda91
 +        ? ' · ${Uri.tryParse(entry.testUrl)?.host ?? ''}'
 +        : '';
 +    final stamp = DateFormat('HH:mm:ss', 'en_US').format(entry.at!);
-+    final n = entry.samples.length;
-+    final rate = n < 2
++    final samples = entry.samples;
++    final n = samples.length;
++    final rate = '${l.captureSuccessRate} ${entry.rate}%  (${entry.good}/$n)';
++    final delta = entry.delta;
++    final change = delta == null
 +        ? ''
-+        : '\n${l.captureSuccessRate} ${entry.rate}%  (${entry.good}/$n)';
++        : '${l.tcDelta} ${delta > 0 ? '+' : ''}$delta ms';
++    final details = [
++      '$stamp$host',
++      rate,
++      if (change.isNotEmpty) change,
++      if (entry.median case final median?) '${l.tcMedian} $median ms',
++      if (entry.spread case final spread?) '${l.tcSpread} $spread ms',
++      '',
++      samples
++          .map(
++            (ms) => ms > 0
++                ? '$ms ms'
++                : ms == -1
++                ? l.timeout
++                : l.tcBad,
++          )
++          .join('  ·  '),
++    ].join('\n');
 +    return ListItem(
 +      title: Text(
 +        entry.proxyName,
 +        maxLines: 2,
 +        overflow: TextOverflow.ellipsis,
 +      ),
-+      subtitle: Text('$stamp$host$rate'),
-+      trailing: Text(
-+        label,
-+        style: AppTextStyle.headline
-+            .of(context)
-+            .copyWith(
-+              color: entry.failed
-+                  ? context.colorScheme.error
-+                  : context.colorScheme.primary,
-+            ),
++      subtitle: Text(
++        n == 1
++            ? '$stamp$host'
++            : '$stamp$host\n$rate${change.isEmpty ? '' : '\n$change'}',
++      ),
++      trailing: Column(
++        mainAxisSize: MainAxisSize.min,
++        crossAxisAlignment: CrossAxisAlignment.end,
++        children: [
++          Text(
++            label,
++            style: AppTextStyle.headline
++                .of(context)
++                .copyWith(
++                  color: entry.failed
++                      ? context.colorScheme.error
++                      : context.colorScheme.primary,
++                ),
++          ),
++          if (n >= 2) _Trend(samples),
++        ],
 +      ),
 +      onTap: () => dialogs.showAlert(
 +        title: entry.proxyName,
-+        message: TextSpan(
-+          text:
-+              '$stamp$host\n${l.captureSuccessRate} ${entry.rate}%  (${entry.good}/$n)\n\n${entry.samples.map((v) => v > 0
-+                  ? "$v ms"
-+                  : v == -1
-+                  ? l.timeout
-+                  : l.tcBad).join("  ·  ")}',
++        message: TextSpan(text: details),
++      ),
++    );
++  }
++}
++
++class _Trend extends StatelessWidget {
++  const _Trend(this.samples);
++  final List<int> samples;
++  @override
++  Widget build(BuildContext context) {
++    final peak = samples.fold<int>(1, (a, b) => a > b ? a : b);
++    final colors = context.colorScheme;
++    return Semantics(
++      label: context.appLocalizations.tcTrend,
++      child: SizedBox(
++        width: 68,
++        height: 22,
++        child: Row(
++          crossAxisAlignment: CrossAxisAlignment.end,
++          mainAxisAlignment: MainAxisAlignment.end,
++          spacing: 1,
++          children: [
++            for (final v in samples)
++              SizedBox(
++                width: 2.3,
++                height: v > 0 ? 4 + 15 * v / peak : 3,
++                child: DecoratedBox(
++                  decoration: ShapeDecoration(
++                    shape: AppShape.full,
++                    color: v > 0 ? colors.primary : colors.error,
++                  ),
++                ),
++              ),
++          ],
 +        ),
 +      ),
++    );
++  }
++}
+diff --git a/lib/views/tc_shortcuts.dart b/lib/views/tc_shortcuts.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..3341c9dc06233dd4cf68286eed5332daba2fe828
+--- /dev/null
++++ b/lib/views/tc_shortcuts.dart
+@@ -0,0 +1,229 @@
++import 'package:clock/clock.dart';
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/views/profiles/profiles.dart' show syncProfile;
++import 'package:fl_clash/views/tc_looks.dart';
++import 'package:fl_clash/views/tc_picks.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:intl/intl.dart';
++
++class TcQuickRow extends ConsumerWidget {
++  const TcQuickRow({super.key});
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final l = context.appLocalizations;
++    final now = clock.now();
++    final warnings = ref.watch(
++      profilesProvider.select(
++        (ps) => ps.where((p) => TcQuota(p, now).warn).length,
++      ),
++    );
++    final colors = context.colorScheme;
++    Widget link(Glyph glyph, String label, Widget screen, {int count = 0}) {
++      final color = count > 0 ? colors.error : colors.primary;
++      return Expanded(
++        child: PressSurface(
++          fill: color.withValues(alpha: .085),
++          shape: AppShape.md,
++          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 3),
++          onPressed: () => BaseNavigator.push(context, screen),
++          child: Column(
++            mainAxisSize: MainAxisSize.min,
++            children: [
++              Row(
++                mainAxisAlignment: MainAxisAlignment.center,
++                children: [
++                  GlyphIcon(glyph, size: 19, color: color),
++                  if (count > 0)
++                    Padding(
++                      padding: const EdgeInsets.only(left: 4),
++                      child: Text(
++                        '$count',
++                        style: AppTextStyle.caption1
++                            .of(context, emphasized: true)
++                            .copyWith(color: color),
++                      ),
++                    ),
++                ],
++              ),
++              const SizedBox(height: 4),
++              Text(
++                label,
++                style: AppTextStyle.footnote.of(context, emphasized: true),
++                textAlign: TextAlign.center,
++                maxLines: 2,
++                overflow: TextOverflow.ellipsis,
++              ),
++            ],
++          ),
++        ),
++      );
++    }
++
++    return Padding(
++      padding: const EdgeInsets.all(10),
++      child: Semantics(
++        container: true,
++        explicitChildNodes: true,
++        label: l.tcShortcuts,
++        child: Row(
++          spacing: 8,
++          children: [
++            link(AppGlyphs.star, l.tcPins, const TcPicks()),
++            link(
++              AppGlyphs.dataUsage,
++              l.tcSubs,
++              const TcSubscriptions(),
++              count: warnings,
++            ),
++            link(AppGlyphs.palette, l.tcLooks, const TcLooks()),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class TcSubscriptions extends ConsumerWidget {
++  const TcSubscriptions({super.key});
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    final l = context.appLocalizations;
++    final rows = tcQuotas(ref.watch(profilesProvider), clock.now());
++    return Scaffold(
++      title: l.tcSubs,
++      body: SectionsView.builder(
++        itemCount: rows.length + 1,
++        itemBuilder: (context, i) {
++          if (i == 0) {
++            return generateSection(
++              items: [
++                ListItem(
++                  leading: const GlyphIcon(AppGlyphs.dataUsage),
++                  title: Text(
++                    '${l.tcSubs}  ·  ${rows.where((r) => r.warn).length} / ${rows.length}',
++                  ),
++                  subtitle: Text(l.tcSubsHint),
++                ),
++                if (rows.isEmpty) ListItem(title: Text(l.tcNoInfo)),
++              ],
++            );
++          }
++          return _QuotaCard(rows[i - 1]);
++        },
++      ),
++    );
++  }
++}
++
++class _QuotaCard extends ConsumerStatefulWidget {
++  _QuotaCard(this.q) : super(key: ValueKey(q.profile.id));
++  final TcQuota q;
++  @override
++  ConsumerState<_QuotaCard> createState() => _QuotaCardState();
++}
++
++class _QuotaCardState extends ConsumerState<_QuotaCard> {
++  bool _updating = false;
++  Future<void> _sync(Profile p) async {
++    if (_updating) return;
++    setState(() => _updating = true);
++    try {
++      await syncProfile(ref, p);
++    } finally {
++      if (mounted) setState(() => _updating = false);
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final q = widget.q;
++    final p = q.profile;
++    final l = context.appLocalizations;
++    final current = ref.watch(currentProfileIdProvider) == p.id;
++    final left = q.remaining;
++    final expiry = q.expiry;
++    final stamp = p.lastUpdateDate;
++    final when = DateFormat('yyyy-MM-dd HH:mm', 'en_US');
++    final color = q.warn
++        ? context.colorScheme.error
++        : context.colorScheme.primary;
++    final tags = [
++      if (q.expired) l.tcEnded,
++      if (q.soon) l.tcSoon,
++      if (q.low) l.tcLow,
++    ];
++    final details = [
++      if (left != null)
++        '${l.tcLeft}  ${tcBytes(left)} / ${tcBytes(p.subscriptionInfo!.total)}',
++      if (expiry != null) '${l.expireTime}  ${when.format(expiry.toLocal())}',
++      if (q.budget case final amount?) '${l.tcBudget}  ≈ ${tcBytes(amount)}',
++      if (left == null && expiry == null) l.tcNoInfo,
++      if (stamp != null) '${l.update}  ${when.format(stamp.toLocal())}',
++    ];
++    return generateSection(
++      items: [
++        ListItem(
++          leading: GlyphIcon(
++            current ? AppGlyphs.checkCircle : AppGlyphs.profiles,
++            color: color,
++          ),
++          title: Text(
++            p.label.isEmpty ? l.subscriptionInfo : p.label,
++            maxLines: 2,
++            overflow: TextOverflow.ellipsis,
++          ),
++          subtitle: tags.isEmpty
++              ? null
++              : Text(
++                  tags.join('  ·  '),
++                  style: AppTextStyle.footnote
++                      .of(context)
++                      .copyWith(color: color),
++                ),
++          trailing: IconButton(
++            tooltip: l.update,
++            onPressed: _updating ? null : () => _sync(p),
++            icon: GlyphIcon(_updating ? AppGlyphs.clock : AppGlyphs.refresh),
++          ),
++        ),
++        ListItem(
++          title: Text(
++            details.join('\n'),
++            style: AppTextStyle.footnote.of(context),
++          ),
++          subtitle: left == null
++              ? null
++              : Padding(
++                  padding: const EdgeInsets.only(top: 8, bottom: 4),
++                  child: ClipRSuperellipse(
++                    borderRadius: BorderRadius.circular(4),
++                    child: SizedBox(
++                      height: 6,
++                      child: ColoredBox(
++                        color: color.withValues(alpha: .1),
++                        child: Align(
++                          alignment: Alignment.centerLeft,
++                          child: FractionallySizedBox(
++                            widthFactor: left / p.subscriptionInfo!.total,
++                            child: ColoredBox(
++                              color: color,
++                              child: const SizedBox.expand(),
++                            ),
++                          ),
++                        ),
++                      ),
++                    ),
++                  ),
++                ),
++        ),
++      ],
 +    );
 +  }
 +}
@@ -15703,10 +17305,11 @@ index c55188fd494b77755dac1ab5a2d9ef13e07766f0..7501dee0b41901b7a36e531671b791b0
            const SizedBox(height: infoSectionSpacing),
            const _PureBlackItem(),
 diff --git a/lib/views/tools.dart b/lib/views/tools.dart
-index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..7f860842b4be4da2370b9f286c89778f6bad3427 100644
+index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..ad2776df778372b6249fd92acf5402a98d668bc9 100644
 --- a/lib/views/tools.dart
 +++ b/lib/views/tools.dart
-@@ -1,4 +1,8 @@
+@@ -1,4 +1,9 @@
++import 'package:fl_clash/views/tc_shortcuts.dart';
  import 'package:fl_clash/common/common.dart';
 +import 'package:fl_clash/views/tc_network.dart';
 +import 'package:fl_clash/views/tc_results.dart';
@@ -15715,7 +17318,7 @@ index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..7f860842b4be4da2370b9f286c89778f
  import 'package:fl_clash/enum/enum.dart';
  import 'package:fl_clash/l10n/l10n.dart';
  import 'package:fl_clash/models/models.dart';
-@@ -9,6 +13,7 @@ import 'package:fl_clash/views/access.dart';
+@@ -9,6 +14,7 @@ import 'package:fl_clash/views/access.dart';
  import 'package:fl_clash/views/backup_and_restore.dart';
  import 'package:fl_clash/views/config/general.dart';
  import 'package:fl_clash/views/hotkey.dart';
@@ -15723,12 +17326,13 @@ index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..7f860842b4be4da2370b9f286c89778f
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
-@@ -96,7 +101,34 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -96,7 +102,35 @@ class _ToolViewState extends ConsumerState<ToolsView> {
      final navigation = ref
          .watch(moreToolsSelectorStateProvider)
          .navigationItems;
 +    final l = context.appLocalizations;
      final items = [
++      const TcQuickRow(),
 +      generateSection(
 +        title: 'TC',
 +        items: [
@@ -15760,10 +17364,10 @@ index 144bfda02ef7ca663dd2e93322ad3d70a419db9f..7f860842b4be4da2370b9f286c89778f
        _getCoreList(),
 diff --git a/lib/widgets/tc_motion.dart b/lib/widgets/tc_motion.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..8123806785d50cb8c0b5002c6a8dbfd221c69d2e
+index 0000000000000000000000000000000000000000..ddaff523b5f6e6bc7ddf5d8f50c61585c421bbe3
 --- /dev/null
 +++ b/lib/widgets/tc_motion.dart
-@@ -0,0 +1,451 @@
+@@ -0,0 +1,457 @@
 +import 'dart:math' as math;
 +
 +import 'package:fl_clash/common/common.dart';
@@ -15796,7 +17400,13 @@ index 0000000000000000000000000000000000000000..8123806785d50cb8c0b5002c6a8dbfd2
 +}
 +
 +class TcMotionPreview extends StatefulWidget {
-+  const TcMotionPreview({super.key, required this.motion, required this.size});
++  const TcMotionPreview({
++    super.key,
++    required this.motion,
++    required this.size,
++    this.previewColor,
++  });
++  final Color? previewColor;
 +  final TcMotion motion;
 +  final double size;
 +  @override
@@ -15843,7 +17453,7 @@ index 0000000000000000000000000000000000000000..8123806785d50cb8c0b5002c6a8dbfd2
 +
 +  @override
 +  Widget build(BuildContext context) {
-+    final color = context.colorScheme.primary;
++    final color = widget.previewColor ?? context.colorScheme.primary;
 +    final label = context.appLocalizations.testingDelay;
 +    if (!_reduce && widget.motion == TcMotion.standard) {
 +      return ActivityIndicator(
@@ -16214,6 +17824,45 @@ index 0000000000000000000000000000000000000000..8123806785d50cb8c0b5002c6a8dbfd2
 +      oldDelegate.motion != motion ||
 +      oldDelegate.ink != ink ||
 +      oldDelegate.time != time;
++}
+diff --git a/lib/widgets/tc_summary.dart b/lib/widgets/tc_summary.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a44af86da6e63770632ebaf0261020193e653400
+--- /dev/null
++++ b/lib/widgets/tc_summary.dart
+@@ -0,0 +1,33 @@
++import 'package:fl_clash/common/common.dart';
++import 'package:fl_clash/ui/icons/icons.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter/widgets.dart';
++
++Future<void> tcCopy(BuildContext context, String text) async {
++  try {
++    await Clipboard.setData(ClipboardData(text: text));
++    if (context.mounted) {
++      dialogs.showBanner(context.appLocalizations.copySuccess);
++    }
++  } on PlatformException {
++    if (context.mounted) {
++      dialogs.showBanner(context.appLocalizations.serviceFailed);
++    }
++  }
++}
++
++class TcSummary extends StatelessWidget {
++  const TcSummary({super.key, required this.text});
++  final String text;
++  @override
++  Widget build(BuildContext context) {
++    final l = context.appLocalizations;
++    return ListItem(
++      leading: const GlyphIcon(AppGlyphs.copy),
++      title: Text(l.tcPrivateCopy),
++      subtitle: Text(l.tcPrivacyHint),
++      onTap: () => tcCopy(context, text),
++    );
++  }
 +}
 diff --git a/test/android_tv_launcher_icon_test.dart b/test/android_tv_launcher_icon_test.dart
 index 5e9f4921881bed1b14a2bdd201656c77e25d7723..96a7be60a33d02295bef9a8132648f76de544dda 100644
@@ -17800,12 +19449,605 @@ index 0000000000000000000000000000000000000000..b467bf528b1df8d833031716d909b4b3
 +    },
 +  );
 +}
+diff --git a/test/tc/quick_actions_test.dart b/test/tc/quick_actions_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ba1ce53eaba268b2ffb3c412166243ea892753a
+--- /dev/null
++++ b/test/tc/quick_actions_test.dart
+@@ -0,0 +1,183 @@
++import 'package:fl_clash/common/tc_quick.dart';
++
++import 'package:fl_clash/core/core.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mocktail/mocktail.dart';
++
++import '../helpers/core_mocks.dart';
++import '../helpers/test_profiles.dart';
++
++const _testUrl = 'https://delay.test';
++const _altUrl = 'https://group.test';
++Group _group(String name, List<Proxy> all) =>
++    Group(type: GroupType.Selector, name: name, all: all);
++List<Proxy> _nodes(String prefix, int count) =>
++    List.generate(count, (index) => Proxy(name: '$prefix-$index', type: 'ss'));
++typedef _Call = ({String name, String url, int? timeout});
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  late CoreMocks mocks;
++  setUp(() => mocks = coreMocks());
++  ProviderContainer buildContainer({String? selected, String page = 'E-IX'}) {
++    final profile = Profile.normal().copyWith(
++      selectedMap: {page: ?selected},
++      unfoldSet: {page},
++    );
++    final c = ProviderContainer(
++      overrides: [
++        viewModeProvider.overrideWithValue(ViewMode.mobile),
++        coreHandlerProvider.overrideWithValue(mocks.controller),
++        currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
++        profilesProvider.overrideWith(() => TestProfiles([profile])),
++        currentGroupsStateProvider.overrideWith(
++          (ref) => GroupsState(value: ref.watch(groupsProvider)),
++        ),
++      ],
++    );
++    addTearDown(c.dispose);
++    c.read(patchClashConfigProvider.notifier).value = const PatchClashConfig(
++      testUrl: _testUrl,
++    );
++    return c;
++  }
++
++  ProxiesAction actionOf(ProviderContainer c) =>
++      c.read(proxiesActionProvider.notifier);
++
++  List<_Call> recordTests([Map<String, int> values = const {}]) {
++    final calls = <_Call>[];
++    when(
++      () => mocks.api.testDelay(
++        any(),
++        url: any(named: 'url'),
++        timeout: any(named: 'timeout'),
++        abort: any(named: 'abort'),
++      ),
++    ).thenAnswer((inv) async {
++      final name = inv.positionalArguments.first as String;
++      final url = inv.namedArguments[#url] as String;
++      calls.add((
++        name: name,
++        url: url,
++        timeout: inv.namedArguments[#timeout] as int?,
++      ));
++      return DelayResult(name: name, url: url, value: values[name] ?? 41);
++    });
++    return calls;
++  }
++
++  test(
++    'favorites only, preserving the current profile, selector and test URL',
++    () async {
++      final calls = recordTests();
++      final c = buildContainer(page: 'TW', selected: 'N-0');
++      final id = c.read(currentProfileIdProvider)!;
++      final group = _group('TW', _nodes('N', 3)).copyWith(testUrl: _altUrl);
++      c.read(groupsProvider.notifier).value = [
++        group,
++        group.copyWith(name: 'HK'),
++      ];
++      final stars = [
++        for (final name in ['N-1', 'gone', 'N-1'])
++          tcPickKey((profile: id, group: 'TW', node: name)),
++        tcPickKey((profile: id, group: 'HK', node: 'N-1')),
++        tcPickKey((profile: id + 2, group: 'TW', node: 'N-0')),
++      ];
++      c
++          .read(proxiesStyleSettingProvider.notifier)
++          .update((s) => s.copyWith(tcStars: stars));
++      await actionOf(c).tcTestSaved();
++      expect(calls.map((e) => e.name), ['N-1']);
++      expect(calls.single.url, _altUrl);
++      expect(c.read(currentProfileProvider)!.selectedMap, {'TW': 'N-0'});
++      verifyNever(() => mocks.api.selectProxy(any(), any()));
++    },
++  );
++
++  for (final enabled in [false, true]) {
++    test(
++      'manual retry is opt-in, only once per timeout and never on other errors ($enabled)',
++      () async {
++        final calls = recordTests({'N-0': -1, 'N-1': -2});
++        final c = buildContainer();
++        if (enabled) {
++          c
++              .read(proxiesStyleSettingProvider.notifier)
++              .update((s) => s.copyWith(tcRetryOnce: true));
++        }
++        await actionOf(c).delayTest(_nodes('N', 3), _testUrl);
++        expect(calls.where((e) => e.name == 'N-0'), hasLength(enabled ? 2 : 1));
++        expect(calls.where((e) => e.name == 'N-1'), hasLength(1));
++        expect(calls.where((e) => e.name == 'N-2'), hasLength(1));
++        final m = actionOf(c).tcMetrics;
++        expect(m.measured, hasLength(3));
++        expect(m.failed, hasLength(2));
++        expect(m.progress.value, (3, 3));
++        expect(m.busy, isFalse);
++      },
++    );
++  }
++
++  test(
++    'recovered timeout is one success and cancellation kills a pending retry',
++    () async {
++      final c = buildContainer();
++      c
++          .read(proxiesStyleSettingProvider.notifier)
++          .update((s) => s.copyWith(tcRetryOnce: true));
++      final a = actionOf(c);
++      int count = 0;
++      when(
++        () => mocks.api.testDelay(
++          any(),
++          url: any(named: 'url'),
++          timeout: any(named: 'timeout'),
++          abort: any(named: 'abort'),
++        ),
++      ).thenAnswer((inv) async {
++        count++;
++        if (count == 3) a.cancelDelayTests();
++        return DelayResult(
++          name: 'N-0',
++          url: _testUrl,
++          value: count == 2 ? 44 : -1,
++        );
++      });
++      await a.delayTest(_nodes('N', 1), _testUrl);
++      expect(count, 2);
++      expect(a.tcMetrics.measured.single.samples, [44]);
++      await a.delayTest(_nodes('N', 1), _testUrl);
++      expect(count, 3);
++      expect(a.tcMetrics.measured, isEmpty);
++    },
++  );
++
++  test(
++    'first switch remembers actual previous choice, automatic groups never record a pick',
++    () async {
++      final c = buildContainer(page: 'TW');
++      final group = _group('TW', _nodes('N', 3)).copyWith(now: 'N-1');
++      c.read(groupsProvider.notifier).value = [
++        group,
++        group.copyWith(type: GroupType.URLTest, name: 'Auto'),
++      ];
++      when(
++        () => mocks.api.selectProxy(any(), any()),
++      ).thenAnswer((_) async => (changed: true, seq: 1));
++      when(mocks.api.closeConnections).thenAnswer((_) async {});
++      when(mocks.api.resetNetwork).thenAnswer((_) async {});
++      final a = actionOf(c);
++      await a.changeProxy(groupName: 'TW', proxyName: 'N-2');
++      expect(a.tcRecent.value.map((e) => e.node), ['N-2', 'N-1']);
++      await a.changeProxy(groupName: 'Auto', proxyName: 'N-0');
++      expect(a.tcRecent.value.map((e) => e.group), ['TW', 'TW']);
++      c.read(currentProfileIdProvider.notifier).value = null;
++      expect(a.tcRecent.value, isEmpty);
++    },
++  );
++}
+diff --git a/test/tc/quick_test.dart b/test/tc/quick_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..1e59714f4f8640012af0d466daa683aa6f5386ea
+--- /dev/null
++++ b/test/tc/quick_test.dart
+@@ -0,0 +1,210 @@
++import 'dart:convert';
++import 'package:fl_clash/common/tc_metrics.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/views/tc_palette.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++TcPick pick(String name, [int profile = 1, String group = 'TW']) =>
++    (profile: profile, group: group, node: name);
++
++void main() {
++  final now = DateTime.utc(2026, 12, 28);
++  Profile plan(int id, int left, int? days) =>
++      Profile.normal(url: 'https://example.org/$id').copyWith(
++        id: id,
++        subscriptionInfo: SubscriptionInfo(
++          total: 100,
++          download: 100 - left,
++          expire: days == null
++              ? 0
++              : now.add(Duration(days: days)).millisecondsSinceEpoch ~/ 1000,
++        ),
++      );
++  test('same node name across subscriptions, groups and separators', () {
++    final p = pick('A | "ß", 🍃');
++    final key = tcPickKey(p);
++    expect(tcParsePick(key, 1), p);
++    expect(tcParsePick(key, 2), isNull);
++    expect(tcPickKey(pick(p.node, 1, 'HK')), isNot(key));
++    for (final raw in [
++      'bad',
++      '{}',
++      '[]',
++      '[1,"x",1]',
++      tcPickKey(pick('DIRECT')),
++    ]) {
++      expect(tcParsePick(raw, 1), isNull);
++    }
++    expect(tcToggle(tcToggle([], key), key), isEmpty);
++  });
++  test('never resolve missing, hidden, direct or unrelated entries', () {
++    const group = Group(
++      name: 'TW',
++      type: GroupType.URLTest,
++      all: [
++        Proxy(name: 'A', type: 'ss'),
++        Proxy(name: 'DIRECT', type: 'direct'),
++      ],
++    );
++    final rows = tcResolve(
++      [
++        pick('A'),
++        pick('A', 2),
++        pick('A', 1, 'HK'),
++        pick('gone'),
++        pick('DIRECT'),
++      ],
++      1,
++      [group, group.copyWith(name: 'HK', hidden: true)],
++    );
++    expect(rows.keys, [pick('A')]);
++    expect(
++      tcSavedBatches(
++        [...rows.values, ...rows.values],
++        [group],
++      ).single.proxies.single.name,
++      'A',
++    );
++    expect(tcResolve(rows.keys, 1, []), isEmpty);
++  });
++  test(
++    'history is scoped, bounded and keeps the last two manual selections',
++    () {
++      var h = [pick('old', 2)];
++      for (var i = 1; i <= 18; i++) {
++        h = tcRecordPick(h, pick('n$i'), 'n${i - 1}');
++      }
++      expect(h.length, 12);
++      expect(h.take(2), [pick('n18'), pick('n17')]);
++      expect(tcRecordPick(h, pick('n18'), 'n18'), same(h));
++      final r = tcRecordPick(h, pick('n17'), 'n18');
++      expect(r.take(2), [pick('n17'), pick('n18')]);
++      expect(r.toSet(), hasLength(12));
++      expect(tcRecordPick(r, pick('a', 2), ''), [pick('a', 2)]);
++    },
++  );
++  test('all 92 palettes x 31 motions round-trip and reject unknown keys', () {
++    final all = <String>{};
++    for (var i = 0; i < tcPalettes.length; i++) {
++      for (final motion in TcMotion.values) {
++        final p = (theme: i, motion: motion);
++        final key = tcLookKey(p);
++        expect(tcParseLook(key, tcPalettes.length), p);
++        all.add(key);
++      }
++    }
++    expect(all.length, 2852);
++    for (final key in ['-1:heart', '1:x', '0', '92:tide', 'a:b:c']) {
++      expect(tcParseLook(key, tcPalettes.length), isNull);
++    }
++  });
++  test('old and malformed backups do not silently opt in to retries', () {
++    final style = ProxiesStyleProps.fromJson({
++      'tcDelayStyle': 'tide',
++      'tcSyncDelay': false,
++    });
++    expect(style.tcStars, isEmpty);
++    expect(style.tcLooks, isEmpty);
++    expect(style.tcRetryOnce, isFalse);
++    expect(style.tcDelayStyle, TcMotion.tide);
++    expect(style.tcSyncDelay, isFalse);
++    final bad = ProxiesStyleProps.fromJson({
++      'tcStars': [2, null, 'X', 'X'],
++      'tcLooks': {},
++      'tcRetryOnce': 'true',
++    });
++    expect(bad.tcStars, ['X']);
++    expect(bad.tcLooks, isEmpty);
++    expect(bad.tcRetryOnce, isFalse);
++    final full = style.copyWith(
++      tcStars: [tcPickKey(pick('A'))],
++      tcLooks: ['0:heart'],
++      tcRetryOnce: true,
++    );
++    expect(
++      ProxiesStyleProps.fromJson(
++        jsonDecode(jsonEncode(full)) as Map<String, dynamic>,
++      ),
++      full,
++    );
++  });
++  test(
++    'exact quota and expiry boundaries, overuse, unknown and local files',
++    () {
++      expect(TcQuota(plan(2, 10, 9), now).low, isTrue);
++      expect(TcQuota(plan(3, 11, 8), now).warn, isFalse);
++      final near = TcQuota(plan(4, 50, 7), now);
++      expect(near.soon, isTrue);
++      expect(near.budget, 7);
++      expect(TcQuota(plan(5, 50, 0), now).expired, isTrue);
++      expect(TcQuota(plan(6, 50, -2), now).budget, isNull);
++      expect(TcQuota(plan(7, -3, null), now).remaining, 0);
++      expect(TcQuota(plan(8, 80, null), now).budget, isNull);
++      final missing = plan(
++        9,
++        80,
++        2,
++      ).copyWith(subscriptionInfo: const SubscriptionInfo());
++      expect(TcQuota(missing, now).warn, isFalse);
++      expect(TcQuota(missing, now).remaining, isNull);
++      final rows = tcQuotas([
++        plan(2, 10, 9),
++        plan(4, 50, 7),
++        plan(5, 50, 0),
++        plan(3, 11, 8),
++        Profile.normal(),
++      ], now);
++      expect(rows.map((e) => e.profile.id), [5, 4, 2, 3]);
++      expect(tcBytes(1 << 30), '1.00 GiB');
++    },
++  );
++  test(
++    'sort by latest, stable history or failure and never leak labels in copy',
++    () {
++      final m = TcMetrics();
++      addTearDown(m.dispose);
++      void add(String key, List<int> values) {
++        for (final x in values) {
++          m.record(key, key, 'https://private.example.org/secret', x, now);
++        }
++      }
++
++      add('TW-stable', [40, 41, 42]);
++      add('JP-fast', [12, 120, 8]);
++      add('HK-single', [9]);
++      add('US-error', [-1]);
++      add('UK-recovered', [-2, 4, 4, 4]);
++      expect(m.ordered(TcOrder.fast).first.proxyName, 'UK-recovered');
++      final stable = m.ordered(TcOrder.steady).first;
++      expect(stable.proxyName, 'TW-stable');
++      expect(stable.spread, 2);
++      expect(stable.delta, 1);
++      expect(stable.median, 41);
++      expect(m.ordered(TcOrder.good), hasLength(4));
++      expect(m.ordered(TcOrder.failed).single.proxyName, 'US-error');
++      expect(m.summary(), 'TC · OK 4/5 · P50 9 ms');
++    },
++  );
++  test('20 sample window, progress deduplication and cancellation', () {
++    final m = TcMetrics();
++    addTearDown(m.dispose);
++    m.begin(['A', 'B', 'A'], full: true);
++    expect(m.progress.value, (0, 2));
++    for (var i = 0; i <= 20; i++) {
++      m.record('A', 'A', 'u', i == 0 ? -1 : i, now);
++    }
++    expect(m.progress.value, (1, 2));
++    expect(m.measured.single.samples.length, 20);
++    expect(m.measured.single.rate, 100);
++    expect(m.measured.single.median, 11);
++    m.record('A', 'A', 'u', -1, now);
++    expect(m.measured.single.delta, isNull);
++    m.clear();
++    expect(m.measured, isEmpty);
++    expect(m.progress.value, (0, 0));
++    expect(m.busy, isFalse);
++  });
++}
+diff --git a/test/tc/quick_views_test.dart b/test/tc/quick_views_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..a204bc21d13ca3947752fd55e993aad79dd63510
+--- /dev/null
++++ b/test/tc/quick_views_test.dart
+@@ -0,0 +1,182 @@
++import 'package:fl_clash/common/tc_quick.dart';
++import 'package:fl_clash/views/tc_looks.dart';
++import 'package:fl_clash/views/tc_picks.dart';
++import 'package:fl_clash/views/tc_palette.dart';
++import 'package:fl_clash/views/tc_shortcuts.dart';
++import 'package:fl_clash/views/tc_results.dart';
++import 'package:fl_clash/common/tc_motion.dart';
++import 'package:fl_clash/enum/enum.dart';
++import 'package:fl_clash/models/models.dart';
++import 'package:fl_clash/providers/providers.dart';
++import 'package:fl_clash/state.dart';
++import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/widgets.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:package_info_plus/package_info_plus.dart';
++
++import '../helpers/mitm_fakes.dart';
++import '../helpers/test_app.dart';
++import '../helpers/test_profiles.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  late ProviderContainer c;
++
++  setUp(() {
++    c = ProviderContainer(
++      overrides: [
++        noMitmCertificate,
++        profilesProvider.overrideWith(TestProfiles.new),
++        viewModeProvider.overrideWithValue(ViewMode.mobile),
++      ],
++    );
++    globalState.container = c;
++    // The app manager holds this subscription across page changes.
++    c.listen(configProvider, (_, _) {});
++    globalState.packageInfo = PackageInfo(
++      appName: 'TC',
++      packageName: 'com.follow.clash.tcnext',
++      version: '1.2.5',
++      buildNumber: '2026124105',
++    );
++  });
++  tearDown(() => c.dispose());
++
++  Future<void> pump(
++    WidgetTester tester,
++    Widget child, {
++    Size size = const Size(320, 640),
++  }) async {
++    tester.view.physicalSize = size;
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.reset);
++    c.read(viewSizeProvider.notifier).value = size;
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: c,
++        child: TestApp(locale: const Locale('zh'), child: child),
++      ),
++    );
++    await tester.pump();
++  }
++
++  testWidgets('randomize and star without applying, apply the pair then undo', (
++    tester,
++  ) async {
++    c.read(themeSettingProvider.notifier).update(tcPalettes[16].apply);
++    c
++        .read(proxiesStyleSettingProvider.notifier)
++        .update(
++          (s) => s.copyWith(tcDelayStyle: TcMotion.heart, tcSyncDelay: false),
++        );
++    final original = c.read(themeSettingProvider);
++    await pump(tester, const TcLooks(), size: const Size(320, 800));
++    Future<void> tap(String text) async {
++      final target = find.text(text);
++      await tester.ensureVisible(target);
++      await tester.pump(const Duration(milliseconds: 300));
++      await tester.tap(target);
++      await tester.pump();
++      await tester.pump(const Duration(milliseconds: 300));
++    }
++
++    await tap('换一组预览');
++    await tap('收藏这套搭配');
++    final saved = c.read(proxiesStyleSettingProvider);
++    final pair = tcParseLook(saved.tcLooks.single, 92)!;
++    expect(pair.theme, isNot(16));
++    expect(pair.motion, isNot(TcMotion.heart));
++    expect(c.read(themeSettingProvider), original);
++    expect(saved.tcDelayStyle, TcMotion.heart);
++    await tap('应用这套搭配');
++    expect(
++      tcPalettes[pair.theme].matches(c.read(themeSettingProvider)),
++      isTrue,
++    );
++    expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, pair.motion);
++    await tap('恢复上套搭配');
++    expect(c.read(themeSettingProvider), original);
++    expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.heart);
++    expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isFalse);
++    expect(c.read(proxiesStyleSettingProvider).tcLooks, saved.tcLooks);
++    await tester.pumpWidget(const SizedBox.shrink());
++    await tester.pumpAndSettle();
++    expect(tester.takeException(), isNull);
++  });
++  testWidgets(
++    'unknown subscription data is never displayed as zero or expired',
++    (tester) async {
++      final p = Profile.normal(
++        label: '演示订阅',
++        url: 'https://example.org/secret',
++      );
++      c.read(profilesProvider.notifier).put(p);
++      await pump(tester, const TcSubscriptions());
++      await tester.pumpAndSettle();
++      expect(find.text('演示订阅'), findsOneWidget);
++      expect(find.textContaining('订阅未提供数据'), findsOneWidget);
++      expect(find.textContaining('已到期'), findsNothing);
++      expect(find.textContaining('secret'), findsNothing);
++      expect(tester.takeException(), isNull);
++    },
++  );
++  testWidgets('test results filters switch lists and support small screens', (
++    tester,
++  ) async {
++    final m = c.read(proxiesActionProvider.notifier).tcMetrics;
++    for (final name in ['US', 'TW', 'HK']) {
++      for (int i = 0; i < 6; i++) {
++        m.record(
++          name,
++          name,
++          'https://example.org',
++          name == 'US'
++              ? -1
++              : name == 'TW'
++              ? 20 + i
++              : 42,
++          DateTime(2026, 12, 1),
++        );
++      }
++    }
++    await pump(tester, const TcResults(), size: const Size(320, 820));
++    await tester.pumpAndSettle();
++    await tester.tap(find.text('只看失败'));
++    await tester.pumpAndSettle();
++    expect(find.text('US'), findsOneWidget);
++    expect(find.text('TW'), findsNothing);
++    await tester.tap(find.text('只看可用'));
++    await tester.pumpAndSettle();
++    expect(find.text('US'), findsNothing);
++    expect(find.text('TW'), findsOneWidget);
++    await tester.ensureVisible(find.text('稳定优先'));
++    await tester.pumpAndSettle();
++    await tester.tap(find.text('稳定优先'));
++    await tester.pumpAndSettle();
++    expect(
++      tester.getTopLeft(find.text('HK')).dy,
++      lessThan(tester.getTopLeft(find.text('TW')).dy),
++    );
++    expect(tester.takeException(), isNull);
++  });
++  testWidgets('stale favorite is visibly unavailable and removable', (
++    tester,
++  ) async {
++    final p = Profile.normal();
++    c.read(profilesProvider.notifier).put(p);
++    c.read(currentProfileIdProvider.notifier).value = p.id;
++    final item = (profile: p.id, group: 'TW', node: 'Gone');
++    c
++        .read(proxiesStyleSettingProvider.notifier)
++        .update((s) => s.copyWith(tcStars: [tcPickKey(item)]));
++    await pump(tester, const TcPicks());
++    await tester.pumpAndSettle();
++    expect(find.textContaining('当前分组中不可用'), findsOneWidget);
++    expect(find.text('Gone'), findsOneWidget);
++    await tester.tap(find.byType(IconButton).last);
++    await tester.pumpAndSettle();
++    expect(c.read(proxiesStyleSettingProvider).tcStars, isEmpty);
++    expect(tester.takeException(), isNull);
++  });
++}
 diff --git a/test/tc/shortcuts_test.dart b/test/tc/shortcuts_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..0fd8fbe6e6c561ccf53466909594889193a8ca60
+index 0000000000000000000000000000000000000000..59133482d9008d9339c35d971de6b5f0c87c3c1e
 --- /dev/null
 +++ b/test/tc/shortcuts_test.dart
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,77 @@
 +import 'package:fl_clash/enum/enum.dart';
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/state.dart';
@@ -17822,7 +20064,7 @@ index 0000000000000000000000000000000000000000..0fd8fbe6e6c561ccf534669095948891
 +
 +void main() {
 +  testWidgets(
-+    'first screen has all five shortcuts and direct retry at 320 dp',
++    'first screen has all eight shortcuts and direct retry at 320 dp',
 +    (tester) async {
 +      const size = Size(320, 640);
 +      tester.view.physicalSize = size;
@@ -17862,7 +20104,16 @@ index 0000000000000000000000000000000000000000..0fd8fbe6e6c561ccf534669095948891
 +        ),
 +      );
 +      await tester.pumpAndSettle();
-+      for (final label in ['测速结果', '网络自检', '配置备份', '更新中心', '延迟动画']) {
++      for (final label in [
++        '常用节点',
++        '订阅提醒',
++        '我的搭配',
++        '测速结果',
++        '网络自检',
++        '配置备份',
++        '更新中心',
++        '延迟动画',
++      ]) {
 +        expect(find.text(label).hitTestable(), findsOneWidget, reason: label);
 +      }
 +      await tester.tap(find.text('测速结果'));
@@ -17876,10 +20127,10 @@ index 0000000000000000000000000000000000000000..0fd8fbe6e6c561ccf534669095948891
 +}
 diff --git a/test/tc/snapshot_roundtrip_test.dart b/test/tc/snapshot_roundtrip_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..0a1c6e5f0b1a60b4b14c1ef4261563ac4a654023
+index 0000000000000000000000000000000000000000..46cee313ce14f92944945bb3b0081f9144aea15b
 --- /dev/null
 +++ b/test/tc/snapshot_roundtrip_test.dart
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,99 @@
 +import 'dart:io';
 +
 +import 'package:fl_clash/common/common.dart';
@@ -17927,18 +20178,34 @@ index 0000000000000000000000000000000000000000..0a1c6e5f0b1a60b4b14c1ef4261563ac
 +      final a = c.read(backupActionProvider.notifier);
 +      final style = c.read(proxiesStyleSettingProvider.notifier);
 +      style.update(
-+        (s) => s.copyWith(tcDelayStyle: TcMotion.tide, tcSyncDelay: false),
++        (s) => s.copyWith(
++          tcDelayStyle: TcMotion.tide,
++          tcSyncDelay: false,
++          tcRetryOnce: true,
++          tcStars: const ['[17,"TW","n"]'],
++          tcLooks: const ['91:tide'],
++        ),
 +      );
 +      await a.capture(TcReason.manual);
 +      final initial = (await a.snapshots.entries()).single;
 +      style.update(
-+        (s) => s.copyWith(tcDelayStyle: TcMotion.heart, tcSyncDelay: true),
++        (s) => s.copyWith(
++          tcDelayStyle: TcMotion.heart,
++          tcSyncDelay: true,
++          tcRetryOnce: false,
++          tcStars: const [],
++          tcLooks: const [],
++        ),
 +      );
 +      await file.writeAsString('updated');
 +      await script.writeAsString('modified');
 +      await a.rollback(initial);
 +      expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.tide);
 +      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isFalse);
++      final restored = c.read(proxiesStyleSettingProvider);
++      expect(restored.tcRetryOnce, isTrue);
++      expect(restored.tcStars, ['[17,"TW","n"]']);
++      expect(restored.tcLooks, ['91:tide']);
 +      expect(await file.readAsString(), 'proxies: []');
 +      expect(await script.readAsString(), 'function main(c) { return c; }');
 +      final undo = (await a.snapshots.entries()).first;
@@ -17946,6 +20213,10 @@ index 0000000000000000000000000000000000000000..0a1c6e5f0b1a60b4b14c1ef4261563ac
 +      await a.rollback(undo);
 +      expect(c.read(proxiesStyleSettingProvider).tcDelayStyle, TcMotion.heart);
 +      expect(c.read(proxiesStyleSettingProvider).tcSyncDelay, isTrue);
++      final latest = c.read(proxiesStyleSettingProvider);
++      expect(latest.tcRetryOnce, isFalse);
++      expect(latest.tcStars, isEmpty);
++      expect(latest.tcLooks, isEmpty);
 +      expect(await file.readAsString(), 'updated');
 +      expect(await script.readAsString(), 'modified');
 +      final before = (await a.snapshots.entries())
