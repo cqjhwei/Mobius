@@ -28779,6 +28779,19 @@ index 327a075c2d8b62bcbcb692bc287713181476b5bd..6736e1d4938f205634ccd552421de7ee
 +    expect(appTitle(developerBuild: false), 'Mobius');
    });
  }
+diff --git a/test/common/mitm_export_test.dart b/test/common/mitm_export_test.dart
+index 661fca127dac8489434bfe99d8de1b3640c75791..c9db4f56f7e099dd5b51023ae44d3958a0323bbf 100644
+--- a/test/common/mitm_export_test.dart
++++ b/test/common/mitm_export_test.dart
+@@ -94,7 +94,7 @@ void main() {
+               as Map<String, Object?>;
+       final log = har['log']! as Map<String, Object?>;
+       expect(log['version'], '1.2');
+-      expect(log['creator'], {'name': appName, 'version': '1.0.0'});
++      expect(log['creator'], {'name': mobiusDisplayName, 'version': '1.0.0'});
+       return (log['entries']! as List).single as Map<String, Object?>;
+     }
+ 
 diff --git a/test/common/preferences_test.dart b/test/common/preferences_test.dart
 index 4ff68c5135f5f11e9245daafbd354c4beff69d9f..dde3cee111a87bc117db65a476d7a064357dc287 100644
 --- a/test/common/preferences_test.dart
@@ -33207,6 +33220,19 @@ index 2b05117f5345807d0e1ec98f8f7e52516e58b192..b0afd7c64a9d2dd916b923abfef1997e
        await tester.pumpAndSettle();
        await openCongestion();
  
+diff --git a/test/views/tailnet_status_test.dart b/test/views/tailnet_status_test.dart
+index 7d025ac39695a78ae774cd286cf18c1a7c97441d..47308c0b95b750992024f1afc53d08dea347d299 100644
+--- a/test/views/tailnet_status_test.dart
++++ b/test/views/tailnet_status_test.dart
+@@ -144,7 +144,7 @@ void main() {
+       expect(find.text('Suspended…'), findsOneWidget);
+       expect(
+         find.text(
+-          'Tailscale will connect automatically when FlClash is no longer suspended.',
++          'Tailscale will connect automatically when Mobius is no longer suspended.',
+         ),
+         findsOneWidget,
+       );
 diff --git a/test/views/theme_test.dart b/test/views/theme_test.dart
 index e35b592059ac1c2eec1dcb81a732715115b5dca6..1dffdf18b9ad8b8b32181c7ff651ca2b247ec319 100644
 --- a/test/views/theme_test.dart

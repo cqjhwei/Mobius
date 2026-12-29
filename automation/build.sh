@@ -18,7 +18,7 @@ sed -i 's/build_assets: true/build_assets: false/g' pubspec.yaml
 dart run build_runner build
 flutter analyze --no-pub --no-fatal-infos
 flutter test --no-pub --dart-define="MOBIUS_UPSTREAM=$UP_TAG" --concurrency=2 --reporter=expanded \
-  test/tc test/views/dashboard/scroll_test.dart test/views/dashboard/edit_test.dart test/common/app_title_test.dart test/l10n test/lint test/common/request_test.dart test/common/release_version_test.dart \
+  test/tc test/views/tailnet_status_test.dart test/common/mitm_export_test.dart test/views/dashboard/scroll_test.dart test/views/dashboard/edit_test.dart test/common/app_title_test.dart test/l10n test/lint test/common/request_test.dart test/common/release_version_test.dart \
   test/providers/proxies_action_test.dart test/providers/backup_action_test.dart \
   test/providers/backup_restore_test.dart test/providers/profiles_action_test.dart test/core/api/proxy_worker_test.dart \
   test/database/migration_test.dart test/database/migration_v1_to_v2_test.dart \
