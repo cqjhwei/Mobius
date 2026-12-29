@@ -66,9 +66,17 @@ def package(root, kit, dest, version, tag, commit, native):
                 continue
             if rel.parts[0] not in {'.github','automation','README.md','LICENSE','.gitignore','.gitattributes'}:
                 continue
-            require(f.suffix in ('.md','.py','.sh','.yml','.patch','.json','.sha256','') and not f.is_symlink(),
+            allowed = f.suffix in ('.md','.py','.sh','.yml','.patch','.json','.sha256','')
+            require((allowed or rel.as_posix() == 'automation/upgrade_test.dart') and not f.is_symlink(),
                     'Unrecognized kit file')
             z.write(f,prefix+rel.as_posix())
+        if serial(version) > serial('1.2.9'):
+            from retention import STATE, read_state, validate
+            snapshot = Path(dest).with_name(STATE)
+            require(snapshot.is_file() and not snapshot.is_symlink(), 'Missing upgrade test results')
+            evidence = snapshot.read_bytes()
+            validate(read_state(evidence, version)['fixture'])
+            z.writestr(prefix+STATE, evidence)
         z.writestr(prefix+'BUILD.json',json.dumps(meta,indent=2)+'\n')
     with zipfile.ZipFile(dest) as z:
         require(z.testzip() is None and len(set(z.namelist())) == len(z.namelist()),'Bad source archive')

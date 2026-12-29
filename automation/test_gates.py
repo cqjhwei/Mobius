@@ -147,5 +147,55 @@ class Gates(TestCase):
                     run_check(**changes)
 
 
+class RetentionTests(TestCase):
+    def test_every_recorded_feature_is_required_including_new_additions(self):
+        from retention import compare, previous_state
+        old = previous_state("1.2.9")["features"]
+        compare(old, old)
+        for key, entries in old.items():
+            self.assertTrue(entries)
+            with self.subTest(group=key), self.assertRaises(ValueError):
+                compare(old, {**old, key: entries[1:]})
+        for key in ("themes", "motion", "icons"):
+            with self.subTest(reordered=key), self.assertRaises(ValueError):
+                compare(old, {**old, key: list(reversed(old[key]))})
+        more = {**old, "tests": [*old["tests"], "test/tc/addition_test.dart"]}
+        compare(old, more)
+        with self.assertRaises(ValueError):
+            compare(more, old)
+
+    def test_reject_unrelated_data_or_identity(self):
+        from retention import previous_state, read_state, validate
+        old = previous_state("1.2.9")
+        validate(old["fixture"])
+        for field, value in (("version", "1.2.8"), ("code", 2026124107),
+                             ("identity", ["another-app"]), ("features", {}),
+                             ("features", {**old["features"], "tests": []}),
+                             ("fixture", {**old["fixture"], "../extra": "x"})):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                read_state(json.dumps({**old, field: value}), "1.2.9")
+
+    def test_load_only_matching_predecessor(self):
+        from retention import STATE, previous_state
+        old = previous_state("1.2.9")
+        baseline = {**old, "version": "1.2.10", "code": 2026124110}
+        def fetch(cmd, **_):
+            path = Path(cmd[cmd.index("-o")+1])
+            if path.name == "SHA256SUMS.txt":
+                path.write_text(digest + "  Mobius-1.2.10-Source.zip\n")
+            else:
+                path.write_bytes(contents)
+        with TemporaryDirectory() as temp, patch("retention.subprocess.run", side_effect=fetch):
+            archive = Path(temp) / "previous.zip"
+            with zipfile.ZipFile(archive, "w") as z:
+                z.writestr("Mobius-1.2.10/" + STATE, json.dumps(baseline))
+            contents = archive.read_bytes()
+            digest = hashlib.sha256(contents).hexdigest()
+            self.assertEqual(previous_state("1.2.10"), baseline)
+            digest = "0"*64
+            with self.assertRaises(ValueError):
+                previous_state("1.2.10")
+
+
 if __name__ == '__main__':
     main()

@@ -36,6 +36,11 @@ if [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == Linux ]]; then
     flutter test --no-pub --reporter=expanded test/core/desktop/ipc_native_test.dart
   echo "::endgroup::"
 fi
+# Run an old-data upgrade, a second launch and a clean backup restore before
+# compiling. Only the synthetic data written here goes into the source archive.
+if [[ "$TC_CODE" -gt 2026124109 ]]; then
+  (cd .. && python3 -B automation/retention.py)
+fi
 restore_pubspec
 trap - EXIT
 test "$(grep -c 'build_assets: true' pubspec.yaml)" -eq 2

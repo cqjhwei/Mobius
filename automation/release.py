@@ -74,6 +74,9 @@ def verify(path, version, prior_code, signed=True):
                         "TC app icon changed: " + icon)
         for lib in ("app", "flutter", "concord", "core_jni", "concord_tsnet", "native", "sqlite3"):
             require(z.getinfo(f"lib/arm64-v8a/lib{lib}.so").file_size > 1024, f"Missing library {lib}")
+    if code >= BASE + 9:
+        from retention import check_apk
+        check_apk(path)
     if signed:
         report = run("apksigner", "verify", "--verbose", "--print-certs", path)
         found = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]+)$", report, re.M)
@@ -191,6 +194,15 @@ def verify_source(archive, version, upstream, commit):
         meta = json.loads(z.read(prefix + "BUILD.json"))
         require((meta["version"], meta["versionCode"], meta["upstream"], meta["upstreamCommit"]) ==
                 (version, serial(version), upstream, commit), "Source and release identity disagree")
+        if serial(version) > serial("1.2.9"):
+            from retention import STATE, read_state, validate
+            snapshot = read_state(z.read(prefix + STATE), version)
+            validate(snapshot["fixture"])
+            for category in ("locks", "modules", "tests"):
+                for name in snapshot["features"][category]:
+                    require(prefix + "app/" + name in names, "Missing protected file: " + name)
+            require(z.read(prefix + "automation/upgrade_test.dart") ==
+                    Path(__file__).with_name("upgrade_test.dart").read_bytes(), "Upgrade test missing or changed")
         root = prefix + "app/"
         require_tc_features(lambda rel: z.read(root + rel).decode("utf-8"))
         for rel, digest in json.loads(Path(__file__).with_name("locks.json").read_text()).items():
