@@ -34129,11 +34129,11 @@ index 481b605a48138c18709a04365000460eed398daa..c6a3be6da8c76cf93537e15c2b19e803
    await tester.pumpWidget(
      UncontrolledProviderScope(
 diff --git a/tool/hooks/mitm_links.txt b/tool/hooks/mitm_links.txt
-index 3d5dc43de273e77752ad418bbc1ce9d585e09627..e8c0f6c31014897bfee18c8fc4d1e4fbf59b77c7 100644
+index 3d5dc43de273e77752ad418bbc1ce9d585e09627..d44b8555b7abd6e2c5ed4f31c6cdb9075d9c4c74 100644
 --- a/tool/hooks/mitm_links.txt
 +++ b/tool/hooks/mitm_links.txt
 @@ -4,3 +4,4 @@
  https://raw.githubusercontent.com/crossutility/Quantumult-X/ # Quantumult X's official repository, where its rewrite and snippet formats are shown.
  https://github.com/crossutility/Quantumult-X/raw/ # The same repository, in GitHub's other raw-file form.
  https://manual.nssurge.com/ # Surge's official manual, the specification of module and script behaviour.
-+https://raw.githubusercontent.com/cqjhwei/TC/63857dcf97db657ed92068bf613a6c3785a20896/ # TC's own plain-text license, pinned by commit and verified by size and SHA-256 for the download check.
++https://raw.githubusercontent.com/cqjhwei/Mobius/63857dcf97db657ed92068bf613a6c3785a20896/ # Mobius project plain-text license, pinned by commit and verified by size and SHA-256 for the download check.
