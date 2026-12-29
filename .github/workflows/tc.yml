@@ -23,7 +23,7 @@ env:
 
 jobs:
   plan:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.TC_ENABLED == '1')
+    if: github.repository == 'cqjhwei/Mobius' && github.repository_id == '1512670765' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.TC_ENABLED == '1')
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -104,7 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
-          unzip -tq "dist/TC-$TC_VERSION-Source.zip"
+          unzip -tq "dist/Mobius-$TC_VERSION-Source.zip"
           PYTHONPATH=automation python3 -B - <<'PYTHON'
           import os
           from pathlib import Path
@@ -114,10 +114,10 @@ jobs:
       - if: ${{ !inputs.test_build }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: tc-unsigned
+          name: mobius-unsigned
           path: |
             dist/unsigned.apk
-            dist/TC-*-Source.zip
+            dist/Mobius-*-Source.zip
           if-no-files-found: error
           retention-days: 2
           compression-level: 0
@@ -140,7 +140,7 @@ jobs:
           sparse-checkout: automation
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: tc-unsigned
+          name: mobius-unsigned
           path: incoming
       - name: Check artifacts before secrets are available
         run: |
@@ -148,9 +148,9 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sdkmanager 'build-tools;36.0.0'
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
-          test -s "incoming/TC-$TC_VERSION-Source.zip"
-          unzip -tq "incoming/TC-$TC_VERSION-Source.zip"
-      - name: Sign with the original TC key and verify the result
+          test -s "incoming/Mobius-$TC_VERSION-Source.zip"
+          unzip -tq "incoming/Mobius-$TC_VERSION-Source.zip"
+      - name: Sign with the original Mobius key and verify the result
         env:
           TC_P12_BASE64: ${{ secrets.TC_P12_BASE64 }}
           TC_STORE_PASSWORD: ${{ secrets.TC_STORE_PASSWORD }}
@@ -161,14 +161,13 @@ jobs:
       - name: Add exact source and checksums
         run: |
           set -euo pipefail
-          cp "incoming/TC-$TC_VERSION-Source.zip" "signed/Mobius-$TC_VERSION-Source.zip"
+          cp "incoming/Mobius-$TC_VERSION-Source.zip" "signed/Mobius-$TC_VERSION-Source.zip"
           cd signed
-          cmp "TC-$TC_VERSION-arm64.apk" "Mobius-$TC_VERSION-arm64.apk"
-          sha256sum "Mobius-$TC_VERSION-arm64.apk" "Mobius-$TC_VERSION-Source.zip" Mobius-Android.json \
-            "TC-$TC_VERSION-arm64.apk" TC-Android.json > SHA256SUMS.txt
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 3
+          sha256sum "Mobius-$TC_VERSION-arm64.apk" "Mobius-$TC_VERSION-Source.zip" Mobius-Android.json > SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: tc-verified
+          name: mobius-verified
           path: signed/
           if-no-files-found: error
           retention-days: 2
@@ -184,7 +183,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: tc-verified
+          name: mobius-verified
           path: signed
       - name: Publish the verified APK and matching sources
         working-directory: signed
@@ -203,17 +202,14 @@ jobs:
             exit 1
           fi
           notes="Mobius $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA)"
-          if [ "$VERSION" = "1.2.9" ]; then
-            notes+=$'\n\n- TC 更名为 Mobius，沿用原包名、原签名和更新地址。已安装 TC 的用户可以直接更新。'
-            notes+=$'\n- 图标切换　打开「工具 → 主题」，在「主题外观」下方点「图标切换」。先预览，再点「应用此图标」。前六款为极光、窗光、粉紫、琥珀、月银、青瓷，后四款为深海蓝、暮光靛蓝、雾霾蓝、松石青。默认仍为经典白猫。'
-            notes+=$'\n- 仪表盘　卡片放得下时，滑动后不再停在标题下方偏高的位置。内容较多时仍可滚动。'
-            notes+=$'\n- 关于　应用名称下方新增「网络无界，穿梭不止。」'
-            notes+=$'\n- 保留 92 款主题、31 种延迟动画、订阅更新后仅测收藏、重复导入提醒和轻量下载实测。检查更新遇到超时或部分网关错误会重试一次。'
+          if [ "$VERSION" = "1.2.10" ]; then
+            notes+=$'\n\n- 仪表盘上滑时，卡片停在编辑按钮下方。固定底栏和悬浮底栏都能完整查看最后一张卡片。'
+            notes+=$'\n- 更新地址已切换到 cqjhwei/Mobius。下载列表只提供一份正式安装包。'
+            notes+=$'\n- 保留 11 个图标、92 款主题、31 种延迟动画，以及测速、订阅、隐私和备份功能。'
           fi
-          notes+=$'\n\n请保留原应用。旧版点「关于 → 检查 TC 更新」，新版点「关于 → 检查 Mobius 更新」。手动下载请选择 Mobius 开头的 ARM64 安装包，打开后选择「更新」。旧版 TC 更新入口使用同一签名安装包，只需安装一次。'
+          notes+=$'\n\n从 1.2.9 起可在「关于 → 检查 Mobius 更新」中升级。更早的版本请手动下载下方安装包，保留原应用并选择「更新」。请勿卸载或清除数据。'
           notes+=" 完整源码见 Mobius-$VERSION-Source.zip。"
           gh release create "tc-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$current" \
             --latest --title "Mobius $VERSION · Android ARM64" \
             --notes "$notes" \
-            "Mobius-$VERSION-arm64.apk" "Mobius-$VERSION-Source.zip" Mobius-Android.json \
-            "TC-$VERSION-arm64.apk" TC-Android.json SHA256SUMS.txt
+            "Mobius-$VERSION-arm64.apk" "Mobius-$VERSION-Source.zip" Mobius-Android.json SHA256SUMS.txt

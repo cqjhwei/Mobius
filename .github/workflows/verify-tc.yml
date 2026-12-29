@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && inputs.published
+    if: github.repository == 'cqjhwei/Mobius' && github.repository_id == '1512670765' && github.ref == 'refs/heads/main' && inputs.published
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -32,16 +32,16 @@ jobs:
           from release import APP, BASE, CERT, REPO, require, run, serial, sha, verify, verify_source
           from sync import stable
 
-          def fetch(route, name, cap):
-              out = work / name
+          def fetch(route, name, cap, repo=REPO):
+              out = work / (repo.rsplit("/", 1)[1] + "-" + name if repo != REPO else name)
               subprocess.run(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
                               '--max-time', '150', '--retry', '2', '--max-filesize', str(cap),
-                              '-o', str(out), f'https://github.com/{REPO}/releases/{route}/{name}'], check=True)
+                              '-o', str(out), f'https://github.com/{repo}/releases/{route}/{name}'], check=True)
               return out
 
           with tempfile.TemporaryDirectory() as temp:
               work = Path(temp)
-              manifest = fetch('latest/download', 'TC-Android.json', 16384)
+              manifest = fetch('latest/download', 'Mobius-Android.json', 16384)
               received = manifest.read_bytes()
               data = json.loads(received)
               version = data['version']
@@ -52,20 +52,28 @@ jobs:
                       (APP, CERT, 'arm64-v8a'), 'Unexpected app identity')
               require(re.fullmatch('[a-f0-9]{40}', data['upstreamCommit']), 'Invalid source commit')
               current = f'download/tc-v{version}'
-              name = f'TC-{version}-arm64.apk'
+              name = f'Mobius-{version}-arm64.apk'
               require(name == data['apk'], 'Unexpected APK filename')
               apk = fetch(current, name, 256 * 1024 * 1024)
               source = fetch(current, f'Mobius-{version}-Source.zip', 256 * 1024 * 1024)
-              public = fetch(current, f'Mobius-{version}-arm64.apk', 256 * 1024 * 1024)
-              current_manifest = fetch('latest/download', 'Mobius-Android.json', 16384)
-              require(sha(public)==sha(apk), 'APK aliases differ')
-              require(json.loads(current_manifest.read_bytes())==dict(data,apk=public.name), 'Manifest mismatch')
+              files = [apk, source, manifest]
+              if version == '1.2.9':
+                  alias = fetch(current, f'TC-{version}-arm64.apk', 256 * 1024 * 1024)
+                  previous_manifest = fetch('latest/download', 'TC-Android.json', 16384)
+                  require(sha(alias) == sha(apk), 'Historical APK aliases differ')
+                  require(json.loads(previous_manifest.read_bytes()) == dict(data, apk=alias.name), 'Manifest mismatch')
+                  files.extend([alias, previous_manifest])
+              require(fetch('latest/download', manifest.name, 16384, 'cqjhwei/TC').read_bytes() == received,
+                      'The installed 1.2.9 app cannot reach the update manifest')
+              require(sha(fetch(current, name, 256 * 1024 * 1024, 'cqjhwei/TC')) == sha(apk),
+                      'The installed 1.2.9 app cannot reach the same APK')
               sums = fetch(current, 'SHA256SUMS.txt', 4096).read_text().splitlines()
-              calculated = [f'{sha(f)}  {f.name}' for f in (apk, source, manifest, public, current_manifest)]
+              calculated = [f'{sha(f)}  {f.name}' for f in files]
               require(sorted(calculated) == sorted(sums) and sha(apk) == data['sha256'], 'Download mismatch')
               print(*calculated, sep='\n')
               previous = f'1.2.{code - BASE - 1}'
-              before = fetch(f'download/tc-v{previous}', f'TC-{previous}-arm64.apk', 256 * 1024 * 1024)
+              prior_brand = 'Mobius' if serial(previous) >= BASE + 9 else 'TC'
+              before = fetch(f'download/tc-v{previous}', f'{prior_brand}-{previous}-arm64.apk', 256 * 1024 * 1024)
               if previous == '1.2.2':
                   require(sha(before) == '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786',
                           'Previous APK differs from the original baseline')
@@ -115,7 +123,11 @@ jobs:
               prior_icons, icons = artwork(before), artwork(apk)
               require(len(icons) >= 19 and icons == prior_icons, 'Launcher, splash or in-app artwork changed')
               print('Identical launcher, splash and in-app icons:', len(icons))
-              verify_source(source, version, data['upstream'], data['upstreamCommit'])
+              if version == '1.2.9':
+                  require(sha(source) == 'b505797bcd5ba0684062cae06700203986b820b4195454947fe53f38a17fa725',
+                          'Original source archive changed')
+              else:
+                  verify_source(source, version, data['upstream'], data['upstreamCommit'])
               root = f'Mobius-{version}/'
               with zipfile.ZipFile(source) as z:
                   require(z.testzip() is None, 'Source CRC error')
@@ -124,13 +136,13 @@ jobs:
                       require(len(labels['mobiusSeries'].split('|')) == 9 and len(labels['mobiusTones'].split('|')) == 92
                               and labels['mobiusCheckFl'] != labels['mobiusCheckApp'], 'Wrong localized theme or update labels')
                   print('Confirmed both update entries and 92 themes across all 7 locales')
-              require(fetch('latest/download', 'TC-Android.json', 16384).read_bytes() == received,
+              require(fetch('latest/download', 'Mobius-Android.json', 16384).read_bytes() == received,
                       'Latest changed during verification')
               print(f"Verified public Mobius {version} for Android ARM64, built from FlClash {data['upstream']}")
           PY
 
   overlay:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && !inputs.published
+    if: github.repository == 'cqjhwei/Mobius' && github.repository_id == '1512670765' && github.ref == 'refs/heads/main' && !inputs.published
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -157,7 +169,7 @@ jobs:
         run: python3 -B automation/sync.py apply
 
   signer:
-    if: github.repository == 'cqjhwei/TC' && github.ref == 'refs/heads/main' && !inputs.published
+    if: github.repository == 'cqjhwei/Mobius' && github.repository_id == '1512670765' && github.ref == 'refs/heads/main' && !inputs.published
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     environment: tc-signing
@@ -171,7 +183,7 @@ jobs:
       - name: Check pinned TC 1.2.2 release and its original signature
         run: |
           set -euo pipefail
-          base=https://github.com/cqjhwei/TC/releases/download/tc-v1.2.2
+          base=https://github.com/cqjhwei/Mobius/releases/download/tc-v1.2.2
           curl -fsSL --retry 3 -o baseline.apk "$base/TC-1.2.2-arm64.apk"
           echo '5a3437da61b0937a6201549c3c39827612afe5a0d4f7c64b6b66689050614786  baseline.apk' | sha256sum -c -
           tools="$ANDROID_HOME/build-tools/36.0.0"
