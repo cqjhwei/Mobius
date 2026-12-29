@@ -47,7 +47,7 @@ def entries(root):
 
 def package(root, kit, dest, version, tag, commit, native):
     root = Path(root)
-    prefix = f'TC-{version}/'
+    prefix = f'Mobius-{version}/'
     meta = dict(version=version, versionCode=serial(version), upstream=tag, upstreamCommit=commit,
                 native=native, submodules={})
     with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
@@ -72,10 +72,10 @@ def package(root, kit, dest, version, tag, commit, native):
         z.writestr(prefix+'BUILD.json',json.dumps(meta,indent=2)+'\n')
     with zipfile.ZipFile(dest) as z:
         require(z.testzip() is None and len(set(z.namelist())) == len(z.namelist()),'Bad source archive')
-        for rel in ('app/lib/main.dart','app/lib/views/tc_update.dart','app/assets/images/icon.png',
+        for rel in ('app/lib/main.dart','app/lib/views/mobius_update.dart','app/assets/images/icon.png',
                     'app/CONTRIBUTING.md' if (root/'CONTRIBUTING.md').exists() else 'app/LICENSE',
                     'app/plugins/prism_ui/pubspec.yaml','app/concord/Cargo.toml','app/concord/assets/ca-certificates.crt',
-                    'app/test/tc/probe_scope_test.dart','app/android/app/build.gradle.kts',
+                    'app/test/tc/probe_scope_test.dart','app/test/tc/brand_test.dart','app/android/app/build.gradle.kts',
                     'automation/tc.patch','.github/workflows/tc.yml','README.md'):
             require(z.getinfo(prefix+rel).file_size>0,'Missing '+rel)
         require(f'version: {version}+{serial(version)}' in z.read(prefix+'app/pubspec.yaml').decode(),'Wrong source version')

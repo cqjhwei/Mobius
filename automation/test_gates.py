@@ -41,8 +41,12 @@ class Gates(TestCase):
         texts[tools] += '\nif (navigation.isNotEmpty)'
         for locale in TC_LOCALES:
             texts[f'arb/intl_{locale}.arb'] = json.dumps({
-                key: '|'.join(map(str, range(31))) if key == 'tcMotionNames' else key
-                for key in TC_LABELS
+                **{
+                key: '|'.join(map(str, range(31))) if key == 'mobiusMotionNames' else key
+                for key in TC_LABELS},
+                "mobiusTagline":"网络无界，穿梭不止。",
+                "mobiusCheckApp":"Check Mobius", "mobiusCheckFl":"Check FlClash",
+                "mobiusIconNames":"|".join(map(str, range(11))),
             })
         require_tc_features(texts.__getitem__)
         with self.assertRaises(ValueError):
@@ -89,6 +93,27 @@ class Gates(TestCase):
                  patch('sync.api', side_effect=[self.now, {'sha': BASE_COMMIT}, releases]), \
                  self.assertRaises(ValueError):
                 check()
+
+    def test_mobius_and_legacy_manifests(self):
+        from release import manifest
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "TC-1.2.9-arm64.apk").write_bytes(b"sample")
+            manifest(p, "1.2.9", "v0.9.7", BASE_COMMIT)
+            old = json.loads((p / "TC-Android.json").read_text())
+            new = json.loads((p / "Mobius-Android.json").read_text())
+            self.assertEqual(new, dict(old, apk="Mobius-1.2.9-arm64.apk"))
+            self.assertEqual((p / new["apk"]).read_bytes(),(p / old["apk"]).read_bytes())
+            files = [old["apk"], new["apk"], "Mobius-1.2.9-Source.zip", "TC-Android.json", "Mobius-Android.json", "SHA256SUMS.txt"]
+            assets = [dict(name=k,state='uploaded',size=100,digest='sha256:'+old['sha256']) for k in files]
+            release = dict(tag_name='tc-v1.2.9',assets=assets)
+            check_latest(release,old)
+            for item in assets:
+                with self.assertRaises(ValueError):
+                    check_latest(dict(release,assets=[a for a in assets if a!=item]),old)
+            assets[1]['digest']='sha256:'+'0'*64
+            with self.assertRaises(ValueError):
+                check_latest(release,old)
 
     def test_signed_apk_identity_and_signature_requirements(self):
         from release import verify

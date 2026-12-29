@@ -60,7 +60,17 @@ def check_latest(latest, previous):
             'Invalid APK name or digest in update manifest')
     require(re.fullmatch('[a-f0-9]{40}', previous.get('upstreamCommit', '')), 'Invalid previous source revision')
     assets = {a['name']: a for a in latest['assets'] if a['state'] == 'uploaded' and a['size'] > 0}
-    require({apk, f'TC-{version}-Source.zip', 'TC-Android.json', 'SHA256SUMS.txt'} <= assets.keys(),
+    names = {apk, 'TC-Android.json', 'SHA256SUMS.txt'}
+    if serial(version) >= serial('1.2.9'):
+        official = f'Mobius-{version}-arm64.apk'
+        names.update({official, 'Mobius-Android.json', f'Mobius-{version}-Source.zip'})
+        require(official in assets and apk in assets and
+                assets[official]['size'] == assets[apk]['size'] and
+                assets[official].get('digest') == 'sha256:' + previous['sha256'],
+                'Mobius update and compatibility build differ')
+    else:
+        names.add(f'TC-{version}-Source.zip')
+    require(names <= assets.keys(),
             'Latest release is incomplete')
     require(assets[apk]['size'] <= 256 * 1024 * 1024 and
             assets[apk].get('digest') == 'sha256:' + previous['sha256'], 'Published APK and manifest disagree')

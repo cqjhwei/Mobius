@@ -1,4 +1,4 @@
-"""TC Android release gate. Runs only from the trusted TC checkout."""
+"""Mobius Android release gate for the cqjhwei/TC update channel."""
 from __future__ import annotations
 
 import argparse
@@ -51,7 +51,8 @@ def verify(path, version, prior_code, signed=True):
     info = run("aapt2", "dump", "badging", path)
     require(info.startswith(f"package: name='{APP}' versionCode='{code}' versionName='{version}' "), "APK identity")
     labels = re.findall(r"^application-label(?:-[^:]*)?:'([^']*)'\s*$", info, re.M)
-    require(labels and set(labels) == {"TC"} and "native-code: 'arm64-v8a'" in info, "APK name/ABI")
+    label = "Mobius" if code >= BASE + 9 else "TC"
+    require(labels and set(labels) == {label} and "native-code: 'arm64-v8a'" in info, "APK name/ABI")
     require("application-debuggable" not in info and "testOnly" not in info, "Debug or test build")
     restricted = ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION",
                   "REQUEST_INSTALL_PACKAGES", "CAMERA")
@@ -67,8 +68,9 @@ def verify(path, version, prior_code, signed=True):
         if code >= BASE + 8:
             assets = json.loads(Path(__file__).with_name("locks.json").read_text())
             for icon in TC_FOXES:
-                rel = "assets/images/tc_fox_" + icon + ".webp"
-                require(hashlib.sha256(z.read("assets/flutter_assets/" + rel)).hexdigest() == assets[rel],
+                current = "assets/images/mobius_fox_" + icon + ".webp"
+                rel = current if code >= BASE + 9 else current.replace("mobius_fox_", "tc_fox_")
+                require(hashlib.sha256(z.read("assets/flutter_assets/" + rel)).hexdigest() == assets[current],
                         "TC app icon changed: " + icon)
         for lib in ("app", "flutter", "concord", "core_jni", "concord_tsnet", "native", "sqlite3"):
             require(z.getinfo(f"lib/arm64-v8a/lib{lib}.so").file_size > 1024, f"Missing library {lib}")
@@ -85,91 +87,102 @@ def verify(path, version, prior_code, signed=True):
 # these connections even after a successful three-way merge.
 TC_HOOKS = {
     'lib/common/preferences.dart': ['shared state: invalid JSON: ${e.runtimeType}', 'getConfigMap error ${e.runtimeType}', 'getClashConfigMap error ${e.runtimeType}'],
-    'lib/providers/actions/clash_providers.dart': ['prepare rule set failed: ${_tcRuleFailure(e)}', 'reload rule set failed: ${_tcRuleFailure(error)}'],
+    'lib/providers/actions/clash_providers.dart': ['prepare rule set failed: ${_mobiusRuleFailure(e)}', 'reload rule set failed: ${_mobiusRuleFailure(error)}'],
     'lib/providers/actions/setup_apply.dart': ['setup ===> profile #${profile?.id}'],
     'lib/providers/actions/resources.dart': ['auto update failed: ${e.runtimeType}'],
-    'lib/application.dart': ['tcIncomingLabel(url)'],
-    'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'tcRedact(error.toString())', "tcRedact('[APP] $text')"],
-    'lib/core/error_message.dart': ['tcRedact(_message('],
+    'lib/application.dart': ['mobiusIncomingLabel(url)'],
+    'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'mobiusRedact(error.toString())', "mobiusRedact('[APP] $text')"],
+    'lib/core/error_message.dart': ['mobiusRedact(_message('],
     'android/app/src/main/AndroidManifest.xml': [
         'android:name="${applicationId}.launcher.' + icon + '"' for icon in ('classic', *TC_FOXES)],
-    'lib/plugins/app.dart': ["'tcGetIcon'", "'tcSetIcon'", "'tcArchive'", "'tcCopySubscription'"],
-    'lib/providers/action.dart': ["part 'actions/tc_subscription.dart';"],
-    'lib/views/logs.dart': ['tcRedact(log.payload)'],
-    'lib/providers/actions/system.dart': ['native.tcGetIcon', 'native.tcSetIcon', 'native.tcCopySubscription(url)', 'app?.tcArchive(path)'],
-    'lib/views/profiles/profiles.dart': ['.tcCopySubscription(profile.url)'],
+    'lib/plugins/app.dart': ["'mobiusGetIcon'", "'mobiusSetIcon'", "'mobiusArchive'", "'mobiusCopySubscription'"],
+    'lib/providers/action.dart': ["part 'actions/mobius_subscription.dart';"],
+    'lib/views/logs.dart': ['mobiusRedact(log.payload)'],
+    'lib/providers/actions/system.dart': ['native.mobiusGetIcon', 'native.mobiusSetIcon', 'native.mobiusCopySubscription(url)', 'app?.mobiusArchive(path)'],
+    'lib/views/profiles/profiles.dart': ['.mobiusCopySubscription(profile.url)'],
     'android/app/src/main/kotlin/com/follow/clash/MainActivity.kt': ['setRecentsScreenshotEnabled(false)'],
     'android/app/src/main/kotlin/com/follow/clash/plugins/AppPlugin.kt': [
-        'TcLauncher.current(', 'TcLauncher.apply(', 'ClipDescription.EXTRA_IS_SENSITIVE', 'tcArchive(GlobalState.application, path)', 'tcCopySubscription'],
-    'lib/views/tools.dart': ['const TcQuickRow()', 'widget: const TcResults()', 'widget: const TcNetwork()',
-                             'widget: const TcBackups()', 'widget: const TcCenter()', 'const TcMotionItem()'],
-    'lib/models/config.dart': ['TcMotion tcDelayStyle,', '@Default(true) bool tcSyncDelay,',
-                               'List<String> tcStars,', 'List<String> tcLooks,', 'bool tcRetryOnce,'],
-    'lib/views/proxies/card.dart': ['DelayTestPhase.running => TcDelayIndicator(size: slot)',
-                                    'tcStars: tcToggle(s.tcStars, starKey)', 'tcParsePick(starKey, id)'],
-    'lib/views/proxies/list.dart': ['const TcDelayIndicator(size: 24)'],
-    'lib/views/tc_shortcuts.dart': ['const TcPicks()', 'const TcLooks()', 'const TcSubscriptions()', 'tcQuotas(', '.tcRefreshPicks(', 'l.tcRefreshHint'],
-    'lib/views/tc_picks.dart': ['action.tcTestSaved', 'context.appLocalizations.tcReturnPick', 'action.tcClearRecent'],
-    'lib/views/tc_looks.dart': ['l.tcSaveLook', 'l.tcUndoLook', 'l.tcPickLook', 'TcMotionPreview('],
-    'lib/views/tc_results.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'l.tcRetryOnce',
-                                 'TcOrder.steady:', 'metrics.summary()', 'l.tcFast', '_Trend('],
-    'lib/views/tc_network.dart': ['TcDelayIndicator(size: 22, otherPage: true)', 'TcSummary(', 'TcThroughput('],
-    'lib/views/dashboard/widgets/service_status.dart': ['TcDelayIndicator(size: 18, otherPage: true)'],
-    'lib/views/proxies/proxies.dart': ['BaseNavigator.push(context, const TcPicks())',
-                                      'onPressed: () => showTcMotion(context, ref)',
-                                      'tooltip: context.appLocalizations.tcResults',
-                                       'onPressed: _results', 'builder: (_) => const TcResults()'],
-    'lib/views/about.dart': ['tcIconAsset(ref.watch(tcCurrentIconProvider).value)', 'widget: const TcCenter()', 'TcUpdateItem(', 'FlClashCheckButton('],
-    'lib/views/theme.dart': ['TcAppearanceItem(', 'TcIconSwitchItem('],
-    'lib/views/backup_and_restore.dart': ['widget: const TcBackups()', '_localSnapshots(),'],
-    'lib/views/tc_update.dart': ['protect(TcReason.upgrade)', 'TcRelease.check(', '.tcArchive(file.path)', 'update.matchesArchive('],
+        'MobiusLauncher.current(', 'MobiusLauncher.apply(', 'ClipDescription.EXTRA_IS_SENSITIVE', 'mobiusArchive(GlobalState.application, path)', 'mobiusCopySubscription'],
+    'lib/views/tools.dart': ['const MobiusQuickRow()', 'widget: const MobiusResults()', 'widget: const MobiusNetwork()',
+                             'widget: const MobiusBackups()', 'widget: const MobiusCenter()', 'const MobiusMotionItem()'],
+    'lib/models/config.dart': ["name: 'tcStars'", "name: 'tcLooks'", "name: 'tcSyncDelay'", "name: 'tcDelayStyle'", "name: 'tcRetryOnce'", 'MobiusMotion mobiusDelayStyle,', '@Default(true) @JsonKey(name: \'tcSyncDelay\') bool mobiusSyncDelay,',
+                               'List<String> mobiusStars,', 'List<String> mobiusLooks,', 'bool mobiusRetryOnce,'],
+    'lib/views/proxies/card.dart': ['DelayTestPhase.running => MobiusDelayIndicator(\n                        size: slot,',
+                                    'mobiusStars: mobiusToggle(s.mobiusStars, starKey)', 'mobiusParsePick(starKey, id)'],
+    'lib/views/proxies/list.dart': ['const MobiusDelayIndicator(size: 24)'],
+    'lib/views/mobius_shortcuts.dart': ['const MobiusPicks()', 'const MobiusLooks()', 'const MobiusSubscriptions()', 'mobiusQuotas(', '.mobiusRefreshPicks(', 'l.mobiusRefreshHint'],
+    'lib/views/mobius_picks.dart': ['action.mobiusTestSaved', 'context.appLocalizations.mobiusReturnPick', 'action.mobiusClearRecent'],
+    'lib/views/mobius_looks.dart': ['l.mobiusSaveLook', 'l.mobiusUndoLook', 'l.mobiusPickLook', 'MobiusMotionPreview('],
+    'lib/views/mobius_results.dart': ['MobiusDelayIndicator(size: 22, otherPage: true)', 'l.mobiusRetryOnce',
+                                 'MobiusOrder.steady:', 'metrics.summary()', 'l.mobiusFast', '_Trend('],
+    'lib/views/mobius_network.dart': ['MobiusDelayIndicator(size: 22, otherPage: true)', 'MobiusSummary(', 'MobiusThroughput('],
+    'lib/views/dashboard/widgets/service_status.dart': ['MobiusDelayIndicator(size: 18, otherPage: true)'],
+    'lib/views/proxies/proxies.dart': ['BaseNavigator.push(context, const MobiusPicks())',
+                                      'onPressed: () => showMobiusMotion(context, ref)',
+                                      'tooltip: context.appLocalizations.mobiusResults',
+                                       'onPressed: _results', 'builder: (_) => const MobiusResults()'],
+    'lib/common/constant.dart': ["const mobiusDisplayName = 'Mobius';"],
+    'lib/views/dashboard/dashboard.dart': ['constraints.precedingScrollExtent', 'constraints.viewportMainAxisExtent'],
+    'android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt': ['setContentTitle("Mobius")'],
+    'android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt': ['val title: String = "Mobius"'],
+    'android/app/src/main/kotlin/com/follow/clash/models/State.kt': ['val currentProfileName: String = "Mobius"'],
+    'lib/common/path.dart': ['${mobiusDisplayName}_backup_', '${mobiusDisplayName}_${DateTime.now().show}.log'],
+    'lib/views/about.dart': ['appLocalizations.mobiusTagline', 'mobiusDisplayName,', 'mobiusIconAsset(ref.watch(mobiusCurrentIconProvider).value)', 'widget: const MobiusCenter()', 'MobiusUpdateItem(', 'FlClashCheckButton('],
+    'lib/views/theme.dart': ['MobiusAppearanceItem(', 'MobiusIconSwitchItem('],
+    'lib/views/backup_and_restore.dart': ['widget: const MobiusBackups()', '_localSnapshots(),'],
+    'lib/views/mobius_update.dart': ['protect(MobiusReason.upgrade)', 'MobiusRelease.check(', '.mobiusArchive(file.path)', 'update.matchesArchive('],
     'lib/manager/app_manager.dart': ['FlClashRelease.check(channel)'],
     'lib/providers/actions/proxies.dart': [
         'Delay test failed: ${error.runtimeType}', 'changeProxy failed: ${error.runtimeType}',
-        'tcMetrics.record(', 'tcMetrics.finish()', 'tcProbeBatches(', '_manualTest(groups, page: page)',
-         'Future<bool> tcTestSaved()', 'tcRecent.value = tcRecordPick(', 'tcSavedBatches(', 'result.value == -1', '.tcRetryOnce)',
-        'unawaited(tcRetryFailed())', 'await _runDelayTests(batches, full: true)'],
-    'lib/providers/actions/profiles.dart': ['protect(TcReason.profile)', 'validate: _guarded(profile)', '_tcImports.run(', '_tcOfferRefresh(', '_tcRefreshPicks(', 'tcSameSubscription('],
-    'lib/providers/actions/scripts.dart': ['protect(TcReason.script)'],
-    'lib/providers/actions/backup.dart': ['TcSnapshots(', 'safetyCopy: true', 'await capture(TcReason.restore)'],
+        'mobiusMetrics.record(', 'mobiusMetrics.finish()', 'mobiusProbeBatches(', '_manualTest(groups, page: page)',
+         'Future<bool> mobiusTestSaved()', 'mobiusRecent.value = mobiusRecordPick(', 'mobiusSavedBatches(', 'result.value == -1', '.mobiusRetryOnce)',
+        'unawaited(mobiusRetryFailed())', 'await _runDelayTests(batches, full: true)'],
+    'lib/providers/actions/profiles.dart': ['protect(MobiusReason.profile)', 'validate: _guarded(profile)', '_mobiusImports.run(', '_mobiusOfferRefresh(', '_mobiusRefreshPicks(', 'mobiusSameSubscription('],
+    'lib/providers/actions/scripts.dart': ['protect(MobiusReason.script)'],
+    'lib/providers/actions/backup.dart': ['MobiusSnapshots(', 'safetyCopy: true', 'await capture(MobiusReason.restore)'],
 }
 TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
-TC_LABELS = ('tcIconSwitch', 'tcIconNames', 'tcIconPreview', 'tcIconGroup', 'tcIconCount',
-             'tcIconActive', 'tcIconReset', 'tcIconApply', 'tcIconInUse', 'tcIconFail', 'tcIconRetry',
-             'tcResults', 'tcRetry', 'tcNetwork', 'tcBackups', 'tcCenter',
-             'tcTestAll', 'tcCheckTc', 'tcCheckFl', 'tcAppearance', 'tcKeepThree',
-             'tcAnimation', 'tcSyncMotion', 'tcMotionNames',
-             'tcPins', 'tcStar', 'tcUnstar', 'tcStarHint', 'tcStarTest', 'tcRecent',
-             'tcClearRecent', 'tcUnavailable', 'tcReturnPick', 'tcSubs', 'tcSubsHint',
-             'tcLow', 'tcSoon', 'tcEnded', 'tcLeft', 'tcNoInfo', 'tcBudget',
-             'tcLooks', 'tcSaveLook', 'tcPickLook', 'tcApplyLook', 'tcSavedLooks', 'tcUndoLook',
-             'tcRetryOnce', 'tcRetryHint', 'tcFast', 'tcSteady', 'tcDelta', 'tcSpread', 'tcMedian',
-             'tcPrivateCopy', 'tcPrivacyHint', 'tcTrend', 'tcOnlyBad', 'tcOnlyGood', 'tcShortcuts',
-             'tcRefreshPicks', 'tcRefreshHint', 'tcProbeSkipped', 'tcAlreadyAdded', 'tcReuseOriginal',
-             'tcKeyMismatch', 'tcDuplicatesSkipped', 'tcLightTest', 'tcLightHint', 'tcFirstByte', 'tcElapsed')
+TC_LABELS = ('mobiusTagline', 'mobiusIconSwitch', 'mobiusIconNames', 'mobiusIconPreview', 'mobiusIconGroup', 'mobiusIconCount',
+             'mobiusIconActive', 'mobiusIconReset', 'mobiusIconApply', 'mobiusIconInUse', 'mobiusIconFail', 'mobiusIconRetry',
+             'mobiusResults', 'mobiusRetry', 'mobiusNetwork', 'mobiusBackups', 'mobiusCenter',
+             'mobiusTestAll', 'mobiusCheckApp', 'mobiusCheckFl', 'mobiusAppearance', 'mobiusKeepThree',
+             'mobiusAnimation', 'mobiusSyncMotion', 'mobiusMotionNames',
+             'mobiusPins', 'mobiusStar', 'mobiusUnstar', 'mobiusStarHint', 'mobiusStarTest', 'mobiusRecent',
+             'mobiusClearRecent', 'mobiusUnavailable', 'mobiusReturnPick', 'mobiusSubs', 'mobiusSubsHint',
+             'mobiusLow', 'mobiusSoon', 'mobiusEnded', 'mobiusLeft', 'mobiusNoInfo', 'mobiusBudget',
+             'mobiusLooks', 'mobiusSaveLook', 'mobiusPickLook', 'mobiusApplyLook', 'mobiusSavedLooks', 'mobiusUndoLook',
+             'mobiusRetryOnce', 'mobiusRetryHint', 'mobiusFast', 'mobiusSteady', 'mobiusDelta', 'mobiusSpread', 'mobiusMedian',
+             'mobiusPrivateCopy', 'mobiusPrivacyHint', 'mobiusTrend', 'mobiusOnlyBad', 'mobiusOnlyGood', 'mobiusShortcuts',
+             'mobiusRefreshPicks', 'mobiusRefreshHint', 'mobiusProbeSkipped', 'mobiusAlreadyAdded', 'mobiusReuseOriginal',
+             'mobiusKeyMismatch', 'mobiusDuplicatesSkipped', 'mobiusLightTest', 'mobiusLightHint', 'mobiusFirstByte', 'mobiusElapsed')
 
 
 def require_tc_features(read):
     for rel, hooks in TC_HOOKS.items():
         text = read(rel)
         for hook in hooks:
-            minimum = 2 if hook in ('validate: _guarded(profile)', 'tcMetrics.record(') else 1
+            minimum = 2 if hook in ('validate: _guarded(profile)', 'mobiusMetrics.record(') else 1
             require(text.count(hook) >= minimum, f'TC feature missing from {rel}: {hook}')
         if rel == 'lib/views/tools.dart':
             require(max(text.index(hook) for hook in hooks) < text.index('if (navigation.isNotEmpty)'),
                     'Keep TC shortcuts first on the Tools page')
     for locale in TC_LOCALES:
         labels = json.loads(read(f'arb/intl_{locale}.arb'))
-        names = labels.get('tcMotionNames', '').split('|')
+        names = labels.get('mobiusMotionNames', '').split('|')
         require(len(names) == len(set(names)) == 31 and all(x.strip() for x in names),
                 f'Incomplete TC delay animation selector: {locale}')
+        require(labels.get('mobiusTagline') == '网络无界，穿梭不止。' and
+                'Mobius' in labels.get('mobiusCheckApp','') and
+                'FlClash' in labels.get('mobiusCheckFl','') and
+                len(set(labels.get('mobiusIconNames','').split('|'))) == 11,
+                f'TC branded labels missing: {locale}')
         for key in TC_LABELS:
             require(isinstance(labels.get(key), str) and labels[key].strip(),
                     f'Missing TC {locale} label: {key}')
 
 
 def verify_source(archive, version, upstream, commit):
-    prefix = f"TC-{version}/"
+    prefix = f"Mobius-{version}/"
     with zipfile.ZipFile(archive) as z:
         names = z.namelist()
         require(len(names) == len(set(names)) and
@@ -186,10 +199,10 @@ def verify_source(archive, version, upstream, commit):
         require(f"version: {version}+{serial(version)}" in pubspec.splitlines() and
                 pubspec.count("build_assets: true") == 2, "Wrong source version or disabled native build")
         about = z.read(root + "lib/views/about.dart")
-        require(b"TcAppearanceItem(" in z.read(root + "lib/views/theme.dart") and
-                b"TcUpdateItem(" in about and b"FlClashCheckButton(" in about, "Missing TC settings entry")
-        require(z.read(root + "lib/views/tc_palette.dart").count(b"  TcPalette(") == 92, "TC palettes")
-    print(f"Source matched {version}, {upstream}, {commit}, TC icons, 92 themes, first-screen shortcuts, retry, diagnostics, backups and updates")
+        require(b"MobiusAppearanceItem(" in z.read(root + "lib/views/theme.dart") and
+                b"MobiusUpdateItem(" in about and b"FlClashCheckButton(" in about, "Missing TC settings entry")
+        require(z.read(root + "lib/views/mobius_palette.dart").count(b"  MobiusPalette(") == 92, "TC palettes")
+    print(f"Source matched {version}, {upstream}, {commit}, Mobius icons, 92 themes, first-screen shortcuts, retry, diagnostics, backups and updates")
 
 
 def verify_published(next_version):
@@ -230,6 +243,13 @@ def manifest(outdir, version, upstream, commit):
                 versionCode=serial(version), upstream=upstream, upstreamCommit=commit,
                 sha256=sha(apk), apk=apk.name)
     (outdir / "TC-Android.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
+    if serial(version) >= BASE + 9:
+        public = outdir / f"Mobius-{version}-arm64.apk"
+        with public.open("xb") as stream:
+            stream.write(apk.read_bytes())
+        require(sha(public) == item['sha256'], 'Compatibility APK differs')
+        item['apk'] = public.name
+        (outdir / "Mobius-Android.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
