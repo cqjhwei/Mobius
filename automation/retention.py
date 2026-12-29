@@ -35,7 +35,8 @@ def read_state(text, expected):
     require(data["version"] == expected and data["code"] == release.serial(expected),
             "wrong retention baseline")
     require(set(data["fixture"]) == set(FILES), "unexpected data files")
-    require(data["identity"] == [release.APP, release.CERT, release.REPO, "arm64-v8a"],
+    repo = "cqjhwei/TC" if expected == BOOTSTRAP else release.REPO
+    require(data["identity"] == [release.APP, release.CERT, repo, "arm64-v8a"],
             "application identity or update repository changed")
     features = data["features"]
     require(isinstance(features, dict) and all(

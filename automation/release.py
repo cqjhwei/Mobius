@@ -1,4 +1,4 @@
-"""Mobius Android release gate for the cqjhwei/TC update channel."""
+"""Mobius Android release gate for the cqjhwei/Mobius update channel."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 APP = "com.follow.clash.tcnext"
-REPO = "cqjhwei/TC"
+REPO = "cqjhwei/Mobius"
 CERT = "d05a629f02309669af3caa9ed3c1ae6b3640bb299f49e0afe4ee16bfc2199a99"
 KEYFILE_SHA = "0231b35392a0a900abd6efc5b03b8010b16fbb458e716b22b6dbc30af859a58f"
 BASE = 2026124100
@@ -42,6 +42,11 @@ def serial(version):
 
 
 TC_FOXES = ('aurora', 'window', 'rose', 'amber', 'silver', 'jade', 'ocean', 'indigo', 'mist', 'teal')
+
+
+def release_brand(version):
+    # 1.2.9 also published the old filenames for its predecessor.
+    return "Mobius" if serial(version) >= BASE + 10 else "TC"
 
 
 def verify(path, version, prior_code, signed=True):
@@ -125,7 +130,8 @@ TC_HOOKS = {
                                       'tooltip: context.appLocalizations.mobiusResults',
                                        'onPressed: _results', 'builder: (_) => const MobiusResults()'],
     'lib/common/constant.dart': ["const mobiusDisplayName = 'Mobius';"],
-    'lib/views/dashboard/dashboard.dart': ['constraints.precedingScrollExtent', 'constraints.viewportMainAxisExtent'],
+    'lib/views/dashboard/dashboard.dart': ['constraints.precedingScrollExtent', 'constraints.viewportMainAxisExtent',
+                                            'bannerBarClearance', 'event.disallowIndicator()', 'padding: EdgeInsets.only(top: header)'],
     'android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt': ['setContentTitle("Mobius")'],
     'android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt': ['val title: String = "Mobius"'],
     'android/app/src/main/kotlin/com/follow/clash/models/State.kt': ['val currentProfileName: String = "Mobius"'],
@@ -226,11 +232,12 @@ def verify_published(next_version):
                             "--max-time", "150", "--retry", "2", "--max-filesize", str(limit),
                             "-o", str(out), f"https://github.com/{REPO}/releases/{path}/{name}"], check=True)
             return out
-        info = json.loads(download("latest/download", "TC-Android.json", 16384).read_bytes())
-        name = f"TC-{previous}-arm64.apk"
+        brand = "Mobius" if serial(previous) >= BASE + 9 else "TC"
+        info = json.loads(download("latest/download", f"{brand}-Android.json", 16384).read_bytes())
+        name = f"{brand}-{previous}-arm64.apk"
         require((info["version"], info["versionCode"], info["package"], info["certificateSha256"],
                  info["abi"], info["apk"]) == (previous, serial(previous), APP, CERT, "arm64-v8a", name),
-                "TC release changed during build or has the wrong identity")
+                "Mobius release changed during build or has the wrong identity")
         apk = download("download/tc-v" + previous, name, 256 * 1024 * 1024)
         require(sha(apk) == info["sha256"], "Previously published APK digest mismatch")
         verify(apk, previous, serial(previous) - 1)
@@ -250,12 +257,13 @@ def sign(src, out, keystore, password):
 def manifest(outdir, version, upstream, commit):
     require(re.fullmatch(r"v\d+\.\d+\.\d+", upstream) is not None, "Not a stable release")
     require(re.fullmatch(r"[0-9a-f]{40}", commit) is not None, "Invalid upstream commit")
-    apk = outdir / f"TC-{version}-arm64.apk"
+    brand = release_brand(version)
+    apk = outdir / f"{brand}-{version}-arm64.apk"
     item = dict(package=APP, certificateSha256=CERT, abi="arm64-v8a", version=version,
                 versionCode=serial(version), upstream=upstream, upstreamCommit=commit,
                 sha256=sha(apk), apk=apk.name)
-    (outdir / "TC-Android.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
-    if serial(version) >= BASE + 9:
+    (outdir / f"{brand}-Android.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
+    if serial(version) == BASE + 9:
         public = outdir / f"Mobius-{version}-arm64.apk"
         with public.open("xb") as stream:
             stream.write(apk.read_bytes())
@@ -279,11 +287,11 @@ def main():
     passwd = os.environ.pop("TC_STORE_PASSWORD", "")
     require(not args.src.is_symlink() and args.src.is_file(), "Invalid input")
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        verify_source(args.src.with_name(f"TC-{args.version}-Source.zip"),
+        verify_source(args.src.with_name(f"Mobius-{args.version}-Source.zip"),
                       args.version, args.upstream, args.commit)
     verify(args.src, args.version, args.previous, signed=False)
     args.dest.mkdir(parents=True, exist_ok=True)
-    final = args.dest / f"TC-{args.version}-arm64.apk"
+    final = args.dest / f"{release_brand(args.version)}-{args.version}-arm64.apk"
     with tempfile.TemporaryDirectory(prefix="tc-private-") as tmp:
         tmp = Path(tmp)
         if args.keystore and args.password_file:

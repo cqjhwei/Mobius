@@ -1,4 +1,4 @@
-"""Select an upstream stable release, then apply the TC overlay in a clean tree."""
+"""Select an upstream stable release, then apply the Mobius overlay in a clean tree."""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from release import APP, CERT, REPO, require, require_tc_features, run, serial, sha
+from release import APP, CERT, REPO, require, release_brand, require_tc_features, run, serial, sha
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = 'concord-net/FlClash'
@@ -55,13 +55,18 @@ def check_latest(latest, previous):
     version = previous['version']
     serial(version)
     require(latest['tag_name'] == 'tc-v' + version, 'Tag and manifest disagree')
-    apk = f'TC-{version}-arm64.apk'
+    brand = release_brand(version)
+    apk = f'{brand}-{version}-arm64.apk'
     require(previous.get('apk') == apk and re.fullmatch('[a-f0-9]{64}', previous.get('sha256', '')),
             'Invalid APK name or digest in update manifest')
     require(re.fullmatch('[a-f0-9]{40}', previous.get('upstreamCommit', '')), 'Invalid previous source revision')
     assets = {a['name']: a for a in latest['assets'] if a['state'] == 'uploaded' and a['size'] > 0}
-    names = {apk, 'TC-Android.json', 'SHA256SUMS.txt'}
-    if serial(version) >= serial('1.2.9'):
+    names = {apk, f'{brand}-Android.json', 'SHA256SUMS.txt'}
+    if brand == 'Mobius':
+        names.add(f'Mobius-{version}-Source.zip')
+        require({a['name'] for a in latest['assets']} == names and len(latest['assets']) == len(names),
+                'Unexpected or duplicate Mobius assets')
+    elif version == '1.2.9':
         official = f'Mobius-{version}-arm64.apk'
         names.update({official, 'Mobius-Android.json', f'Mobius-{version}-Source.zip'})
         require(official in assets and apk in assets and
@@ -84,13 +89,14 @@ def check():
     commit = api(f'repos/{UPSTREAM}/commits/{tag}')['sha']
     releases = api(f'repos/{REPO}/releases?per_page=100')
     require(not any(r['draft'] and r['tag_name'].startswith('tc-v') for r in releases),
-            'Resolve an incomplete TC draft before retrying')
+            'Resolve an incomplete Mobius draft before retrying')
     published = [r for r in releases if not r['draft'] and not r['prerelease']]
-    require(published, 'No published TC baseline. Restore the last verified release first.')
+    require(published, 'No published Mobius baseline. Restore the last verified release first.')
     latest = api(f'repos/{REPO}/releases/latest')
     require(re.fullmatch(r'tc-v1\.2\.[1-9][0-9]{0,7}', latest['tag_name']), 'Unexpected latest tag')
+    filename = release_brand(latest['tag_name'][4:]) + '-Android.json'
     previous = json.loads(run('gh', 'release', 'download', latest['tag_name'],
-                              '--repo', REPO, '--pattern', 'TC-Android.json', '--output', '-'))
+                              '--repo', REPO, '--pattern', filename, '--output', '-'))
     check_latest(latest, previous)
     require(all(re.fullmatch(r'tc-v1\.2\.\d+', r['tag_name']) and
                 serial(r['tag_name'][4:]) <= serial(previous['version']) for r in published),

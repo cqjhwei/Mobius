@@ -115,6 +115,36 @@ class Gates(TestCase):
             with self.assertRaises(ValueError):
                 check_latest(release,old)
 
+    def test_mobius_only_release_and_client_path(self):
+        from release import manifest
+        self.assertEqual(REPO, 'cqjhwei/Mobius')
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            apk = 'Mobius-1.2.10-arm64.apk'
+            (p / apk).write_bytes(b'signed sample')
+            manifest(p, '1.2.10', 'v0.9.7', BASE_COMMIT)
+            data = json.loads((p / 'Mobius-Android.json').read_text())
+            self.assertEqual(data['apk'], apk)
+            self.assertEqual(data['versionCode'], 2026124110)
+            self.assertEqual(set(f.name for f in p.iterdir()), {apk, 'Mobius-Android.json'})
+            names = (apk, 'Mobius-Android.json', 'Mobius-1.2.10-Source.zip', 'SHA256SUMS.txt')
+            assets = [dict(name=n, state='uploaded', size=13, digest='sha256:' + data['sha256']) for n in names]
+            latest = dict(tag_name='tc-v1.2.10', assets=assets)
+            check_latest(latest, data)
+            for wrong in (assets[1:], assets + [dict(assets[0], name='TC-1.2.10-arm64.apk')],
+                          assets + [assets[0]], [dict(assets[0], digest='bad'), *assets[1:]]):
+                with self.assertRaises(ValueError):
+                    check_latest(dict(latest, assets=wrong), data)
+            with self.assertRaises(ValueError):
+                check_latest(latest, dict(data, apk='TC-1.2.10-arm64.apk'))
+            with patch.dict('os.environ', GITHUB_REPOSITORY=REPO, GITHUB_OUTPUT=str(p / 'out'), FORCE='true'), \
+                 patch('sync.api', side_effect=[self.now, {'sha': BASE_COMMIT}, [
+                     dict(latest, draft=False, prerelease=False)], latest]), \
+                 patch('sync.run', return_value=json.dumps(data)) as command:
+                check()
+                self.assertIn('Mobius-Android.json', command.call_args.args)
+                self.assertIn('version=1.2.11', (p / 'out').read_text())
+
     def test_signed_apk_identity_and_signature_requirements(self):
         from release import verify
         label = "package: name='%s' versionCode='2026124103' versionName='1.2.3' \n" % APP
@@ -175,10 +205,23 @@ class RetentionTests(TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 read_state(json.dumps({**old, field: value}), "1.2.9")
 
+    def test_name_change_applies_only_after_the_verified_baseline(self):
+        from retention import previous_state, read_state, record
+        old = previous_state('1.2.9')
+        self.assertEqual(old['identity'][2], 'cqjhwei/TC')
+        new = record('1.2.10', old['features'], old['fixture'])
+        self.assertEqual(new['identity'][2], 'cqjhwei/Mobius')
+        read_state(json.dumps(new), '1.2.10')
+        for state, identity in [(old, new['identity']), (new, old['identity']),
+                                (new, [APP, CERT, "another/Mobius", "arm64-v8a"])]:
+            with self.assertRaises(ValueError):
+                read_state(json.dumps(dict(state, identity=identity)), state['version'])
+
     def test_load_only_matching_predecessor(self):
         from retention import STATE, previous_state
         old = previous_state("1.2.9")
-        baseline = {**old, "version": "1.2.10", "code": 2026124110}
+        baseline = {**old, "version": "1.2.10", "code": 2026124110,
+                    "identity": [APP, CERT, REPO, "arm64-v8a"]}
         def fetch(cmd, **_):
             path = Path(cmd[cmd.index("-o")+1])
             if path.name == "SHA256SUMS.txt":

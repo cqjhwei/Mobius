@@ -94,5 +94,5 @@ def package(root, kit, dest, version, tag, commit, native):
 
 if __name__ == '__main__':
     version = os.environ['TC_VERSION']
-    package(Path('app'),Path('.'),Path(f'dist/TC-{version}-Source.zip'),version,
+    package(Path('app'),Path('.'),Path(f'dist/Mobius-{version}-Source.zip'),version,
             os.environ['UP_TAG'],os.environ['UP_SHA'],'source')

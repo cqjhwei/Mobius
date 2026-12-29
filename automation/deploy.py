@@ -1,4 +1,4 @@
-"""One-time bootstrap for the owner of cqjhwei/TC. Requires gh, git and Python 3.10+."""
+"""Historical 1.2.2 bootstrap for the owner of cqjhwei/Mobius. Requires gh, git and Python 3.10+."""
 from __future__ import annotations
 
 import argparse
@@ -70,7 +70,7 @@ def deploy(repo, commit, output, key, password):
     require(call('gh','api','user','--jq','.login').lower()=='cqjhwei','Log in to GitHub as cqjhwei')
     # Creation must succeed. Never overwrite, adopt, or add secrets to an existing repository.
     call('gh','repo','create',REPO,'--public','--disable-wiki','--description',
-         'TC Android · ARM64 · 基于 FlClash 的个人定制版')
+         'Mobius Android · ARM64 · 基于 FlClash 的个人定制版')
     remote = 'https://github.com/'+REPO+'.git'
     call('git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential',
          'push',remote,'HEAD:refs/heads/main',cwd=repo)
