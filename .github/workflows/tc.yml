@@ -1,4 +1,4 @@
-name: TC Android
+name: Mobius Android
 on:
   schedule:
     - cron: '3-58/5 * * * *'
@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
       rebuild:
-        description: Build the current stable tag again with a higher TC version
+        description: Build the current stable tag again with a higher Mobius version
         type: boolean
         default: false
 
@@ -66,7 +66,7 @@ jobs:
           fetch-depth: 0
           submodules: recursive
           persist-credentials: false
-      - name: Merge TC customizations and validate fixed files
+      - name: Merge Mobius customizations and validate fixed files
         id: pins
         run: python3 automation/sync.py apply
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
@@ -150,7 +150,7 @@ jobs:
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
           test -s "incoming/TC-$TC_VERSION-Source.zip"
           unzip -tq "incoming/TC-$TC_VERSION-Source.zip"
-      - name: Sign with TC original key and verify the result
+      - name: Sign with the original TC key and verify the result
         env:
           TC_P12_BASE64: ${{ secrets.TC_P12_BASE64 }}
           TC_STORE_PASSWORD: ${{ secrets.TC_STORE_PASSWORD }}
@@ -161,9 +161,11 @@ jobs:
       - name: Add exact source and checksums
         run: |
           set -euo pipefail
-          cp "incoming/TC-$TC_VERSION-Source.zip" signed/
+          cp "incoming/TC-$TC_VERSION-Source.zip" "signed/Mobius-$TC_VERSION-Source.zip"
           cd signed
-          sha256sum "TC-$TC_VERSION-arm64.apk" "TC-$TC_VERSION-Source.zip" TC-Android.json > SHA256SUMS.txt
+          cmp "TC-$TC_VERSION-arm64.apk" "Mobius-$TC_VERSION-arm64.apk"
+          sha256sum "Mobius-$TC_VERSION-arm64.apk" "Mobius-$TC_VERSION-Source.zip" Mobius-Android.json \
+            "TC-$TC_VERSION-arm64.apk" TC-Android.json > SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tc-verified
@@ -200,12 +202,18 @@ jobs:
             echo "::error::main changed during this build. Rebuild the latest main before publishing."
             exit 1
           fi
-          notes="TC $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA)"
-          if [ "$VERSION" = "1.2.3" ]; then
-            notes+=$'\n\n修复「核心优选」手动测速，优先刷新各地区卡片并继续测完全部节点。保留当前地区选择和后台测速策略。\n在「关于」中可单独检查 FlClash 新版本，TC 仍通过自己的更新渠道升级。'
+          notes="Mobius $VERSION ($CODE) · FlClash $UP_TAG ($UP_SHA)"
+          if [ "$VERSION" = "1.2.9" ]; then
+            notes+=$'\n\n- TC 更名为 Mobius，沿用原包名、原签名和更新地址。已安装 TC 的用户可以直接更新。'
+            notes+=$'\n- 图标切换　打开「工具 → 主题」，在「主题外观」下方点「图标切换」。先预览，再点「应用此图标」。前六款为极光、窗光、粉紫、琥珀、月银、青瓷，后四款为深海蓝、暮光靛蓝、雾霾蓝、松石青。默认仍为经典白猫。'
+            notes+=$'\n- 仪表盘　卡片放得下时，滑动后不再停在标题下方偏高的位置。内容较多时仍可滚动。'
+            notes+=$'\n- 关于　应用名称下方新增「网络无界，穿梭不止。」'
+            notes+=$'\n- 保留 92 款主题、31 种延迟动画、订阅更新后仅测收藏、重复导入提醒和轻量下载实测。检查更新遇到超时或部分网关错误会重试一次。'
           fi
-          notes+=$'\n\n直接打开同签名 APK 并选择更新，请保留原应用。完整源码见 Source.zip。'
+          notes+=$'\n\n请保留原应用。旧版点「关于 → 检查 TC 更新」，新版点「关于 → 检查 Mobius 更新」。手动下载请选择 Mobius 开头的 ARM64 安装包，打开后选择「更新」。旧版 TC 更新入口使用同一签名安装包，只需安装一次。'
+          notes+=" 完整源码见 Mobius-$VERSION-Source.zip。"
           gh release create "tc-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$current" \
-            --latest --title "TC $VERSION · Android ARM64" \
+            --latest --title "Mobius $VERSION · Android ARM64" \
             --notes "$notes" \
-            "TC-$VERSION-arm64.apk" "TC-$VERSION-Source.zip" TC-Android.json SHA256SUMS.txt
+            "Mobius-$VERSION-arm64.apk" "Mobius-$VERSION-Source.zip" Mobius-Android.json \
+            "TC-$VERSION-arm64.apk" TC-Android.json SHA256SUMS.txt
