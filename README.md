@@ -1,14 +1,22 @@
-# TC · Android ARM64
+# Mobius · Android ARM64
 
-TC 是基于 [FlClash](https://github.com/concord-net/FlClash) 的独立定制版。软件与源码按 GPL-3.0 发布。保留原项目和第三方组件的版权声明。
+**网络无界，穿梭不止。**
 
-## 手机上更新
+Mobius 是原 TC 安卓应用的新名称，从 1.2.9 开始使用。基于 [FlClash](https://github.com/concord-net/FlClash) 和 Concord，按 GPL-3.0 发布，保留上游和第三方组件的版权声明。
 
-在 [Releases](https://github.com/cqjhwei/TC/releases/latest) 下载以 `-arm64.apk` 结尾的 TC 安装包。已安装 TC 1.2.1 的用户请保留原应用，直接打开安装包，选择“更新”。系统如果提示签名冲突或要求卸载，请取消安装，先核对版本身份。
+## 更新应用
 
-从 TC 1.2.2 起，打开「设置 → 关于 → 检查更新」。TC 读取本仓库最新正式版的 `TC-Android.json`，检查应用 ID、证书指纹字段、架构、版本名、版本码和文件名。地址由应用从固定仓库和版本构造。下载完成后先核对 APK 的 SHA-256，校验通过才调用系统文件选择器保存。随后在文件管理器打开已保存的 APK，选择“更新”。Android 负责校验实际签名和覆盖安装。TC 没有新增安装应用、相机或定位权限。
+在 [最新正式版](https://github.com/cqjhwei/TC/releases/latest) 下载以 `Mobius-` 开头、`-arm64.apk` 结尾的安装包。保留原应用，打开安装包后选择「更新」。系统如果提示签名冲突或要求卸载，请取消并核对版本身份。无需先装过渡版本。
 
-更新需要访问 github.com 和 GitHub 的下载服务器。网络失败或仓库没有正式版时会显示检查失败。自动检查默认关闭。上游 FlClash 的 APK 不适用于 TC 的覆盖更新。
+- 旧版在「关于」中点「检查 TC 更新」，新版点「检查 Mobius 更新」。查看 FlClash 版本的入口独立保留。
+- 老版本使用 `TC-Android.json` 和 TC 文件名，新版使用 `Mobius-Android.json` 和 Mobius 文件名。两份 APK 逐字节一致，只需安装一份。
+- 更新时检查包名、证书指纹、架构、版本、文件名和 SHA-256。保存前还会读取下载包，检查实际包名、签名与版本。安装由 Android 系统完成。
+
+## 图标与外观
+
+打开「工具 → 主题」，在「主题外观」下方选择「图标切换」。轻点预览，确认后点「应用此图标」。前六款为极光、窗光、粉紫、琥珀、月银、青瓷，后四款为深海蓝、暮光靛蓝、雾霾蓝、松石青。选择「经典白猫」并应用即可恢复默认。桌面刷新所需时间取决于启动器。
+
+仪表盘的卡片能完整显示时，底部留白不再产生额外的滚动距离。分组选择、收藏、主题、动画和原有恢复点继续使用已有存储格式。
 
 ## 手动全测
 
@@ -20,10 +28,10 @@ TC 是基于 [FlClash](https://github.com/concord-net/FlClash) 的独立定制�
 
 | 项目 | 固定值 |
 |---|---|
-| 应用名称 | TC |
+| 应用名称 | Mobius（原 TC） |
 | Android applicationId | `com.follow.clash.tcnext` |
 | 签名证书 SHA-256 | `d05a629f02309669af3caa9ed3c1ae6b3640bb299f49e0afe4ee16bfc2199a99` |
-| 外观 | TC 猫图标，9 个系列共 92 款主题 |
+| 外观 | 经典白猫、十款灵狐、92 款主题、31 种延迟动画 |
 | 更新源 | `cqjhwei/TC` 的正式 Release |
 | 初始版本 | 1.2.2，版本码 2026124102 |
 
@@ -31,13 +39,13 @@ TC 是基于 [FlClash](https://github.com/concord-net/FlClash) 的独立定制�
 
 ## 取得与构建源码
 
-每个正式版附件中的 `TC-版本号-Source.zip` 提供当版完整源码，包含 Flutter 工程、Concord、prism_ui、对应测试、构建文件和定制补丁。`BUILD.json` 标记该次的上游版本和提交。GitHub 自动生成的仓库快照只包含定制补丁和构建脚本。
+1.2.9 起，正式版附件中的 `Mobius-版本号-Source.zip` 提供当版完整源码，包含 Flutter 工程、Concord、prism_ui、对应测试、构建文件和定制补丁。`BUILD.json` 标记该次的上游版本和提交。GitHub 自动生成的仓库快照只包含定制补丁和构建脚本。
 
 1.2.2 的复现命令见解压后 `app/TC-BUILD.md`。后续版本通过 `automation/build.sh` 编译 ARM64。完整源码中的 `app/` 已包含补丁。自行修改后需重建补丁并从干净的上游版本试套。自有签名的派生构建无法作为本渠道更新。
 
 ## 首次部署到自己的 GitHub 账号
 
-这一节仅供仓库所有者 cqjhwei 使用。只有在计划新建公开仓库、向 GitHub 环境 Secrets 提交签名材料、公开发布 APK 与源码并开启定时运行时，才执行发布命令。只安装 TC 不需要 GitHub 授权。
+这一节仅供仓库所有者 cqjhwei 使用。只有在计划新建公开仓库、向 GitHub 环境 Secrets 提交签名材料、公开发布 APK 与源码并开启定时运行时，才执行发布命令。只安装 Mobius 不需要 GitHub 授权。
 
 以下操作在自己的 Windows 电脑完成。部署脚本不会把 GitHub 登录交给聊天工作区。使用已安装的 Git、GitHub CLI 和 Python 3.10 或以上版本。用 `gh auth status` 核对本机 GitHub CLI 登录的是 cqjhwei。GitHub 账号需要新建仓库、写工作流、配置环境和发布版本的权限。登录页面可能显示超出 TC 的权限，只接受自己认可的范围。
 
@@ -61,7 +69,7 @@ py -3 -B automation/deploy.py --files .. --publish
 
 工作流位于 `.github/workflows/tc.yml`。仅在 `cqjhwei/TC` 的 `main` 分支运行。仓库变量 `TC_ENABLED` 为 `1` 时，从每小时第 3 分钟起每隔 5 分钟检查一次，GitHub 调度和编译耗时会影响上线时间。GitHub 可能暂停长期无活动的公开仓库定时任务，可在 Actions 页面重新启用。手动运行不勾选 rebuild 时只检查更新，勾选则对当前正式版重新构建并递增版本。
 
-1. 读取上游最新正式 Release、对应提交与 TC 上次正式版清单。版本相同就跳过。拒绝预览版、回退和已移动的发布标签。
+1. 读取上游最新正式 Release、对应提交与 上次正式版的兼容清单。版本相同就跳过。拒绝预览版、回退和已移动的发布标签。
 2. 在没有签名密钥的独立任务中检出上游和子模块，用 Git 三方合并应用补丁。检查固定资源、安装身份、主题序列化与默认值，执行测速、迁移和界面测试。工具链版本取自上游构建文件。使用上游源码构建 Flutter、Android、Rust 和 Go 组件。冲突、测试失败或工具链不兼容会中止，保留上一版。
 3. 签名任务在独立运行器上，仅检出 TC 自动化脚本。签名前核对包名、版本码、架构、权限、猫图标和原密钥文件指纹，签名后用 apksigner 检查 v2、v3 和唯一签名证书，再检查 APK 对齐。仅签名步骤读取受限环境 `tc-signing` 的两个加密 Secrets。密钥和密码均不进入 Git、构建产物或 Release。
 4. 只有发布任务具备写入仓库内容的权限，发布已签名 APK、完整源码、更新清单及 SHA-256 校验值。使用 `tc-v1.2.N` 的标签，版本码为 2026124100 加 N。失败后先检查 Actions 日志和未完成的草稿。不更换包名或签名来处理失败。
