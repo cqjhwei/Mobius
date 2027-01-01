@@ -101,7 +101,7 @@ TC_HOOKS = {
     'lib/application.dart': ['mobiusIncomingLabel(url)'],
     'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'mobiusRedact(error.toString())', "mobiusRedact('[APP] $text')"],
     'lib/core/error_message.dart': ['mobiusRedact(_message('],
-    'android/app/src/main/AndroidManifest.xml': [
+    'android/app/src/main/AndroidManifest.xml': ['android:icon="@mipmap/mobius_package"'] + [
         'android:name="${applicationId}.launcher.' + icon + '"' for icon in ('classic', *TC_FOXES)],
     'lib/plugins/app.dart': ["'mobiusGetIcon'", "'mobiusSetIcon'", "'mobiusArchive'", "'mobiusCopySubscription'"],
     'lib/providers/action.dart': ["part 'actions/mobius_subscription.dart';"],
