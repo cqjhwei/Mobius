@@ -42,6 +42,13 @@ def serial(version):
 
 
 TC_FOXES = ('aurora', 'window', 'rose', 'amber', 'silver', 'jade', 'ocean', 'indigo', 'mist', 'teal')
+STAR_ICONS = tuple(f'starlit{n:02d}' for n in range(1, 41))
+VOICE_ICONS = tuple(f'voice{n}' for n in range(41, 147))
+EXTRA_ICONS = STAR_ICONS + VOICE_ICONS
+
+
+def launcher_ids(code):
+    return TC_FOXES + (EXTRA_ICONS if code >= BASE + 11 else ())
 
 
 def release_brand(version):
@@ -72,8 +79,9 @@ def verify(path, version, prior_code, signed=True):
                 "TC cat icon changed")
         if code >= BASE + 8:
             assets = json.loads(Path(__file__).with_name("locks.json").read_text())
-            for icon in TC_FOXES:
-                current = "assets/images/mobius_fox_" + icon + ".webp"
+            for icon in launcher_ids(code):
+                stem = "mobius_fox_" if icon in TC_FOXES else "mobius_"
+                current = "assets/images/" + stem + icon + ".webp"
                 rel = current if code >= BASE + 9 else current.replace("mobius_fox_", "tc_fox_")
                 require(hashlib.sha256(z.read("assets/flutter_assets/" + rel)).hexdigest() == assets[current],
                         "TC app icon changed: " + icon)
@@ -81,7 +89,7 @@ def verify(path, version, prior_code, signed=True):
             require(z.getinfo(f"lib/arm64-v8a/lib{lib}.so").file_size > 1024, f"Missing library {lib}")
     if code >= BASE + 9:
         from retention import check_apk
-        check_apk(path)
+        check_apk(path, code)
     if signed:
         report = run("apksigner", "verify", "--verbose", "--print-certs", path)
         found = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]+)$", report, re.M)
@@ -102,7 +110,7 @@ TC_HOOKS = {
     'lib/common/print.dart': ['error is FormatException || error is FileSystemException', 'mobiusRedact(error.toString())', "mobiusRedact('[APP] $text')"],
     'lib/core/error_message.dart': ['mobiusRedact(_message('],
     'android/app/src/main/AndroidManifest.xml': ['android:icon="@mipmap/mobius_package"'] + [
-        'android:name="${applicationId}.launcher.' + icon + '"' for icon in ('classic', *TC_FOXES)],
+        'android:name="${applicationId}.launcher.' + icon + '"' for icon in ('classic', *TC_FOXES, *EXTRA_ICONS)],
     'lib/plugins/app.dart': ["'mobiusGetIcon'", "'mobiusSetIcon'", "'mobiusArchive'", "'mobiusCopySubscription'"],
     'lib/providers/action.dart': ["part 'actions/mobius_subscription.dart';"],
     'lib/views/logs.dart': ['mobiusRedact(log.payload)'],
@@ -151,7 +159,7 @@ TC_HOOKS = {
     'lib/providers/actions/backup.dart': ['MobiusSnapshots(', 'safetyCopy: true', 'await capture(MobiusReason.restore)'],
 }
 TC_LOCALES = ('zh', 'en', 'ja', 'ko', 'ru', 'es', 'fr')
-TC_LABELS = ('mobiusTagline', 'mobiusIconSwitch', 'mobiusIconNames', 'mobiusIconPreview', 'mobiusIconGroup', 'mobiusIconCount',
+TC_LABELS = ('mobiusTagline', 'mobiusIconSwitch', 'mobiusIconNames', 'mobiusIconPreview', 'mobiusIconGroup', 'mobiusIconCount', 'mobiusStarGroup', 'mobiusVoiceGroup', 'mobiusStarNames', 'mobiusVoiceNames', 'mobiusSingers',
              'mobiusIconActive', 'mobiusIconReset', 'mobiusIconApply', 'mobiusIconInUse', 'mobiusIconFail', 'mobiusIconRetry',
              'mobiusResults', 'mobiusRetry', 'mobiusNetwork', 'mobiusBackups', 'mobiusCenter',
              'mobiusTestAll', 'mobiusCheckApp', 'mobiusCheckFl', 'mobiusAppearance', 'mobiusKeepThree',
@@ -177,6 +185,10 @@ def require_tc_features(read):
                     'Keep TC shortcuts first on the Tools page')
     for locale in TC_LOCALES:
         labels = json.loads(read(f'arb/intl_{locale}.arb'))
+        for key, count in [('mobiusStarNames', len(STAR_ICONS)), ('mobiusVoiceNames', len(VOICE_ICONS)), ('mobiusSingers', 7)]:
+            values = labels.get(key, '').split('|')
+            require(len(values) == len(set(values)) == count and all(s.strip() for s in values),
+                    f'Invalid {key} for {locale}')
         names = labels.get('mobiusMotionNames', '').split('|')
         require(len(names) == len(set(names)) == 31 and all(x.strip() for x in names),
                 f'Incomplete TC delay animation selector: {locale}')

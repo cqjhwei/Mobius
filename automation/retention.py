@@ -59,7 +59,7 @@ def inventory(root):
         "locks": sorted(locks),
         "modules": paths("lib/**/mobius_*.dart"),
         "tests": paths("test/tc/**/*_test.dart"),
-        "icons": list(release.TC_FOXES),
+        "icons": list(release.TC_FOXES + release.EXTRA_ICONS),
         "motion": re.findall(r"^  (\w+)\(\d+\)[,;]", (root / "lib/common/mobius_motion.dart").read_text(), re.M),
         "themes": re.findall(r"^  MobiusPalette\(([^\n]+)\),", (root / "lib/views/mobius_palette.dart").read_text(), re.M),
         "hooks": sorted(f"{rel} | {s}" for rel, entries in release.TC_HOOKS.items() for s in entries),
@@ -84,7 +84,7 @@ def compare(old, new):
             require(new[group][:len(items)] == items, f"{group} identifiers changed order")
 
 
-def check_apk(apk):
+def check_apk(apk, code):
     """Android keeps launcher selections by component name, not by icon file."""
     info = release.run("aapt2", "dump", "badging", apk)
     minimum = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", info, re.M)
@@ -101,7 +101,7 @@ def check_apk(apk):
                 "invalid launcher: " + name)
         aliases[name] = attrs["enabled"] == "true"
     expected = {release.APP + ".launcher." + icon: icon == "classic"
-                for icon in ("classic", *release.TC_FOXES)}
+                for icon in ("classic", *release.launcher_ids(code))}
     require(aliases == expected, "launcher names or default changed")
     with zipfile.ZipFile(apk) as z:
         app = z.read("lib/arm64-v8a/libapp.so")

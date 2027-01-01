@@ -16,6 +16,15 @@ class Gates(TestCase):
     now = dict(tag_name='v0.9.7',prerelease=False,draft=False)
     future = dict(tag_name='v0.9.8',prerelease=False,draft=False)
 
+    def test_launcher_upgrade_keeps_all_old_components(self):
+        from release import launcher_ids, TC_FOXES
+        before = launcher_ids(serial('1.2.10'))
+        after = launcher_ids(serial('1.2.11'))
+        self.assertEqual(before, TC_FOXES)
+        self.assertEqual(after[:len(before)], before)
+        self.assertEqual(len(set(after)), 156)
+        self.assertEqual(after[-1], 'voice146')
+
     def test_skip(self):
         self.assertEqual(plan(self.now, BASE_COMMIT, self.old),{'needed':'false'})
 
@@ -47,6 +56,9 @@ class Gates(TestCase):
                 "mobiusTagline":"网络无界，穿梭不止。",
                 "mobiusCheckApp":"Check Mobius", "mobiusCheckFl":"Check FlClash",
                 "mobiusIconNames":"|".join(map(str, range(11))),
+                "mobiusStarNames":"|".join(map(str, range(40))),
+                "mobiusVoiceNames":"|".join(map(str, range(106))),
+                "mobiusSingers":"|".join(map(str, range(7))),
             })
         require_tc_features(texts.__getitem__)
         with self.assertRaises(ValueError):
